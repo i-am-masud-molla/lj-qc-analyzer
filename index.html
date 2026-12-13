@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Levey-Jennings QC Analyzer</title>
+    <!-- Preconnect for faster background loading -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Levey-Jennings Plot -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS for Excel (.xlsx) / CSV parsing and template download -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <!-- ExcelJS for rich .xlsx export with embedded L-J Chart graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    
+    <!-- MathJax loaded asynchronously in the background on page open -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <!-- Dynamic Page Orientation for Portrait vs Landscape Print -->
+    <style id="dynamicPageOrientation">@page { size: A4 portrait; margin: 12mm; }</style>
+    
+    <style>
+        /* 45-Second Dynamic Ultra-Light Pastel Animation */
+        @keyframes pastelShift {
+            0% { background-color: #ffffff; }       /* White */
+            25% { background-color: #f0f9ff; }      /* Ultra Light Sky Blue */
+            50% { background-color: #fdf2f8; }      /* Ultra Pale Pink */
+            75% { background-color: #fefce8; }      /* Ultra Pale Yellow */
+            100% { background-color: #f0fdf4; }     /* Ultra Light Green */
+        }
+
+        /* Subtle Fade-in Animation for UI Panels */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #ffffff;
+            animation: pastelShift 45s infinite alternate ease-in-out;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Glassmorphism Styles - Crisp White/Professional */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            border-radius: 0.75rem;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+        
+        .glass-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+        }
+
+        .glass-button {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .glass-button:hover {
+            background: #334155;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+        }
+
+        /* Print Option Radio Card */
+        .print-option-card {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.65rem;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            background: #ffffff;
+        }
+        .print-option-card:hover {
+            border-color: #64748b;
+            background: #f8fafc;
+        }
+        .print-option-card.selected {
+            border-color: #0f172a;
+            background: #f1f5f9;
+            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+        }
+
+
+        /* Top-Right ? Help Button (Header Positioned - Clean on Desktop & Mobile) */
+        .help-btn-header {
+            position: absolute;
+            top: 0.5rem;
+            right: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: #1e293b;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 20;
+        }
+        .help-btn-header:hover {
+            background: #334155;
+            transform: scale(1.08);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+        }
+        .help-btn-header:active {
+            transform: scale(0.96);
+        }
+
+        /* Bottom Scrolling Ticker ("Going Line" Animation) */
+        .qc-ticker-bar {
+            margin-top: 2.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 0.65rem 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+        }
+        .qc-ticker-track {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            font-size: 0.875rem;
+            color: #334155;
+            font-weight: 500;
+            animation: qcTickerScroll 24s linear infinite;
+        }
+        .qc-ticker-bar:hover .qc-ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes qcTickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+
+        /* Fix Tailwind CSS Preflight forcing MathJax inline SVGs to display: block */
+        mjx-container[jax="SVG"] {
+            display: inline-block !important;
+            margin: 0 !important;
+        }
+        mjx-container[jax="SVG"] > svg {
+            display: inline-block !important;
+            vertical-align: -0.15em !important;
+        }
+
+        /* Clean Balanced Formula Box for Print */
+        .print-formula-box {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 8px 6px;
+            margin-bottom: 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            page-break-inside: avoid;
+        }
+        .print-formula-item {
+            flex: 1 1 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2px 8px;
+            font-size: 9.5pt;
+            border-right: 1px solid #e2e8f0;
+        }
+        .print-formula-item:last-child {
+            border-right: none;
+        }
+        .print-formula-item mjx-container {
+            margin: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .print-formula-item mjx-container svg {
+            vertical-align: middle !important;
+            max-width: 100%;
+        }
+
+        .print-only { display: none; }
+        .landscape-only-header { display: none; }
+
+        /* Print Styles */
+        @media print {
+            body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; font-size: 11pt; animation: none !important; }
+            
+            /* Hide interactive UI elements */
+            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #qcTickerBar, button { display: none !important; }
+            
+            .glass-panel { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }
+            #resultsMasterContainer { display: block !important; }
+            .screen-only { display: none !important; }
+            .print-only { display: block !important; }
+            
+            /* Fixed Canvas container height for portrait print stability */
+            .chart-canvas-wrapper { border: 1px solid #cbd5e1 !important; box-shadow: none !important; height: 110mm !important; padding: 4mm !important; margin-bottom: 8mm; }
+            .chart-canvas-wrapper canvas { max-height: 100mm !important; width: 100% !important; }
+            
+            .print-header-border { border-bottom: 3px solid #1e293b; padding-bottom: 8px; margin-bottom: 16px; }
+            
+            /* Highly Compact Analytical QC Data Log for Print */
+            #printDataLogBody td, 
+            .print-only table th {
+                padding: 4px 6px !important;
+                font-size: 9pt !important;
+                line-height: 1.2 !important;
+                border: 1px solid #94a3b8 !important;
+            }
+            .print-only table th { background-color: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #0f172a; font-weight: bold; }
+            .print-only h2 { margin-bottom: 8px !important; font-size: 12pt; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+            
+            .print-sign { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap: 6mm; margin-top: 10mm; border-top: 2px solid #1e293b; padding-top: 4mm; font-size: 10pt; color: #0f172a; page-break-inside: avoid; }
+
+            /* === PRINT MODE 1 (DEFAULT): Standard Report WITHOUT any CV% === */
+            body.print-mode-1 .cv-only,
+            body.print-mode-1 .per-run-cv-col,
+            body.print-mode-1 .intro-with-cv {
+                display: none !important;
+            }
+            body.print-mode-1 .intro-no-cv {
+                display: inline !important;
+            }
+            body.print-mode-1 .z-formula-item {
+                border-right: none !important;
+            }
+
+            /* === PRINT MODE 2: Landscape — 1 QC Chart per Page with Mean & SD === */
+            body.print-mode-2 #printReportHeader,
+            body.print-mode-2 #printWestgardSection,
+            body.print-mode-2 #printDataLogSection,
+            body.print-mode-2 .portrait-chart-title {
+                display: none !important;
+            }
+            body.print-mode-2 #dynamicQcChartsArea {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body.print-mode-2 .qc-chart-card {
+                margin: 0 !important;
+                padding: 0 !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            body.print-mode-2 .qc-chart-card:last-child,
+            body.print-mode-2 .qc-chart-card.last-visible-chart {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            body.print-mode-2 .landscape-only-header {
+                display: block !important;
+                margin-bottom: 4mm !important;
+            }
+            body.print-mode-2 .chart-canvas-wrapper {
+                height: 138mm !important;
+                padding: 4mm !important;
+                margin-bottom: 0 !important;
+                border: 1px solid #94a3b8 !important;
+            }
+            body.print-mode-2 .chart-canvas-wrapper canvas {
+                max-height: 128mm !important;
+                height: 128mm !important;
+                width: 100% !important;
+            }
+
+            /* === PRINT MODE 3: Full Report WITH Overall CV%, WITHOUT Per-Run CV% === */
+            body.print-mode-3 .per-run-cv-col,
+            body.print-mode-3 .intro-no-cv {
+                display: none !important;
+            }
+            body.print-mode-3 .intro-with-cv {
+                display: inline !important;
+            }
+
+            /* === PRINT MODE 4: Comprehensive Report WITH Overall CV% & Per-Run Cumulative CV% === */
+            body.print-mode-4 .intro-no-cv {
+                display: none !important;
+            }
+            body.print-mode-4 .intro-with-cv {
+                display: inline !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 print-mode-1">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Header -->
+        <header class="relative text-center py-6 px-10 fade-in">
+            <button id="helpBtn" type="button" class="help-btn-header no-print screen-only" title="IQC Reference Guide & CLSI Rules" aria-label="Open IQC Help Guide">?</button>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1e293b]">
+                Levey-Jennings QC Analyzer
+            </h1>
+            <p class="mt-2 text-slate-600 font-medium">Clinical Laboratory Internal Quality Control (IQC) Management</p>
+        </header>
+
+        <!-- Step 1: Configuration -->
+        <section class="glass-panel p-6 no-print fade-in screen-only">
+            <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2">Step 1: Analytical Run Configuration</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4 pb-4 border-b border-slate-100">
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="labName">Laboratory Name:</label>
+                    <input type="text" id="labName" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. AIIMS Mangalagiri Laboratory">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="paramName">Analyte / Parameter:</label>
+                    <input type="text" id="paramName" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. Anti-CCP / HIV">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="fromDate">Period Start Date:</label>
+                    <input type="date" id="fromDate" class="glass-input rounded-lg p-2 text-sm w-full">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="toDate">Period End Date:</label>
+                    <input type="date" id="toDate" class="glass-input rounded-lg p-2 text-sm w-full">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="kitName">Assay Kit / Manufacturer:</label>
+                    <input type="text" id="kitName" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. J. Mitra">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="qcMaterial">IQC Control Material:</label>
+                    <input type="text" id="qcMaterial" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. Bio-Rad / Kit Control">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="lotNo">Lot / Batch No.:</label>
+                    <input type="text" id="lotNo" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. 12345">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs mb-1 font-medium text-slate-500" for="refNo">Catalogue / REF No.:</label>
+                    <input type="text" id="refNo" class="glass-input rounded-lg p-2 text-sm w-full" placeholder="e.g. REF-01">
+                </div>
+            </div>
+
+            <div class="mb-4 border-b border-slate-100 pb-4">
+                <label class="text-sm mb-1 font-bold text-slate-700 block" for="totalQCs">Number of Control Levels (1–10):</label>
+                <select id="totalQCs" class="glass-input rounded-lg p-2.5 w-full md:w-1/4">
+                    <!-- Options injected via JS -->
+                </select>
+            </div>
+
+            <div id="qcConfigsContainer" class="space-y-4"></div>
+
+            <div class="mt-6 flex justify-end">
+                <button id="confirmConfigBtn" class="glass-button rounded-lg px-6 py-2.5 font-semibold shadow">
+                    Confirm Configuration
+                </button>
+            </div>
+        </section>
+
+        <!-- Dynamic Step 2 Containers -->
+        <div id="step2MasterContainer" class="space-y-6 hidden-section screen-only"></div>
+        
+        <!-- Global Calculate / Print Buttons (Responsive Desktop & Mobile) -->
+        <div id="globalActionContainer" class="hidden-section flex flex-col sm:flex-row gap-3 mt-6 no-print fade-in screen-only">
+            <button id="globalCalculateBtn" class="w-full sm:flex-1 glass-button text-base sm:text-lg font-bold py-3.5 px-5 rounded-lg shadow-sm flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                <span>Calculate Statistics & Plot Charts</span>
+            </button>
+            <button id="globalExportExcelBtn" class="w-full sm:w-auto btn-secondary text-base sm:text-lg font-bold py-3.5 px-5 rounded-lg shadow-sm hidden-section flex items-center justify-center gap-2" style="white-space: nowrap;">
+                <svg class="w-5 h-5 shrink-0 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>Export Excel (.xlsx)</span>
+            </button>
+            <button id="globalPrintBtn" class="w-full sm:w-auto btn-secondary text-base sm:text-lg font-bold py-3.5 px-6 rounded-lg shadow-sm hidden-section flex items-center justify-center gap-2" style="white-space: nowrap;">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                <span>Print / Export PDF</span>
+            </button>
+        </div>
+
+        <!-- Master Results & Chart Section (Hidden initially) -->
+        <section id="resultsMasterContainer" class="hidden-section space-y-6 fade-in">
+            
+            <!-- Global Print Header (Visible only when printing in Modes 1, 3, 4) -->
+            <div id="printReportHeader" class="print-only text-sm text-black leading-relaxed">
+                <div class="print-header-border">
+                    <h1 class="text-2xl font-bold" id="rptLabName">Laboratory Name</h1>
+                    <h1 class="text-xl font-bold mt-2" id="rptTitle">Internal Quality Control (IQC) Analysis Report: Parameter (Date Range)</h1>
+                </div>
+                
+                <p class="mb-4">This report evaluates the internal quality control performance of the <strong id="rptKit"></strong> assay (REF: <strong id="rptRef"></strong>, Lot: <strong id="rptLot"></strong>, QC Material: <strong id="rptQcMat"></strong>). The Levey-Jennings control charts below are plotted from <strong id="rptN"></strong> analytical runs to monitor random error and systematic shift.</p>
+                
+                <h2 class="text-lg font-bold mt-4 mb-2">1. Statistical Calculations (Pooled N=<span id="rptN2"></span>)</h2>
+                <p class="mb-3">
+                    <span class="intro-no-cv">The control limits were firmly established by calculating the Mean ($\bar{x}$), Standard Deviation (SD) using Bessel's correction, and Z-Score ($Z$).</span>
+                    <span class="intro-with-cv">The control limits were firmly established by calculating the Mean ($\bar{x}$), Standard Deviation (SD) using Bessel's correction, Z-Score ($Z$), and Coefficient of Variation (CV %).</span>
+                </p>
+                
+                <div class="print-formula-box">
+                    <div class="print-formula-item">$\displaystyle \text{Mean } (\bar{x}) = \frac{\sum x}{N}$</div>
+                    <div class="print-formula-item sd-formula-item">$\displaystyle \text{SD } (\sigma) = \sqrt{\frac{\sum (x - \bar{x})^2}{N - 1}}$</div>
+                    <div class="print-formula-item z-formula-item">$\displaystyle Z = \frac{x - \bar{x}}{\sigma}$</div>
+                    <div class="print-formula-item cv-only">$\displaystyle \text{CV }\% = \left(\frac{\text{SD}}{\text{Mean}}\right) \times 100$</div>
+                </div>
+
+                <div id="printQcStatsArea" class="space-y-6 mb-6"></div>
+            </div>
+
+            <!-- Screen-Only UI QC Stats Area -->
+            <div id="uiQcStatsArea" class="space-y-6 screen-only"></div>
+
+            <!-- Westgard Rules Definitions (Print Only - Modes 1, 3, 4) -->
+            <div id="printWestgardSection" class="print-only text-sm text-black mt-6" style="page-break-before: auto;">
+                <h2 class="text-lg font-bold mb-2">2. Westgard Multi-Rule QC Evaluation</h2>
+                <p class="mb-2">The following six Westgard multi-rule decision criteria were applied to evaluate analytical run acceptability and differentiate random error from systematic error:</p>
+                <ul class="list-none pl-2 mb-4 space-y-2 text-xs">
+                    <li><strong>$1_{2s}$ Rule (Warning):</strong> One control observation exceeds the mean ±2SD limit. This is a warning that random error or systematic shift may be occurring. Accept the run but monitor closely.</li>
+                    <li><strong>$1_{3s}$ Rule (Reject):</strong> One control observation exceeds the mean ±3SD limit. Run is rejected due to unacceptable random error.</li>
+                    <li><strong>$2_{2s}$ Rule (Reject):</strong> Two consecutive control observations exceed the same mean + 2SD or - 2SD limit. Run is rejected due to systematic error.</li>
+                    <li><strong>$R_{4s}$ Rule (Reject):</strong> One control observation exceeds the +2 SD limit and the consecutive observation exceeds the -2 SD limit (spread of ≥4 SD). Run is rejected.</li>
+                    <li><strong>$4_{1s}$ Rule (Reject):</strong> Four consecutive control observations exceed the same mean +1 SD or -1 SD limit. Run is rejected due to systematic shift.</li>
+                    <li><strong>$10_x$ Rule (Reject):</strong> Ten consecutive control observations fall on the same side of the mean. Run is rejected due to prolonged systematic shift.</li>
+                </ul>
+            </div>
+
+            <!-- Optional Combined Multi-Control Z-Score Chart Toggle (Screen Only, shown when >= 2 QCs) -->
+            <div id="combinedZToggleBar" class="hidden-section glass-panel px-5 py-3.5 no-print screen-only fade-in flex flex-wrap items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                    <input type="checkbox" id="toggleCombinedZChart" class="w-4 h-4 accent-[#1e293b] cursor-pointer">
+                    <span class="text-sm font-semibold text-[#1e293b]">Show Combined Multi-Control Z-Score Chart (All Controls on -3 to +3 SD Axis)</span>
+                </label>
+                <span class="text-xs text-slate-500">Plots all active control levels together to spot simultaneous systematic shifts</span>
+            </div>
+
+            <!-- Global Charts Area (UI and Print) -->
+            <div id="dynamicQcChartsArea" class="space-y-6"></div>
+
+            <!-- Global Print Data Log (Visible only when printing - Modes 1, 3, 4) -->
+            <div id="printDataLogSection" class="print-only mt-8" style="page-break-before: always;">
+                <h2 class="text-lg font-bold mb-2">3. Analytical IQC Run Log</h2>
+                <table class="w-full text-left border-collapse border border-slate-300 text-xs">
+                    <thead>
+                        <tr class="bg-slate-100" id="printDataLogHeader"></tr>
+                    </thead>
+                    <tbody id="printDataLogBody"></tbody>
+                </table>
+                
+                <div class="print-sign mt-8">
+                    <div><strong>Performed by:</strong><br><br>____________________</div>
+                    <div><strong>Reviewed / Validated by:</strong><br><br>____________________</div>
+                    <div><strong>Date:</strong><br><br>____________________</div>
+                    <div><strong>Corrective & Preventive Action (CAPA):</strong><br><br>________________________________________</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Random QC Topic Scrolling Ticker -->
+        <div id="qcTickerBar" class="qc-ticker-bar no-print screen-only fade-in" title="Hover to pause | Click '?' above for full guide">
+            <div id="qcTickerTrack" class="qc-ticker-track"></div>
+        </div>
+    </div>
+
+    <!-- Responsive Print Options Modal (Desktop & Mobile) -->
+    <div id="printOptionsModal" class="hidden-section fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6 fade-in">
+            <div class="flex items-start justify-between border-b border-slate-200 pb-3 mb-4">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-[#1e293b]">PDF / Print Report Options</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select the clinical report format for printing or saving as PDF.</p>
+                </div>
+                <button id="closePrintModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3" id="printModeRadios">
+                <!-- Option 1 (Default) -->
+                <label class="print-option-card selected flex items-start gap-3">
+                    <input type="radio" name="printMode" value="print-mode-1" checked class="mt-1 w-4 h-4 text-[#1e293b] accent-[#1e293b] shrink-0">
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-800 flex flex-wrap items-center gap-2">
+                            <span>1. Standard IQC Report</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-wide bg-slate-800 text-white px-2 py-0.5 rounded-full">Default</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Includes Mean & SD formulas, target ranges, Westgard multi-rules, L-J charts, and QC run log with violations.</p>
+                    </div>
+                </label>
+
+                <!-- Option 2 -->
+                <label class="print-option-card flex items-start gap-3">
+                    <input type="radio" name="printMode" value="print-mode-2" class="mt-1 w-4 h-4 text-[#1e293b] accent-[#1e293b] shrink-0">
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-800">2. Standalone L-J Charts Only</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Prints 1 QC control chart per dedicated page along with its Control Level name, Mean, and SD limits (e.g., 3 QCs = 3 pages).</p>
+                    </div>
+                </label>
+
+                <!-- Option 3 -->
+                <label class="print-option-card flex items-start gap-3">
+                    <input type="radio" name="printMode" value="print-mode-3" class="mt-1 w-4 h-4 text-[#1e293b] accent-[#1e293b] shrink-0">
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-800">3. IQC Report with Overall CV%</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Full report including Mean, SD, and CV% formulas plus pooled CV% per control level. Excludes individual per-run CV% columns from the run log.</p>
+                    </div>
+                </label>
+
+                <!-- Option 4 -->
+                <label class="print-option-card flex items-start gap-3">
+                    <input type="radio" name="printMode" value="print-mode-4" class="mt-1 w-4 h-4 text-[#1e293b] accent-[#1e293b] shrink-0">
+                    <div class="text-sm">
+                        <div class="font-bold text-slate-800">4. Comprehensive IQC Report with Cumulative Run CV%</div>
+                        <p class="text-xs text-slate-500 mt-0.5">Full report including Mean, SD, and CV% formulas, pooled CV% per control, and running cumulative CV% for every analytical run in the data log.</p>
+                    </div>
+                </label>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
+                <button id="cancelPrintBtn" type="button" class="btn-secondary rounded-lg px-5 py-2.5 text-sm font-semibold w-full sm:w-auto">
+                    Cancel
+                </button>
+                <button id="confirmPrintBtn" type="button" class="glass-button rounded-lg px-6 py-2.5 text-sm font-semibold shadow w-full sm:w-auto flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span>Print / Save PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive IQC & CLSI Help Modal -->
+    <div id="helpModal" class="hidden-section fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-sm no-print">
+        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88vh] flex flex-col fade-in">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between border-b border-slate-200 px-5 py-4 shrink-0">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-bold text-[#1e293b]">Clinical IQC Reference Guide &amp; CLSI Rules</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Levey-Jennings Charts, Formulas, Westgard Multi-Rules &amp; CLSI C24 Standards</p>
+                </div>
+                <button id="closeHelpModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition" aria-label="Close Help">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+
+                <!-- 1. Levey-Jennings Chart -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">1. Levey-Jennings (L-J) Chart &amp; Graph Plotting</h4>
+                    <p>A <strong>Levey-Jennings chart</strong> is a graphical quality control tool used in clinical laboratories to monitor the analytical performance of an assay over time.</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1 text-xs sm:text-sm">
+                        <li><strong>How to Plot:</strong> The <strong>X-axis</strong> represents sequential analytical runs or dates. The <strong>Y-axis</strong> represents control values with horizontal reference lines drawn at the <strong>Mean ($\bar{x}$)</strong>, <strong>$\pm 1\text{ SD}$</strong>, <strong>$\pm 2\text{ SD}$</strong> (warning limits), and <strong>$\pm 3\text{ SD}$</strong> (rejection limits).</li>
+                        <li><strong>Importance:</strong> Immediately visualizes random errors (sudden spikes) and systematic errors (trends or shifts) before erroneous patient results are released.</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Mean -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">2. Arithmetic Mean ($\bar{x}$)</h4>
+                    <p>The central target value representing the average of all control measurements in a dataset.</p>
+                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{Mean } (\bar{x}) = \frac{\sum x}{N}$</div>
+                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Add all observed control values ($\sum x$) and divide by the total number of runs ($N$). <strong>Importance:</strong> Establishes the center line of the L-J chart and serves as the baseline for detecting bias or calibration drift.</p>
+                </div>
+
+                <!-- 3. Standard Deviation -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">3. Standard Deviation (SD / $\sigma$)</h4>
+                    <p>Measures the dispersion or spread of individual QC results around the mean using <strong>Bessel's correction ($N - 1$)</strong> for sample data.</p>
+                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{SD } (\sigma) = \sqrt{\frac{\sum (x - \bar{x})^2}{N - 1}}$</div>
+                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Subtract the mean from each value, square each difference, sum them, divide by $N - 1$, and take the square root. <strong>Importance:</strong> Defines the $\pm 1\text{ SD}$, $\pm 2\text{ SD}$, and $\pm 3\text{ SD}$ control boundaries. In a normal distribution, ~68% of values fall within $\pm 1\text{ SD}$, ~95% within $\pm 2\text{ SD}$, and ~99.7% within $\pm 3\text{ SD}$.</p>
+                </div>
+
+                <!-- 4. Z-Score -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">4. Z-Score ($Z$ / Standard Deviation Index)</h4>
+                    <p>Indicates how many standard deviations a single QC observation lies above ($+$) or below ($-$) the mean.</p>
+                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle Z = \frac{x - \bar{x}}{\sigma}$</div>
+                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Subtract the mean from the observed value and divide by 1 SD. <strong>Importance:</strong> Converts different control levels (e.g., Low vs. High) onto a single unitless scale, directly driving Westgard rules and EQAS/proficiency peer comparisons (acceptable $|Z| \le 2.0$).</p>
+                </div>
+
+                <!-- 5. CV% -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">5. Coefficient of Variation (CV %)</h4>
+                    <p>Expresses the Standard Deviation as a percentage of the Mean, providing a standardized measure of analytical imprecision.</p>
+                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{CV }\% = \left(\frac{\text{SD}}{\text{Mean}}\right) \times 100$</div>
+                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Divide 1 SD by the Mean and multiply by 100. <strong>Importance:</strong> Allows precision comparison across different assays, instruments, and concentration levels. Lower CV% indicates better repeatability/reproducibility (for ELISA controls, typically $\le 10\text{--}15\%$ depending on kit specifications).</p>
+                </div>
+
+                <!-- 6. Westgard Multi-Rules -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">6. Westgard Multi-Rules</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                        <li><strong>$1_{2s}$ (Warning):</strong> 1 point exceeds $\pm 2\text{ SD}$. Triggers inspection of other rules; not a standalone rejection.</li>
+                        <li><strong>$1_{3s}$ (Reject — Random Error):</strong> 1 point exceeds $\pm 3\text{ SD}$. Reject run immediately.</li>
+                        <li><strong>$2_{2s}$ (Reject — Systematic Error):</strong> 2 consecutive points exceed the same $+2\text{ SD}$ or $-2\text{ SD}$ limit.</li>
+                        <li><strong>$R_{4s}$ (Reject — Random Error):</strong> Consecutive points span opposite $2\text{ SD}$ limits (total spread $> 4\text{ SD}$).</li>
+                        <li><strong>$4_{1s}$ (Reject — Systematic Shift):</strong> 4 consecutive points exceed the same $+1\text{ SD}$ or $-1\text{ SD}$ limit.</li>
+                        <li><strong>$10_x$ (Reject — Systematic Bias):</strong> 10 consecutive points fall on the same side of the mean.</li>
+                    </ul>
+                </div>
+
+                <!-- 7. CLSI Guidelines -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">7. CLSI Guidelines (CLSI C24 — Statistical Quality Control)</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                        <li><strong>Establishing Initial Mean &amp; SD:</strong> CLSI C24 recommends collecting at least <strong>20 independent control measurements over at least 20 separate days</strong> (or runs) to establish a laboratory's own valid Mean and SD.</li>
+                        <li><strong>Manufacturer vs. Lab Limits:</strong> Manufacturer insert ranges are broad temporary guides; each laboratory must establish its own tighter statistical limits once 20 runs are accumulated.</li>
+                        <li><strong>Outlier Exclusion:</strong> Confirmed out-of-control runs (e.g., $1_{3s}$ errors or pipetting/reagent mistakes) should be investigated, documented with CAPA, and excluded when calculating long-term Mean, SD, and CV%.</li>
+                        <li><strong>Lot Changes &amp; Ongoing Monitoring:</strong> Run parallel testing when switching reagent or control lots, and review L-J charts monthly for shifts, trends, and cumulative CV% stability.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="border-t border-slate-200 px-5 py-3 flex justify-end shrink-0">
+                <button id="okHelpModalBtn" type="button" class="glass-button rounded-lg px-6 py-2 text-sm font-semibold">Close Guide</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let qcs = []; 
+        let allDataPoints = {}; 
+        let allViolations = {}; 
+        let lastComputedList = [];
+        let lastReportMeta = {};
+        let chartInstances = [];
+
+        // Custom Chart.js plugin for Lot Change Vertical Divider Lines
+        const lotDividerPlugin = {
+            id: 'lotDividerPlugin',
+            afterDatasetsDraw(chart, args, pluginOptions) {
+                const markers = pluginOptions && pluginOptions.markers ? pluginOptions.markers : [];
+                if (!markers.length) return;
+                const { ctx, chartArea, scales } = chart;
+                const xScale = scales.x;
+                if (!xScale || !chartArea) return;
+
+                ctx.save();
+                markers.forEach(m => {
+                    const xPos = xScale.getPixelForValue(m.index);
+                    if (xPos < chartArea.left || xPos > chartArea.right) return;
+
+                    // Vertical dashed divider line
+                    ctx.beginPath();
+                    ctx.setLineDash([6, 4]);
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 2;
+                    ctx.moveTo(xPos, chartArea.top);
+                    ctx.lineTo(xPos, chartArea.bottom);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Labeled badge at top of divider
+                    const labelText = m.label || 'New Lot';
+                    ctx.font = 'bold 10px Inter, system-ui, sans-serif';
+                    const textW = ctx.measureText(labelText).width;
+                    const boxW = textW + 10;
+                    const boxH = 16;
+                    let boxX = xPos - boxW / 2;
+                    if (boxX < chartArea.left + 2) boxX = chartArea.left + 2;
+                    if (boxX + boxW > chartArea.right - 2) boxX = chartArea.right - boxW - 2;
+                    const boxY = chartArea.top + 4;
+
+                    ctx.fillStyle = '#eef2ff';
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 1;
+                    ctx.fillRect(boxX, boxY, boxW, boxH);
+                    ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+                    ctx.fillStyle = '#3730a3';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(labelText, boxX + boxW / 2, boxY + boxH / 2);
+                });
+                ctx.restore();
+            }
+        };
+
+        // Solid white background plugin for crisp PNG capture in Excel export
+        const whiteBgPlugin = {
+            id: 'whiteBgPlugin',
+            beforeDraw(chart) {
+                const { ctx, width, height } = chart;
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.restore();
+            }
+        };
+
+        const totalQCsSelect = document.getElementById('totalQCs');
+        const qcConfigsContainer = document.getElementById('qcConfigsContainer');
+        const confirmConfigBtn = document.getElementById('confirmConfigBtn');
+        const step2MasterContainer = document.getElementById('step2MasterContainer');
+        const globalActionContainer = document.getElementById('globalActionContainer');
+        const globalCalculateBtn = document.getElementById('globalCalculateBtn');
+        const globalExportExcelBtn = document.getElementById('globalExportExcelBtn');
+        const globalPrintBtn = document.getElementById('globalPrintBtn');
+        const combinedZToggleBar = document.getElementById('combinedZToggleBar');
+        const toggleCombinedZChart = document.getElementById('toggleCombinedZChart');
+        const resultsMasterContainer = document.getElementById('resultsMasterContainer');
+        
+        const printQcStatsArea = document.getElementById('printQcStatsArea');
+        const uiQcStatsArea = document.getElementById('uiQcStatsArea');
+        const dynamicQcChartsArea = document.getElementById('dynamicQcChartsArea');
+
+        const printOptionsModal = document.getElementById('printOptionsModal');
+        const closePrintModalBtn = document.getElementById('closePrintModalBtn');
+        const cancelPrintBtn = document.getElementById('cancelPrintBtn');
+        const confirmPrintBtn = document.getElementById('confirmPrintBtn');
+        const dynamicPageOrientation = document.getElementById('dynamicPageOrientation');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            for (let i = 1; i <= 10; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                if (i === 2) opt.selected = true;
+                totalQCsSelect.appendChild(opt);
+            }
+            renderQcConfigInputs();
+
+            // Highlight selected print option card
+            document.querySelectorAll('input[name="printMode"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    document.querySelectorAll('.print-option-card').forEach(card => card.classList.remove('selected'));
+                    radio.closest('.print-option-card').classList.add('selected');
+                });
+            });
+        });
+
+        totalQCsSelect.addEventListener('change', renderQcConfigInputs);
+
+        function renderQcConfigInputs() {
+            const count = parseInt(totalQCsSelect.value);
+            qcConfigsContainer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                qcConfigsContainer.innerHTML += `
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 fade-in">
+                        <h3 class="font-bold text-slate-700 mb-3">QC Level ${i + 1}</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="flex flex-col">
+                                <label class="text-sm mb-1 font-medium text-slate-700">Number of Analytical Runs (Default 20):</label>
+                                <select id="qcNumVals-${i}" class="glass-input rounded-lg p-2.5 w-full">
+                                    ${Array.from({length: 1000}, (_, idx) => `<option value="${idx+1}" ${idx+1===20 ? 'selected' : ''}>${idx+1}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-sm mb-1 font-medium text-slate-700">Control Level Designation:</label>
+                                <select id="qcType-${i}" class="glass-input rounded-lg p-2.5 w-full qc-type-select">
+                                    <option value="" disabled>Select Control Level...</option>
+                                    <option value="High Control" ${i===0 ? 'selected':''}>High Control (HC)</option>
+                                    <option value="Low Control" ${i===1 ? 'selected':''}>Low Control (LC)</option>
+                                    <option value="Positive Control">Positive Control (PC)</option>
+                                    <option value="Negative Control">Negative Control (NC)</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col">
+                                <label class="text-sm mb-1 font-medium text-slate-700">Measurement Unit (e.g. RU/mL):</label>
+                                <input type="text" id="qcUnit-${i}" class="glass-input rounded-lg p-2.5 w-full" placeholder="e.g. RU/mL">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getTodayDDMMYYYY() {
+            const today = new Date();
+            let mm = today.getMonth() + 1;
+            let dd = today.getDate();
+            return (dd < 10 ? '0'+dd : dd) + '/' + (mm < 10 ? '0'+mm : mm) + '/' + today.getFullYear();
+        }
+
+        function formatISODateDDMMYYYY(isoStr) {
+            if (!isoStr || !isoStr.includes('-')) return isoStr;
+            const [y, m, d] = isoStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        confirmConfigBtn.addEventListener('click', () => {
+            qcs = [];
+            const count = parseInt(totalQCsSelect.value);
+            
+            for (let i = 0; i < count; i++) {
+                const typeSelect = document.getElementById(`qcType-${i}`);
+                const numVals = document.getElementById(`qcNumVals-${i}`);
+                const unitInput = document.getElementById(`qcUnit-${i}`);
+                
+                if (!typeSelect.value) {
+                    alert(`Please select a Control Level Designation for QC Level ${i+1}.`);
+                    return;
+                }
+                
+                let controlName = typeSelect.value;
+                if(controlName === "High Control") controlName = "HC";
+                if(controlName === "Low Control") controlName = "LC";
+                if(controlName === "Positive Control") controlName = "PC";
+                if(controlName === "Negative Control") controlName = "NC";
+
+                qcs.push({
+                    index: i,
+                    typeFull: typeSelect.value,
+                    typeShort: controlName,
+                    unit: unitInput.value.trim(),
+                    numValues: parseInt(numVals.value) || 20
+                });
+            }
+
+            buildStep2Interfaces();
+            step2MasterContainer.classList.remove('hidden-section');
+            globalActionContainer.classList.remove('hidden-section');
+            resultsMasterContainer.classList.add('hidden-section');
+            globalExportExcelBtn.classList.add('hidden-section');
+            globalPrintBtn.classList.add('hidden-section');
+        });
+
+        function buildStep2Interfaces() {
+            step2MasterContainer.innerHTML = '';
+            qcs.forEach(qc => {
+                const unitDisplay = qc.unit ? `(${qc.unit})` : '';
+                const step2HTML = `
+                <section class="glass-panel p-6 no-print qc-step-2 fade-in screen-only" data-qcindex="${qc.index}">
+                    <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2">Step 2: Analytical Data Entry (QC ${qc.index + 1}: ${qc.typeFull})</h2>
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 mb-6">
+                        <label class="flex items-center gap-2 cursor-pointer p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition w-full">
+                            <input type="radio" name="entryMethod-${qc.index}" value="spreadsheet" class="w-5 h-5 text-[#1e293b]">
+                            <span class="font-medium text-slate-700">Download / Upload Spreadsheet</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition w-full">
+                            <input type="radio" name="entryMethod-${qc.index}" value="direct" class="w-5 h-5 text-[#1e293b]">
+                            <span class="font-medium text-slate-700">Direct Web Table Entry</span>
+                        </label>
+                    </div>
+
+                    <div id="spreadsheetOptions-${qc.index}" class="hidden-section bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 fade-in">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-medium text-slate-700 mb-2">1. Download Data Template</h3>
+                                <div class="flex gap-2 mb-2">
+                                    <select id="exportFormat-${qc.index}" class="glass-input rounded-lg p-2 flex-grow">
+                                        <option value="csv">CSV Format (.csv)</option>
+                                        <option value="xlsx">Excel Format (.xlsx)</option>
+                                    </select>
+                                    <button onclick="downloadTemplate(${qc.index})" class="glass-button rounded-lg px-4 py-2 font-medium">Download</button>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-slate-700 mb-2">2. Upload Populated Sheet</h3>
+                                <label class="glass-button btn-secondary rounded-lg p-2 w-full flex items-center justify-center cursor-pointer font-medium h-[42px]">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    Upload File (.csv or .xlsx)
+                                    <input type="file" id="dataUpload-${qc.index}" onchange="handleFileUpload(event, ${qc.index})" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" class="hidden">
+                                </label>
+                                <p id="uploadStatus-${qc.index}" class="text-xs text-slate-500 mt-1 text-center"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="directEntryOptions-${qc.index}" class="hidden-section fade-in">
+                        <div class="overflow-x-auto overflow-y-auto max-h-[400px] border border-slate-200 rounded-lg">
+                            <table class="w-full text-left border-collapse bg-white min-w-[640px]">
+                                <thead>
+                                    <tr class="sticky top-0 bg-slate-100 backdrop-blur-md shadow-sm z-10">
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700 w-14 text-center">Run #</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700">Date (DD/MM/YYYY)</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700">${qc.typeShort} Value ${unitDisplay}</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700">Remarks</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700 w-16 text-center" title="Exclude confirmed failed run from Mean/SD/CV% per CLSI C24">Exclude</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700 w-20 text-center" title="Mark a reagent or control lot change on this run">New Lot</th>
+                                        <th class="p-2.5 text-xs sm:text-sm font-semibold text-slate-700 w-12 text-center" title="Remove row">Del</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dataTableBody-${qc.index}"></tbody>
+                            </table>
+                        </div>
+                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs text-slate-500">Tip: Check <strong>Exclude</strong> to omit confirmed failed runs from Mean/SD/CV% (plotted as hollow red markers). Check <strong>New Lot</strong> to draw a vertical lot-change divider.</span>
+                            <button type="button" onclick="addTableRow(${qc.index})" class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                <span class="text-base leading-none font-bold">+</span>
+                                <span>Add Row</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 border-t border-slate-200 pt-4 hidden-section fade-in" id="calculateSection-${qc.index}">
+                        <div class="mb-5 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <label class="text-sm mb-1 font-medium text-slate-700 block">Control Limit Basis:</label>
+                            <select id="limitMethod-${qc.index}" onchange="toggleManualLimits(${qc.index})" class="glass-input rounded-lg p-2.5 w-full mb-4">
+                                <option value="calculated" selected>Calculate Mean and SD from current dataset</option>
+                                <option value="lab">Laboratory-established target limits</option>
+                                <option value="mfg">Manufacturer-assigned target limits</option>
+                            </select>
+
+                            <div id="manualLimitsContainer-${qc.index}" class="hidden-section grid grid-cols-1 md:grid-cols-3 gap-4 fade-in">
+                                <div class="flex flex-col">
+                                    <label class="text-sm mb-1 font-medium text-slate-700">Target Mean ${unitDisplay}:</label>
+                                    <input type="number" step="any" id="targetMean-${qc.index}" class="glass-input rounded-lg p-2.5 w-full">
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-sm mb-1 font-medium text-slate-700">Target 1 SD ${unitDisplay}:</label>
+                                    <input type="number" step="any" id="target1SD-${qc.index}" oninput="syncManualLimits(${qc.index}, '1SD')" class="glass-input rounded-lg p-2.5 w-full">
+                                </div>
+                                <div class="flex flex-col">
+                                    <label class="text-sm mb-1 font-medium text-slate-700">Target 2 SD ${unitDisplay}:</label>
+                                    <input type="number" step="any" id="target2SD-${qc.index}" oninput="syncManualLimits(${qc.index}, '2SD')" class="glass-input rounded-lg p-2.5 w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                `;
+                step2MasterContainer.insertAdjacentHTML('beforeend', step2HTML);
+                
+                generateTableRows(qc.index, qc.numValues);
+
+                document.getElementsByName(`entryMethod-${qc.index}`).forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const method = e.target.value;
+                        document.getElementById(`calculateSection-${qc.index}`).classList.remove('hidden-section');
+                        if (method === 'spreadsheet') {
+                            document.getElementById(`spreadsheetOptions-${qc.index}`).classList.remove('hidden-section');
+                            document.getElementById(`directEntryOptions-${qc.index}`).classList.add('hidden-section');
+                        } else {
+                            document.getElementById(`spreadsheetOptions-${qc.index}`).classList.add('hidden-section');
+                            document.getElementById(`directEntryOptions-${qc.index}`).classList.remove('hidden-section');
+                        }
+                    });
+                });
+            });
+        }
+
+        function createTableRowElement(qcIndex, runNum, valDate, valData, valRemarks, isExcluded = false, isNewLot = false) {
+            const tr = document.createElement('tr');
+            tr.className = `border-b border-slate-100 hover:bg-slate-50 transition-colors ${isExcluded ? 'bg-red-50/50' : ''}`;
+            tr.innerHTML = `
+                <td class="p-2.5 font-mono text-sm text-slate-500 text-center row-run-num">${runNum}</td>
+                <td class="p-2"><input type="text" class="glass-input w-full rounded p-2 text-sm qc-date-${qcIndex}" placeholder="DD/MM/YYYY" value="${valDate}"></td>
+                <td class="p-2"><input type="number" step="any" class="glass-input w-full rounded p-2 text-sm font-mono qc-value-${qcIndex}" placeholder="0.00" value="${valData}"></td>
+                <td class="p-2"><input type="text" class="glass-input w-full rounded p-2 text-sm qc-remarks-${qcIndex}" placeholder="(e.g. Plate 1)" value="${valRemarks}"></td>
+                <td class="p-2 text-center"><input type="checkbox" class="w-4 h-4 accent-red-600 cursor-pointer qc-exclude-${qcIndex}" title="Exclude from Mean/SD/CV%" ${isExcluded ? 'checked' : ''} onchange="this.closest('tr').classList.toggle('bg-red-50/50', this.checked)"></td>
+                <td class="p-2 text-center"><input type="checkbox" class="w-4 h-4 accent-indigo-600 cursor-pointer qc-newlot-${qcIndex}" title="Mark New Lot Divider" ${isNewLot ? 'checked' : ''}></td>
+                <td class="p-2 text-center"><button type="button" onclick="removeTableRow(${qcIndex}, this)" class="text-slate-400 hover:text-red-600 font-bold text-base px-1.5 py-0.5 rounded hover:bg-red-50 transition" title="Remove row" aria-label="Remove row">&times;</button></td>
+            `;
+            return tr;
+        }
+
+        function renumberTableRows(qcIndex) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach((tr, idx) => {
+                const numCell = tr.querySelector('.row-run-num');
+                if (numCell) numCell.textContent = idx + 1;
+            });
+            const sel = document.getElementById(`qcNumVals-${qcIndex}`);
+            if (sel && rows.length >= 1 && rows.length <= 1000) sel.value = rows.length;
+            if (qcs[qcIndex]) qcs[qcIndex].numValues = rows.length;
+        }
+
+        window.addTableRow = function(qcIndex) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            const existingRows = tbody.querySelectorAll('tr');
+            const nextRun = existingRows.length + 1;
+            const todayStr = getTodayDDMMYYYY();
+            const tr = createTableRowElement(qcIndex, nextRun, todayStr, '', '', false, false);
+            tbody.appendChild(tr);
+            renumberTableRows(qcIndex);
+            tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        window.removeTableRow = function(qcIndex, btnEl) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            if (tbody.querySelectorAll('tr').length <= 2) {
+                alert('At least 2 rows are required for QC calculation.');
+                return;
+            }
+            const tr = btnEl.closest('tr');
+            if (tr) tr.remove();
+            renumberTableRows(qcIndex);
+        }
+
+        window.generateTableRows = function(qcIndex, numRows, prefillData = null) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            tbody.innerHTML = '';
+            const todayStr = getTodayDDMMYYYY();
+            
+            for (let i = 1; i <= numRows; i++) {
+                const valDate = prefillData && prefillData[i-1] && prefillData[i-1].date ? prefillData[i-1].date : todayStr;
+                const valData = prefillData && prefillData[i-1] && prefillData[i-1].value !== undefined && !isNaN(prefillData[i-1].value) ? prefillData[i-1].value : '';
+                const valRemarks = prefillData && prefillData[i-1] && prefillData[i-1].remarks ? prefillData[i-1].remarks : '';
+                const isExcluded = prefillData && prefillData[i-1] ? Boolean(prefillData[i-1].excluded) : false;
+                const isNewLot = prefillData && prefillData[i-1] ? Boolean(prefillData[i-1].newLot) : false;
+
+                tbody.appendChild(createTableRowElement(qcIndex, i, valDate, valData, valRemarks, isExcluded, isNewLot));
+            }
+        }
+
+        window.downloadTemplate = function(qcIndex) {
+            const format = document.getElementById(`exportFormat-${qcIndex}`).value;
+            const qc = qcs.find(q => q.index === qcIndex);
+            const todayStr = getTodayDDMMYYYY();
+            const unitDisplay = qc.unit ? ` (${qc.unit})` : '';
+            const wsData = [];
+            for (let i = 1; i <= qc.numValues; i++) {
+                wsData.push({ "Run": i, "Date (DD/MM/YYYY)": todayStr, [`${qc.typeShort} Value${unitDisplay}`]: "", "Remarks": "" });
+            }
+            const ws = XLSX.utils.json_to_sheet(wsData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "QC_Data");
+            XLSX.writeFile(wb, `QC_Template_${qc.typeShort}.${format}`);
+        }
+
+        window.handleFileUpload = function(e, qcIndex) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById(`uploadStatus-${qcIndex}`);
+            statusEl.textContent = `Processing...`;
+            
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const workbook = XLSX.read(evt.target.result, { type: 'binary' });
+                    const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    if (json.length === 0) throw new Error("File is empty");
+
+                    const parsedData = json.map(row => {
+                        const keys = Object.keys(row);
+                        const exclKey = keys.find(k => /excl/i.test(k));
+                        const lotKey = keys.find(k => /lot/i.test(k));
+                        const toBool = (v) => v === true || /^(yes|true|1|y)$/i.test(String(v || '').trim());
+                        return {
+                            run: row[keys[0]] || '',
+                            date: row[keys[1]] || '',
+                            value: row[keys[2]] !== undefined ? parseFloat(row[keys[2]]) : '',
+                            remarks: row[keys[3]] || '',
+                            excluded: exclKey ? toBool(row[exclKey]) : false,
+                            newLot: lotKey ? toBool(row[lotKey]) : false
+                        };
+                    });
+                    
+                    document.getElementById(`qcNumVals-${qcIndex}`).value = parsedData.length;
+                    qcs[qcIndex].numValues = parsedData.length;
+                    generateTableRows(qcIndex, parsedData.length, parsedData);
+                    
+                    statusEl.textContent = `Loaded ${parsedData.length} rows.`;
+                    statusEl.className = "text-xs text-green-600 mt-1 text-center font-medium";
+                    document.querySelector(`input[name="entryMethod-${qcIndex}"][value="direct"]`).click();
+                } catch (err) {
+                    statusEl.textContent = `Error: ${err.message}`;
+                    statusEl.className = "text-xs text-red-600 mt-1 text-center font-medium";
+                }
+            };
+            reader.readAsBinaryString(file);
+        }
+
+        window.toggleManualLimits = function(qcIndex) {
+            const val = document.getElementById(`limitMethod-${qcIndex}`).value;
+            const cont = document.getElementById(`manualLimitsContainer-${qcIndex}`);
+            if (val === 'lab' || val === 'mfg') { cont.style.display = 'grid'; cont.classList.remove('hidden-section'); } 
+            else { cont.style.display = 'none'; cont.classList.add('hidden-section'); }
+        }
+
+        window.syncManualLimits = function(qcIndex, source) {
+            if(source === '1SD') {
+                const v = parseFloat(document.getElementById(`target1SD-${qcIndex}`).value);
+                document.getElementById(`target2SD-${qcIndex}`).value = !isNaN(v) ? (v * 2).toFixed(3) : '';
+            } else {
+                const v = parseFloat(document.getElementById(`target2SD-${qcIndex}`).value);
+                document.getElementById(`target1SD-${qcIndex}`).value = !isNaN(v) ? (v / 2).toFixed(3) : '';
+            }
+        }
+
+        globalCalculateBtn.addEventListener('click', () => {
+            // Destroy previous Chart.js instances to prevent memory leaks
+            chartInstances.forEach(c => { try { c.destroy(); } catch (_) {} });
+            chartInstances = [];
+
+            allDataPoints = {};
+            allViolations = {};
+            
+            printQcStatsArea.innerHTML = '';
+            uiQcStatsArea.innerHTML = '';
+            dynamicQcChartsArea.innerHTML = '';
+            
+            let headerHTML = `<th class="p-2 text-center whitespace-nowrap">Run</th><th class="p-2 whitespace-nowrap">Date</th>`;
+            qcs.forEach(qc => { 
+                const uStr = qc.unit ? ` (${qc.unit})` : '';
+                headerHTML += `<th class="p-2 whitespace-nowrap">${qc.typeShort}${uStr}</th><th class="p-2 whitespace-nowrap">${qc.typeShort} Z</th><th class="p-2 whitespace-nowrap per-run-cv-col">${qc.typeShort} CV%</th>`; 
+            });
+            headerHTML += `<th class="p-2 whitespace-nowrap">Analytical Status / Remarks</th>`;
+            
+            document.getElementById('printDataLogHeader').innerHTML = headerHTML;
+
+            let maxRows = 0;
+            let successFlag = true;
+            const pLabName = document.getElementById('labName').value.trim() || 'Laboratory Name';
+            const pParam = document.getElementById('paramName').value.trim() || 'Parameter';
+            const pKit = document.getElementById('kitName').value.trim() || '-';
+            const pRef = document.getElementById('refNo').value.trim() || '-';
+            const pLot = document.getElementById('lotNo').value.trim() || '-';
+            const pQcMat = document.getElementById('qcMaterial').value.trim() || '-';
+            const fD_raw = document.getElementById('fromDate').value;
+            const tD_raw = document.getElementById('toDate').value;
+
+            // Pre-validate all QCs before rendering
+            const qcComputedList = [];
+            for (const qc of qcs) {
+                const dates = document.querySelectorAll(`.qc-date-${qc.index}`);
+                const values = document.querySelectorAll(`.qc-value-${qc.index}`);
+                const remarksInputs = document.querySelectorAll(`.qc-remarks-${qc.index}`);
+                const excludeInputs = document.querySelectorAll(`.qc-exclude-${qc.index}`);
+                const newLotInputs = document.querySelectorAll(`.qc-newlot-${qc.index}`);
+                
+                let dp = [];
+                for (let i = 0; i < values.length; i++) {
+                    const valStr = values[i].value.trim();
+                    if (valStr !== '') {
+                        const val = parseFloat(valStr);
+                        if (!isNaN(val)) {
+                            dp.push({
+                                index: i,
+                                val: val,
+                                date: dates[i].value.trim() || `Run ${i+1}`,
+                                rem: remarksInputs[i].value.trim(),
+                                excluded: excludeInputs[i] ? excludeInputs[i].checked : false,
+                                newLot: newLotInputs[i] ? newLotInputs[i].checked : false
+                            });
+                        }
+                    }
+                }
+
+                const includedDp = dp.filter(x => !x.excluded);
+                const excludedCount = dp.length - includedDp.length;
+
+                if (includedDp.length < 2) {
+                    alert(`Insufficient included observations for QC ${qc.index + 1} (${qc.typeShort}). At least 2 non-excluded analytical runs are required.`);
+                    successFlag = false;
+                    break;
+                }
+                if (dp.length > maxRows) maxRows = dp.length;
+
+                // Calculate Mean, SD (Bessel N-1) strictly from non-excluded runs per CLSI C24
+                const n = includedDp.length;
+                const totalRuns = dp.length;
+                const sum = includedDp.reduce((a, b) => a + b.val, 0);
+                const calcMean = sum / n;
+                const squaredDiffs = includedDp.map(x => Math.pow(x.val - calcMean, 2));
+                const variance = squaredDiffs.reduce((a, b) => a + b, 0) / (n - 1);
+                const calcSD = Math.sqrt(variance);
+
+                let evalMean = calcMean;
+                let evalSD = calcSD;
+
+                const limMethod = document.getElementById(`limitMethod-${qc.index}`).value;
+                if (limMethod === 'lab' || limMethod === 'mfg') {
+                    const mMean = parseFloat(document.getElementById(`targetMean-${qc.index}`).value);
+                    const m1SD = parseFloat(document.getElementById(`target1SD-${qc.index}`).value);
+                    if (isNaN(mMean) || isNaN(m1SD) || m1SD <= 0) {
+                        alert(`Please enter valid Target Mean and Target 1 SD (> 0) for QC ${qc.index + 1} (${qc.typeShort}).`);
+                        successFlag = false;
+                        break;
+                    }
+                    evalMean = mMean;
+                    evalSD = m1SD;
+                } else if (evalSD <= 0) {
+                    alert(`Standard Deviation is 0 for QC ${qc.index + 1} (${qc.typeShort}) because all entered values are identical. Cannot compute Z-scores.`);
+                    successFlag = false;
+                    break;
+                }
+
+                // Coefficient of Variation: CV% = (SD / |Mean|) * 100
+                const evalCV = evalMean !== 0 ? (evalSD / Math.abs(evalMean)) * 100 : 0;
+
+                qcComputedList.push({ qc, dp, n, totalRuns, excludedCount, limMethod, evalMean, evalSD, evalCV });
+            }
+
+            if (!successFlag) return;
+
+            let pDates = '';
+            if (fD_raw && tD_raw) {
+                pDates = ` (${formatISODateDDMMYYYY(fD_raw)} to ${formatISODateDDMMYYYY(tD_raw)})`;
+            } else if (qcComputedList.length > 0 && qcComputedList[0].dp.length > 0) {
+                const firstD = qcComputedList[0].dp[0].date;
+                const lastD = qcComputedList[0].dp[qcComputedList[0].dp.length - 1].date;
+                pDates = ` (${firstD} to ${lastD})`;
+            }
+
+            const violationAlertClasses = {
+                red: { box: 'bg-red-50 text-red-800 border-red-200', strong: 'text-red-900' },
+                amber: { box: 'bg-amber-50 text-amber-800 border-amber-200', strong: 'text-amber-900' }
+            };
+
+            qcComputedList.forEach(({ qc, dp, n, totalRuns, excludedCount, limMethod, evalMean, evalSD, evalCV }) => {
+                const p1 = evalMean + evalSD, p2 = evalMean + (2 * evalSD), p3 = evalMean + (3 * evalSD);
+                const m1 = evalMean - evalSD, m2 = evalMean - (2 * evalSD), m3 = evalMean - (3 * evalSD);
+
+                let violations = [];
+                let pointBgColors = [];
+                let pointBorderColors = [];
+                let pointBorderWidths = [];
+                let pointRadii = [];
+                const activeZScores = [];
+                const lotMarkers = [];
+
+                dp.forEach((d, i) => {
+                    const z = (d.val - evalMean) / evalSD;
+                    d.z = z;
+
+                    if (d.newLot) {
+                        lotMarkers.push({ index: i, label: 'New Lot' });
+                    }
+
+                    if (d.excluded) {
+                        // Distinct hollow red marker for excluded failed runs (CLSI C24)
+                        pointBgColors.push('#ffffff');
+                        pointBorderColors.push('#ef4444');
+                        pointBorderWidths.push(2.5);
+                        pointRadii.push(6);
+                        return;
+                    }
+
+                    activeZScores.push(z);
+                    const aIdx = activeZScores.length - 1;
+
+                    if (Math.abs(z) > 3) violations.push({ index: i, qcIdx: qc.index, rule: '$1_{3s}$', rulePlain: '1_3s', type: 'Reject', color: 'red' });
+                    if (Math.abs(z) > 2 && Math.abs(z) <= 3) violations.push({ index: i, qcIdx: qc.index, rule: '$1_{2s}$', rulePlain: '1_2s', type: 'Warning', color: 'amber' });
+
+                    if (aIdx >= 1) {
+                        const prevZ = activeZScores[aIdx - 1];
+                        if ((z > 2 && prevZ > 2) || (z < -2 && prevZ < -2)) violations.push({ index: i, qcIdx: qc.index, rule: '$2_{2s}$', rulePlain: '2_2s', type: 'Reject', color: 'red' });
+                        if ((z > 2 && prevZ < -2) || (z < -2 && prevZ > 2)) violations.push({ index: i, qcIdx: qc.index, rule: '$R_{4s}$', rulePlain: 'R_4s', type: 'Reject', color: 'red' });
+                    }
+                    if (aIdx >= 3) {
+                        const zV = [z, activeZScores[aIdx - 1], activeZScores[aIdx - 2], activeZScores[aIdx - 3]];
+                        if (zV.every(v => v > 1) || zV.every(v => v < -1)) violations.push({ index: i, qcIdx: qc.index, rule: '$4_{1s}$', rulePlain: '4_1s', type: 'Reject', color: 'red' });
+                    }
+                    if (aIdx >= 9) {
+                        let sameSide = true;
+                        const side = z > 0 ? 1 : -1;
+                        for (let j = 0; j < 10; j++) {
+                            const curZ = activeZScores[aIdx - j];
+                            if ((side === 1 && curZ <= 0) || (side === -1 && curZ >= 0)) { sameSide = false; break; }
+                        }
+                        if (sameSide) violations.push({ index: i, qcIdx: qc.index, rule: '$10_x$', rulePlain: '10_x', type: 'Reject', color: 'red' });
+                    }
+
+                    const pointV = violations.filter(v => v.index === i);
+                    let ptCol = '#4c8dff';
+                    if (pointV.some(v => v.type === 'Reject')) ptCol = '#ef4444';
+                    else if (pointV.some(v => v.type === 'Warning')) ptCol = '#f59e0b';
+
+                    pointBgColors.push(ptCol);
+                    pointBorderColors.push(ptCol);
+                    pointBorderWidths.push(1.5);
+                    pointRadii.push(5);
+                });
+
+                allDataPoints[qc.index] = dp;
+                allViolations[qc.index] = violations;
+
+                const limTextMap = {
+                    'calculated': 'Calculated from Current Dataset',
+                    'lab': 'Laboratory-Established Target Limits',
+                    'mfg': 'Manufacturer-Assigned Target Limits'
+                };
+                const uStr = qc.unit ? ` ${qc.unit}` : '';
+
+                const printStatsHTML = `
+                    <div style="page-break-inside: avoid;">
+                        <h3 class="font-bold underline text-base mb-1">${qc.typeFull} (${qc.typeShort})</h3>
+                        <p><strong>Evaluated Using:</strong> ${limTextMap[limMethod]}</p>
+                        ${excludedCount > 0 ? `<p><strong>Included Runs:</strong> ${n} of ${totalRuns} (${excludedCount} excluded per CLSI C24)</p>` : ''}
+                        <p><strong>Calculated Mean:</strong> ${evalMean.toFixed(3)}${uStr}</p>
+                        <p><strong>Calculated 1 SD:</strong> ${evalSD.toFixed(3)}${uStr}</p>
+                        <p class="cv-only"><strong>Calculated CV %:</strong> ${evalCV.toFixed(2)}%</p>
+                        <p class="font-bold underline mt-2 mb-1">Target Ranges:</p>
+                        <p>±1 SD: ${m1.toFixed(3)} to ${p1.toFixed(3)}${uStr}</p>
+                        <p>±2 SD: ${m2.toFixed(3)} to ${p2.toFixed(3)}${uStr}</p>
+                        <p>±3 SD: ${m3.toFixed(3)} to ${p3.toFixed(3)}${uStr}</p>
+                    </div>
+                `;
+                printQcStatsArea.insertAdjacentHTML('beforeend', printStatsHTML);
+
+                const uniqueViolations = violations.filter((v, idx, self) => idx === self.findIndex((t) => (t.rule === v.rule && t.index === v.index)));
+
+                const uiStatsHTML = `
+                    <div class="glass-panel p-6 fade-in screen-only">
+                        <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2">Statistical Summary (${qc.typeFull})</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center shadow-sm"><div class="text-sm text-slate-500 font-medium">Mean (x̄)</div><div class="text-2xl font-bold text-[#1e293b]">${evalMean.toFixed(3)}</div></div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center shadow-sm"><div class="text-sm text-slate-500 font-medium">Standard Deviation (1SD)</div><div class="text-2xl font-bold text-teal-600">${evalSD.toFixed(3)}</div></div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center shadow-sm"><div class="text-sm text-slate-500 font-medium">Count (n)</div><div class="text-2xl font-bold text-slate-700">${n}${excludedCount > 0 ? ` <span class="text-xs font-medium text-red-600">(${excludedCount} excl.)</span>` : ''}</div></div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-center shadow-sm"><div class="text-sm text-slate-500 font-medium">CV %</div><div class="text-2xl font-bold text-purple-600">${evalCV.toFixed(2)}%</div></div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-2 mt-4 text-sm">
+                            <div class="bg-red-50 border border-red-200 p-2 rounded text-center text-red-700 font-medium">+3 SD<br><span class="font-mono text-base">${p3.toFixed(3)}</span></div>
+                            <div class="bg-amber-50 border border-amber-200 p-2 rounded text-center text-amber-700 font-medium">+2 SD<br><span class="font-mono text-base">${p2.toFixed(3)}</span></div>
+                            <div class="bg-green-50 border border-green-200 p-2 rounded text-center text-green-700 font-medium">+1 SD<br><span class="font-mono text-base">${p1.toFixed(3)}</span></div>
+                            <div class="bg-green-50 border border-green-200 p-2 rounded text-center text-green-700 font-medium">-1 SD<br><span class="font-mono text-base">${m1.toFixed(3)}</span></div>
+                            <div class="bg-amber-50 border border-amber-200 p-2 rounded text-center text-amber-700 font-medium">-2 SD<br><span class="font-mono text-base">${m2.toFixed(3)}</span></div>
+                            <div class="bg-red-50 border border-red-200 p-2 rounded text-center text-red-700 font-medium">-3 SD<br><span class="font-mono text-base">${m3.toFixed(3)}</span></div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            ${uniqueViolations.length === 0 ? `<div class="p-3 bg-green-50 text-green-800 border border-green-200 rounded-lg flex items-center"><svg class="w-5 h-5 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>All control observations are within acceptable limits. No Westgard multi-rule violations detected.</div>` : ''}
+                            ${uniqueViolations.map(v => {
+                                const cls = violationAlertClasses[v.color] || violationAlertClasses.red;
+                                const zStr = dp[v.index].z >= 0 ? `+${dp[v.index].z.toFixed(2)}` : dp[v.index].z.toFixed(2);
+                                return `<div class="p-3 ${cls.box} border rounded-lg text-sm mb-2"><strong class="${cls.strong}">${v.rule} ${v.type} on ${dp[v.index].date}:</strong> Westgard rule violation detected (Value: ${dp[v.index].val}${uStr}, Z-Score: ${zStr}).</div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                uiQcStatsArea.insertAdjacentHTML('beforeend', uiStatsHTML);
+
+                const chartsHTML = `
+                    <div class="glass-panel p-6 mt-6 fade-in qc-chart-card" style="page-break-inside: avoid;">
+                        <!-- Screen Header -->
+                        <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2 screen-only">Levey-Jennings Chart: ${qc.typeFull} (${qc.typeShort})</h2>
+
+                        <!-- Portrait Print Header (Modes 1, 3, 4) -->
+                        <h2 class="print-only portrait-chart-title text-lg font-bold mt-2 mb-2">Levey-Jennings Chart: ${pParam} — ${qc.typeFull} (Mean: ${evalMean.toFixed(3)}${uStr}, 1 SD: ${evalSD.toFixed(3)}${uStr})</h2>
+
+                        <!-- Dedicated Landscape Print Header (Mode 2 Only: 1 QC per page) -->
+                        <div class="landscape-only-header text-black">
+                            <div class="flex items-baseline justify-between border-b-2 border-slate-800 pb-1.5 mb-2">
+                                <div>
+                                    <div class="text-lg font-bold leading-tight">${pLabName}</div>
+                                    <div class="text-sm font-semibold text-slate-800">Levey-Jennings Chart: ${pParam} — ${qc.typeFull} (${qc.typeShort})${pDates}</div>
+                                </div>
+                                <div class="text-right text-xs text-slate-700">
+                                    <div><strong>Assay:</strong> ${pKit} | <strong>REF:</strong> ${pRef} | <strong>Lot:</strong> ${pLot}</div>
+                                    <div><strong>Runs ($N$):</strong> ${n} | <strong>Limit Basis:</strong> ${limTextMap[limMethod]}</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2 text-center text-xs mb-2">
+                                <div class="border border-slate-400 rounded py-1 px-2 bg-slate-50">
+                                    <div class="text-slate-600 font-semibold">Mean (x̄)</div>
+                                    <div class="font-bold text-sm font-mono">${evalMean.toFixed(3)}${uStr}</div>
+                                </div>
+                                <div class="border border-slate-400 rounded py-1 px-2 bg-slate-50">
+                                    <div class="text-slate-600 font-semibold">1 SD</div>
+                                    <div class="font-bold text-sm font-mono">${evalSD.toFixed(3)}${uStr}</div>
+                                </div>
+                                <div class="border border-slate-300 rounded py-1 px-2">
+                                    <div class="text-slate-600 font-semibold">±1 SD Range</div>
+                                    <div class="font-mono font-semibold">${m1.toFixed(3)} – ${p1.toFixed(3)}</div>
+                                </div>
+                                <div class="border border-slate-300 rounded py-1 px-2">
+                                    <div class="text-slate-600 font-semibold">±2 SD Range</div>
+                                    <div class="font-mono font-semibold">${m2.toFixed(3)} – ${p2.toFixed(3)}</div>
+                                </div>
+                                <div class="border border-slate-300 rounded py-1 px-2">
+                                    <div class="text-slate-600 font-semibold">±3 SD Range</div>
+                                    <div class="font-mono font-semibold">${m3.toFixed(3)} – ${p3.toFixed(3)}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-white rounded-lg border border-slate-200 p-4 shadow-inner chart-canvas-wrapper">
+                            <canvas id="ljChart-${qc.index}"></canvas>
+                        </div>
+                    </div>
+                `;
+                dynamicQcChartsArea.insertAdjacentHTML('beforeend', chartsHTML);
+
+                const ctx = document.getElementById(`ljChart-${qc.index}`).getContext('2d');
+                const arrMean = Array(totalRuns).fill(evalMean);
+                const arrP3 = Array(totalRuns).fill(p3), arrP2 = Array(totalRuns).fill(p2), arrP1 = Array(totalRuns).fill(p1);
+                const arrM1 = Array(totalRuns).fill(m1), arrM2 = Array(totalRuns).fill(m2), arrM3 = Array(totalRuns).fill(m3);
+                
+                const pureVals = dp.map(x => x.val);
+                const pureLabels = dp.map(x => x.date);
+
+                Chart.defaults.color = '#475569';
+                Chart.defaults.font.family = 'Inter';
+
+                const chartObj = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: pureLabels,
+                        datasets: [
+                            {
+                                label: `${qc.typeShort} Values`,
+                                data: pureVals,
+                                borderColor: '#4c8dff',
+                                backgroundColor: '#4c8dff',
+                                pointBackgroundColor: pointBgColors,
+                                pointBorderColor: pointBorderColors,
+                                pointBorderWidth: pointBorderWidths,
+                                borderWidth: 2.5,
+                                pointRadius: pointRadii,
+                                pointHoverRadius: 7,
+                                tension: 0,
+                                zIndex: 10
+                            },
+                            { label: '+3 SD', data: arrP3, borderColor: '#ef4444', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                            { label: '+2 SD', data: arrP2, borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                            { label: '+1 SD', data: arrP1, borderColor: '#64748b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                            { label: 'Mean', data: arrMean, borderColor: '#10b981', borderWidth: 2, pointRadius: 0 },
+                            { label: '-1 SD', data: arrM1, borderColor: '#64748b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                            { label: '-2 SD', data: arrM2, borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                            { label: '-3 SD', data: arrM3, borderColor: '#ef4444', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                            lotDividerPlugin: { markers: lotMarkers },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        if (context.datasetIndex === 0) {
+                                            const pt = dp[context.dataIndex];
+                                            const zFormatted = pt && pt.z !== undefined ? (pt.z >= 0 ? `+${pt.z.toFixed(2)}` : pt.z.toFixed(2)) : '';
+                                            const tags = [];
+                                            if (pt && pt.excluded) tags.push('Excluded');
+                                            if (pt && pt.newLot) tags.push('New Lot');
+                                            const tagStr = tags.length ? ` | ${tags.join(', ')}` : '';
+                                            return `${context.dataset.label}: ${context.parsed.y}${uStr} (Z: ${zFormatted}${tagStr})`;
+                                        }
+                                        return `${context.dataset.label}: ${context.parsed.y.toFixed(3)}${uStr}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: { y: { suggestedMin: m3 - (evalSD * 0.5), suggestedMax: p3 + (evalSD * 0.5) }, x: { ticks: { maxRotation: 45, minRotation: 45 } } },
+                        animation: false
+                    },
+                    plugins: [lotDividerPlugin]
+                });
+                chartInstances.push(chartObj);
+            });
+
+            // Store latest computed results for Excel Export
+            lastComputedList = qcComputedList;
+            lastReportMeta = { pLabName, pParam, pDates, pKit, pRef, pLot, pQcMat, maxRows };
+
+            // Optional Combined Multi-Control Z-Score Chart (when >= 2 QC levels)
+            if (qcComputedList.length >= 2) {
+                combinedZToggleBar.classList.remove('hidden-section');
+                const isCombinedChecked = toggleCombinedZChart.checked;
+
+                const combinedHTML = `
+                    <div id="combinedZChartCard" class="glass-panel p-6 mt-6 fade-in qc-chart-card ${isCombinedChecked ? '' : 'hidden-section'}" style="page-break-inside: avoid;">
+                        <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2 screen-only">Combined Multi-Control Z-Score Chart (All Levels)</h2>
+                        <h2 class="print-only portrait-chart-title text-lg font-bold mt-2 mb-2">Combined Multi-Control Z-Score Chart: ${pParam} (Unified -3 to +3 SD Axis)</h2>
+                        <div class="landscape-only-header text-black">
+                            <div class="flex items-baseline justify-between border-b-2 border-slate-800 pb-1.5 mb-2">
+                                <div>
+                                    <div class="text-lg font-bold leading-tight">${pLabName}</div>
+                                    <div class="text-sm font-semibold text-slate-800">Combined Multi-Control Z-Score Chart: ${pParam}${pDates}</div>
+                                </div>
+                                <div class="text-right text-xs text-slate-700">
+                                    <div><strong>Assay:</strong> ${pKit} | <strong>REF:</strong> ${pRef} | <strong>Lot:</strong> ${pLot}</div>
+                                    <div><strong>Controls Plotted:</strong> ${qcComputedList.map(x => x.qc.typeShort).join(', ')} | <strong>Axis:</strong> Standardized Z-Score (SD)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full bg-white rounded-lg border border-slate-200 p-4 shadow-inner chart-canvas-wrapper">
+                            <canvas id="combinedZChart"></canvas>
+                        </div>
+                    </div>
+                `;
+                dynamicQcChartsArea.insertAdjacentHTML('beforeend', combinedHTML);
+
+                const palette = ['#2563eb', '#0d9488', '#9333ea', '#ea580c', '#db2777', '#0284c7', '#4f46e5', '#65a30d', '#b45309', '#be123c'];
+                const combinedLabels = Array.from({ length: maxRows }, (_, idx) => {
+                    for (const item of qcComputedList) {
+                        if (item.dp[idx]) return item.dp[idx].date;
+                    }
+                    return `Run ${idx + 1}`;
+                });
+
+                // Collect any lot change markers across controls
+                const combinedLotSet = new Set();
+                qcComputedList.forEach(item => {
+                    item.dp.forEach((d, idx) => { if (d.newLot) combinedLotSet.add(idx); });
+                });
+                const combinedLotMarkers = Array.from(combinedLotSet).sort((a, b) => a - b).map(idx => ({ index: idx, label: 'New Lot' }));
+
+                const combinedDatasets = qcComputedList.map((item, cIdx) => {
+                    const col = palette[cIdx % palette.length];
+                    const zData = Array.from({ length: maxRows }, (_, rIdx) => item.dp[rIdx] ? Number(item.dp[rIdx].z.toFixed(3)) : null);
+                    const ptBg = Array.from({ length: maxRows }, (_, rIdx) => {
+                        const d = item.dp[rIdx];
+                        if (!d) return col;
+                        return d.excluded ? '#ffffff' : col;
+                    });
+                    const ptBorder = Array.from({ length: maxRows }, (_, rIdx) => {
+                        const d = item.dp[rIdx];
+                        if (!d) return col;
+                        return d.excluded ? '#ef4444' : col;
+                    });
+                    const ptBW = Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? 2.5 : 1.5);
+                    const ptR = Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? 6 : 4.5);
+
+                    return {
+                        label: `${item.qc.typeShort} (Z-Score)`,
+                        data: zData,
+                        borderColor: col,
+                        backgroundColor: col,
+                        pointBackgroundColor: ptBg,
+                        pointBorderColor: ptBorder,
+                        pointBorderWidth: ptBW,
+                        borderWidth: 2.2,
+                        pointRadius: ptR,
+                        pointHoverRadius: 7,
+                        tension: 0
+                    };
+                });
+
+                // Add horizontal reference lines at ±3, ±2, ±1, and 0 (Mean)
+                combinedDatasets.push(
+                    { label: '+3 SD', data: Array(maxRows).fill(3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                    { label: '+2 SD', data: Array(maxRows).fill(2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                    { label: '+1 SD', data: Array(maxRows).fill(1), borderColor: '#64748b', borderWidth: 1.2, borderDash: [5, 5], pointRadius: 0 },
+                    { label: 'Mean (0 SD)', data: Array(maxRows).fill(0), borderColor: '#10b981', borderWidth: 2, pointRadius: 0 },
+                    { label: '-1 SD', data: Array(maxRows).fill(-1), borderColor: '#64748b', borderWidth: 1.2, borderDash: [5, 5], pointRadius: 0 },
+                    { label: '-2 SD', data: Array(maxRows).fill(-2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 },
+                    { label: '-3 SD', data: Array(maxRows).fill(-3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [5, 5], pointRadius: 0 }
+                );
+
+                const czCtx = document.getElementById('combinedZChart').getContext('2d');
+                const czChart = new Chart(czCtx, {
+                    type: 'line',
+                    data: { labels: combinedLabels, datasets: combinedDatasets },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+                            lotDividerPlugin: { markers: combinedLotMarkers },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        if (context.datasetIndex < qcComputedList.length) {
+                                            const item = qcComputedList[context.datasetIndex];
+                                            const pt = item.dp[context.dataIndex];
+                                            if (!pt) return '';
+                                            const zFmt = pt.z >= 0 ? `+${pt.z.toFixed(2)}` : pt.z.toFixed(2);
+                                            const uStr = item.qc.unit ? ` ${item.qc.unit}` : '';
+                                            const exclStr = pt.excluded ? ' | Excluded' : '';
+                                            const lotStr = pt.newLot ? ' | New Lot' : '';
+                                            return `${item.qc.typeShort}: Z = ${zFmt} (${pt.val}${uStr}${exclStr}${lotStr})`;
+                                        }
+                                        return `${context.dataset.label}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { suggestedMin: -3.5, suggestedMax: 3.5, title: { display: true, text: 'Z-Score (SD)' } },
+                            x: { ticks: { maxRotation: 45, minRotation: 45 } }
+                        },
+                        animation: false
+                    },
+                    plugins: [lotDividerPlugin]
+                });
+                chartInstances.push(czChart);
+            } else {
+                combinedZToggleBar.classList.add('hidden-section');
+            }
+
+            document.getElementById('rptLabName').textContent = pLabName;
+            document.getElementById('rptTitle').textContent = `Internal Quality Control (IQC) Analysis Report: ${pParam}${pDates}`;
+            document.getElementById('rptKit').textContent = pKit;
+            document.getElementById('rptRef').textContent = pRef;
+            document.getElementById('rptLot').textContent = pLot;
+            document.getElementById('rptQcMat').textContent = pQcMat;
+            document.getElementById('rptN').textContent = maxRows;
+            document.getElementById('rptN2').textContent = maxRows;
+
+            const logBody = document.getElementById('printDataLogBody');
+            logBody.innerHTML = '';
+
+            for (let i = 0; i < maxRows; i++) {
+                let rowHtml = `<td class="text-center">${i + 1}</td>`;
+                let runDate = '-';
+                let combinedRemarks = [];
+                let rowHasViolation = false;
+
+                qcs.forEach(qc => {
+                    const dpList = allDataPoints[qc.index];
+                    const dp = dpList[i];
+                    if (dp) {
+                        if (runDate === '-') runDate = dp.date;
+                        const ptViolations = allViolations[qc.index].filter(v => v.index === i);
+                        let valClass = '';
+                        if (dp.excluded) {
+                            valClass = 'line-through text-red-600';
+                            combinedRemarks.push(`Excluded (${qc.typeShort})`);
+                        } else if (ptViolations.length > 0) {
+                            rowHasViolation = true;
+                            const uniq = ptViolations.filter((v, idx, a) => idx === a.findIndex(t => t.rule === v.rule));
+                            const vTxt = uniq.map(v => `${v.rule} ${v.type} (${qc.typeShort})`).join(' | ');
+                            combinedRemarks.push(vTxt);
+                            valClass = uniq.some(v => v.type === 'Reject') ? 'text-red-700 font-bold' : 'text-amber-700 font-bold';
+                        }
+                        if (dp.newLot) combinedRemarks.push(`New Lot (${qc.typeShort})`);
+                        if (dp.rem) combinedRemarks.push(`${qc.typeShort}: ${dp.rem}`);
+
+                        // Cumulative running CV% from Run 1 to current Run (excluding confirmed failed runs per CLSI C24)
+                        let cvText = dp.excluded ? 'Excl.' : '-';
+                        if (!dp.excluded) {
+                            const subVals = dpList.slice(0, i + 1).filter(x => !x.excluded).map(x => x.val);
+                            if (subVals.length >= 2) {
+                                const subN = subVals.length;
+                                const subMean = subVals.reduce((a, b) => a + b, 0) / subN;
+                                const subVar = subVals.reduce((a, b) => a + Math.pow(b - subMean, 2), 0) / (subN - 1);
+                                const subSD = Math.sqrt(subVar);
+                                const cumCV = subMean !== 0 ? (subSD / Math.abs(subMean)) * 100 : 0;
+                                cvText = `${cumCV.toFixed(2)}%`;
+                            }
+                        }
+
+                        const zFormatted = dp.z !== undefined ? (dp.z >= 0 ? `+${dp.z.toFixed(2)}` : dp.z.toFixed(2)) : '-';
+                        rowHtml += `<td class="font-mono ${valClass}">${dp.val}</td><td class="font-mono ${valClass}">${zFormatted}</td><td class="font-mono per-run-cv-col ${dp.excluded ? 'text-red-600 italic' : ''}">${cvText}</td>`;
+                    } else {
+                        rowHtml += `<td class="text-slate-400">-</td><td class="text-slate-400">-</td><td class="text-slate-400 per-run-cv-col">-</td>`;
+                    }
+                });
+
+                rowHtml = rowHtml.replace('</td>', `</td><td class="whitespace-nowrap">${runDate}</td>`);
+                
+                let finalRem = 'Accept';
+                if (combinedRemarks.length > 0) {
+                    finalRem = rowHasViolation ? combinedRemarks.join(' | ') : 'Accept | ' + combinedRemarks.join(' | ');
+                }
+                let remClass = rowHasViolation ? 'font-bold text-red-700' : '';
+                rowHtml += `<td class="${remClass}">${finalRem}</td>`;
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = rowHtml;
+                logBody.appendChild(tr);
+            }
+
+            updateLastVisibleChartClass();
+            resultsMasterContainer.classList.remove('hidden-section');
+            globalExportExcelBtn.classList.remove('hidden-section');
+            globalPrintBtn.classList.remove('hidden-section');
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise([resultsMasterContainer]).catch((err) => console.log('MathJax error: ', err.message));
+            }
+
+            resultsMasterContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function updateLastVisibleChartClass() {
+            const cards = Array.from(document.querySelectorAll('#dynamicQcChartsArea .qc-chart-card'));
+            cards.forEach(c => c.classList.remove('last-visible-chart'));
+            const visibleCards = cards.filter(c => !c.classList.contains('hidden-section'));
+            if (visibleCards.length > 0) {
+                visibleCards[visibleCards.length - 1].classList.add('last-visible-chart');
+            }
+        }
+
+        // Render a crisp, fixed high-resolution (1100x560) offscreen L-J Chart PNG for Excel embedding
+        // Ensures sharp graphs on both mobile and desktop screens without squishing or 0x0 hidden canvases
+        function renderOffscreenChartBase64(chartConfig) {
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = 1100;
+            offCanvas.height = 560;
+            const ctx = offCanvas.getContext('2d');
+            const tempChart = new Chart(ctx, {
+                type: 'line',
+                data: chartConfig.data,
+                options: {
+                    responsive: false,
+                    maintainAspectRatio: false,
+                    devicePixelRatio: 1,
+                    animation: false,
+                    layout: { padding: { top: 12, right: 18, bottom: 8, left: 10 } },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, font: { size: 12, family: 'Inter, Arial, sans-serif' } } },
+                        lotDividerPlugin: { markers: chartConfig.lotMarkers || [] },
+                        tooltip: { enabled: false }
+                    },
+                    scales: chartConfig.scales
+                },
+                plugins: [whiteBgPlugin, lotDividerPlugin]
+            });
+            const dataUrl = offCanvas.toDataURL('image/png');
+            tempChart.destroy();
+            return dataUrl.replace(/^data:image\/png;base64,/, '');
+        }
+
+        // === Toggle Combined Multi-Control Z-Score Chart ===
+        toggleCombinedZChart.addEventListener('change', () => {
+            const card = document.getElementById('combinedZChartCard');
+            if (!card) return;
+            if (toggleCombinedZChart.checked) {
+                card.classList.remove('hidden-section');
+                requestAnimationFrame(() => {
+                    chartInstances.forEach(c => {
+                        try {
+                            c.resize();
+                            c.update('none');
+                        } catch (_) {}
+                    });
+                });
+            } else {
+                card.classList.add('hidden-section');
+            }
+            updateLastVisibleChartClass();
+        });
+
+        // === Export Analyzed Data & Embedded L-J Graphs (with full details) to Excel (.xlsx) ===
+        globalExportExcelBtn.addEventListener('click', async () => {
+            if (!lastComputedList || lastComputedList.length === 0) {
+                alert('Please calculate statistics first before exporting.');
+                return;
+            }
+
+            const { pLabName, pParam, pDates, pKit, pRef, pLot, pQcMat, maxRows } = lastReportMeta;
+            const limTextMap = {
+                'calculated': 'Calculated from Current Dataset',
+                'lab': 'Laboratory-Established Target Limits',
+                'mfg': 'Manufacturer-Assigned Target Limits'
+            };
+
+            const summaryMeta = [
+                ['Laboratory Name', pLabName],
+                ['Analyte / Parameter', pParam],
+                ['Reporting Period', pDates.replace(/^ \(|\)$/g, '') || '-'],
+                ['Assay Kit / Manufacturer', pKit],
+                ['Catalogue / REF No.', pRef],
+                ['Lot / Batch No.', pLot],
+                ['IQC Control Material', pQcMat],
+                ['', '']
+            ];
+
+            const statsHeader = [
+                'Control Level', 'Short Code', 'Unit', 'Control Limit Basis',
+                'Total Runs', 'Included Runs (N)', 'Excluded Runs',
+                'Mean', '1 SD', 'CV %',
+                '-3 SD', '-2 SD', '-1 SD', '+1 SD', '+2 SD', '+3 SD',
+                'Westgard Violations'
+            ];
+
+            const statsDataRows = lastComputedList.map(item => {
+                const { qc, n, totalRuns, excludedCount, limMethod, evalMean, evalSD, evalCV } = item;
+                const vList = allViolations[qc.index] || [];
+                const uniqV = vList.filter((v, idx, a) => idx === a.findIndex(t => t.rule === v.rule && t.index === v.index));
+                return [
+                    qc.typeFull,
+                    qc.typeShort,
+                    qc.unit || '-',
+                    limTextMap[limMethod] || limMethod,
+                    totalRuns,
+                    n,
+                    excludedCount,
+                    Number(evalMean.toFixed(3)),
+                    Number(evalSD.toFixed(3)),
+                    Number(evalCV.toFixed(2)),
+                    Number((evalMean - 3 * evalSD).toFixed(3)),
+                    Number((evalMean - 2 * evalSD).toFixed(3)),
+                    Number((evalMean - evalSD).toFixed(3)),
+                    Number((evalMean + evalSD).toFixed(3)),
+                    Number((evalMean + 2 * evalSD).toFixed(3)),
+                    Number((evalMean + 3 * evalSD).toFixed(3)),
+                    uniqV.length
+                ];
+            });
+
+            // Build Analyzed Run Log rows
+            const logHeaders = ['Run #', 'Date'];
+            lastComputedList.forEach(({ qc }) => {
+                const uSuffix = qc.unit ? ` (${qc.unit})` : '';
+                logHeaders.push(
+                    `${qc.typeShort} Value${uSuffix}`,
+                    `${qc.typeShort} Z-Score`,
+                    `${qc.typeShort} Cum. CV%`,
+                    `${qc.typeShort} Excluded`,
+                    `${qc.typeShort} New Lot`
+                );
+            });
+            logHeaders.push('Analytical Status / Remarks');
+
+            const logRowsAoA = [];
+            const logRowFlags = [];
+
+            for (let i = 0; i < maxRows; i++) {
+                let runDate = '-';
+                const rowArr = [i + 1, '-'];
+                let combinedStatus = [];
+                let rowHasViol = false;
+                let rowHasReject = false;
+                let rowHasExcl = false;
+
+                lastComputedList.forEach(({ qc }) => {
+                    const dpList = allDataPoints[qc.index];
+                    const dp = dpList[i];
+                    if (dp) {
+                        if (runDate === '-') runDate = dp.date;
+                        const zVal = Number(dp.z.toFixed(2));
+                        const exclStr = dp.excluded ? 'Yes' : 'No';
+                        const lotStr = dp.newLot ? 'Yes' : 'No';
+                        let cvVal = '-';
+
+                        if (dp.excluded) {
+                            rowHasExcl = true;
+                            cvVal = 'Excluded';
+                            combinedStatus.push(`Excluded (${qc.typeShort})`);
+                        } else {
+                            const subVals = dpList.slice(0, i + 1).filter(x => !x.excluded).map(x => x.val);
+                            if (subVals.length >= 2) {
+                                const subN = subVals.length;
+                                const subMean = subVals.reduce((a, b) => a + b, 0) / subN;
+                                const subVar = subVals.reduce((a, b) => a + Math.pow(b - subMean, 2), 0) / (subN - 1);
+                                const subSD = Math.sqrt(subVar);
+                                const cumCV = subMean !== 0 ? (subSD / Math.abs(subMean)) * 100 : 0;
+                                cvVal = Number(cumCV.toFixed(2));
+                            }
+                            const ptV = (allViolations[qc.index] || []).filter(v => v.index === i);
+                            if (ptV.length > 0) {
+                                rowHasViol = true;
+                                const uniq = ptV.filter((v, idx, a) => idx === a.findIndex(t => t.rule === v.rule));
+                                if (uniq.some(v => v.type === 'Reject')) rowHasReject = true;
+                                combinedStatus.push(uniq.map(v => `${v.rulePlain || v.rule} ${v.type} (${qc.typeShort})`).join(' | '));
+                            }
+                        }
+                        if (dp.newLot) combinedStatus.push(`New Lot (${qc.typeShort})`);
+                        if (dp.rem) combinedStatus.push(`${qc.typeShort}: ${dp.rem}`);
+                        rowArr.push(dp.val, zVal, cvVal, exclStr, lotStr);
+                    } else {
+                        rowArr.push('', '', '', '', '');
+                    }
+                });
+
+                rowArr[1] = runDate;
+                rowArr.push(
+                    combinedStatus.length > 0
+                        ? (rowHasViol ? combinedStatus.join(' | ') : 'Accept | ' + combinedStatus.join(' | '))
+                        : 'Accept'
+                );
+                logRowsAoA.push(rowArr);
+                logRowFlags.push({ rowHasViol, rowHasReject, rowHasExcl });
+            }
+
+            const safeParam = pParam.replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const todayTag = getTodayDDMMYYYY().replace(/\//g, '-');
+            const outFileName = `IQC_Analyzed_${safeParam}_${todayTag}.xlsx`;
+
+            const thinBorder = {
+                top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+            };
+
+            if (window.ExcelJS) {
+                try {
+                    const workbook = new ExcelJS.Workbook();
+                    workbook.creator = 'Levey-Jennings QC Analyzer';
+                    workbook.created = new Date();
+
+                    // --- Sheet 1: Summary_Stats ---
+                    const wsSummary = workbook.addWorksheet('Summary_Stats', {
+                        pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+                    });
+                    const titleRow = wsSummary.addRow(['Internal Quality Control (IQC) Statistical Summary']);
+                    titleRow.font = { bold: true, size: 14, color: { argb: 'FF0F172A' } };
+                    summaryMeta.forEach(([k, v]) => {
+                        const r = wsSummary.addRow([k, v]);
+                        if (k) r.getCell(1).font = { bold: true };
+                    });
+                    const hdrRow1 = wsSummary.addRow(statsHeader);
+                    hdrRow1.eachCell(cell => {
+                        cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+                        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                        cell.border = thinBorder;
+                    });
+                    statsDataRows.forEach(rowVals => {
+                        const r = wsSummary.addRow(rowVals);
+                        r.eachCell(cell => { cell.border = thinBorder; });
+                    });
+                    wsSummary.columns.forEach((col, idx) => {
+                        col.width = idx === 0 ? 24 : idx === 3 ? 32 : 14;
+                    });
+
+                    // --- Sheet 2: Analyzed_Run_Log ---
+                    const wsLog = workbook.addWorksheet('Analyzed_Run_Log', {
+                        pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+                    });
+                    const hdrRow2 = wsLog.addRow(logHeaders);
+                    hdrRow2.eachCell(cell => {
+                        cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+                        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+                        cell.border = thinBorder;
+                    });
+                    logRowsAoA.forEach((rowVals, rIdx) => {
+                        const r = wsLog.addRow(rowVals);
+                        const flags = logRowFlags[rIdx];
+                        r.eachCell((cell, colNum) => {
+                            cell.border = thinBorder;
+                            if (colNum === logHeaders.length) {
+                                if (flags.rowHasReject) {
+                                    cell.font = { bold: true, color: { argb: 'FFB91C1C' } };
+                                    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEF2F2' } };
+                                } else if (flags.rowHasViol) {
+                                    cell.font = { bold: true, color: { argb: 'FFB45309' } };
+                                    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFBEB' } };
+                                } else if (flags.rowHasExcl) {
+                                    cell.font = { italic: true, color: { argb: 'FFDC2626' } };
+                                }
+                            }
+                        });
+                    });
+                    wsLog.columns.forEach((col, idx) => {
+                        col.width = idx === 0 ? 9 : idx === 1 ? 14 : idx === logHeaders.length - 1 ? 38 : 15;
+                    });
+
+                    // --- Sheet 3: LJ_Charts (High-Res Embedded Graphs + Full Control Details, Print-Ready) ---
+                    const wsCharts = workbook.addWorksheet('LJ_Charts', {
+                        pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+                    });
+
+                    // Set uniform column widths across 12 columns (A–L) for reliable twoCellAnchor sizing
+                    for (let c = 1; c <= 12; c++) {
+                        wsCharts.getColumn(c).width = 13;
+                    }
+
+                    // Sheet Top Report Header
+                    wsCharts.mergeCells('A1:L1');
+                    const bannerCell = wsCharts.getCell('A1');
+                    bannerCell.value = `Levey-Jennings Quality Control Charts — ${pLabName} | ${pParam}${pDates}`;
+                    bannerCell.font = { bold: true, size: 14, color: { argb: 'FF0F172A' } };
+                    wsCharts.getRow(1).height = 24;
+
+                    wsCharts.mergeCells('A2:L2');
+                    const metaCell = wsCharts.getCell('A2');
+                    metaCell.value = `Assay Kit: ${pKit}   |   REF: ${pRef}   |   Lot No.: ${pLot}   |   QC Material: ${pQcMat}`;
+                    metaCell.font = { size: 10, color: { argb: 'FF475569' } };
+                    wsCharts.getRow(2).height = 18;
+
+                    let currentRow = 4; // 1-based Excel row index
+
+                    // Embed each individual QC L-J Chart with its complete details block
+                    lastComputedList.forEach(({ qc, dp, n, totalRuns, excludedCount, limMethod, evalMean, evalSD, evalCV }) => {
+                        const uStr = qc.unit ? ` ${qc.unit}` : '';
+                        const p1 = evalMean + evalSD, p2 = evalMean + 2 * evalSD, p3 = evalMean + 3 * evalSD;
+                        const m1 = evalMean - evalSD, m2 = evalMean - 2 * evalSD, m3 = evalMean - 3 * evalSD;
+                        const vList = allViolations[qc.index] || [];
+                        const uniqV = vList.filter((v, idx, a) => idx === a.findIndex(t => t.rule === v.rule && t.index === v.index));
+
+                        // 1) Section Title Bar
+                        wsCharts.mergeCells(currentRow, 1, currentRow, 12);
+                        const secCell = wsCharts.getCell(currentRow, 1);
+                        secCell.value = `Levey-Jennings Chart: ${pParam} — ${qc.typeFull} (${qc.typeShort})`;
+                        secCell.font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
+                        secCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+                        secCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+                        wsCharts.getRow(currentRow).height = 22;
+                        currentRow++;
+
+                        // 2) Details Header Row
+                        const detailHeaders = [
+                            'Mean', '1 SD', 'CV %',
+                            '±1 SD Range', '',
+                            '±2 SD Range', '',
+                            '±3 SD Range', '',
+                            'Included (N)', 'Excluded', 'Violations'
+                        ];
+                        const dhRow = wsCharts.getRow(currentRow);
+                        dhRow.values = detailHeaders;
+                        wsCharts.mergeCells(currentRow, 4, currentRow, 5);
+                        wsCharts.mergeCells(currentRow, 6, currentRow, 7);
+                        wsCharts.mergeCells(currentRow, 8, currentRow, 9);
+                        for (let c = 1; c <= 12; c++) {
+                            const cell = wsCharts.getCell(currentRow, c);
+                            cell.font = { bold: true, size: 9, color: { argb: 'FF334155' } };
+                            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+                            cell.alignment = { vertical: 'middle', horizontal: 'center' };
+                            cell.border = thinBorder;
+                        }
+                        dhRow.height = 19;
+                        currentRow++;
+
+                        // 3) Details Values Row
+                        const detailValues = [
+                            `${evalMean.toFixed(3)}${uStr}`,
+                            `${evalSD.toFixed(3)}${uStr}`,
+                            `${evalCV.toFixed(2)}%`,
+                            `${m1.toFixed(3)} to ${p1.toFixed(3)}`, '',
+                            `${m2.toFixed(3)} to ${p2.toFixed(3)}`, '',
+                            `${m3.toFixed(3)} to ${p3.toFixed(3)}`, '',
+                            `${n} / ${totalRuns}`,
+                            excludedCount,
+                            uniqV.length
+                        ];
+                        const dvRow = wsCharts.getRow(currentRow);
+                        dvRow.values = detailValues;
+                        wsCharts.mergeCells(currentRow, 4, currentRow, 5);
+                        wsCharts.mergeCells(currentRow, 6, currentRow, 7);
+                        wsCharts.mergeCells(currentRow, 8, currentRow, 9);
+                        for (let c = 1; c <= 12; c++) {
+                            const cell = wsCharts.getCell(currentRow, c);
+                            cell.font = { bold: c <= 3, size: 10, color: { argb: c === 12 && uniqV.length > 0 ? 'FFB91C1C' : 'FF0F172A' } };
+                            cell.alignment = { vertical: 'middle', horizontal: 'center' };
+                            cell.border = thinBorder;
+                        }
+                        dvRow.height = 20;
+                        currentRow++;
+
+                        // 4) Render high-res offscreen PNG and embed via universal twoCellAnchor (tl + br)
+                        const lotMarkers = [];
+                        const pointBgColors = [];
+                        const pointBorderColors = [];
+                        const pointBorderWidths = [];
+                        const pointRadii = [];
+
+                        dp.forEach((d, idx) => {
+                            if (d.newLot) lotMarkers.push({ index: idx, label: 'New Lot' });
+                            if (d.excluded) {
+                                pointBgColors.push('#ffffff');
+                                pointBorderColors.push('#ef4444');
+                                pointBorderWidths.push(2.5);
+                                pointRadii.push(6);
+                            } else {
+                                const ptV = vList.filter(v => v.index === idx);
+                                let col = '#4c8dff';
+                                if (ptV.some(v => v.type === 'Reject')) col = '#ef4444';
+                                else if (ptV.some(v => v.type === 'Warning')) col = '#f59e0b';
+                                pointBgColors.push(col);
+                                pointBorderColors.push(col);
+                                pointBorderWidths.push(1.5);
+                                pointRadii.push(5);
+                            }
+                        });
+
+                        const base64Png = renderOffscreenChartBase64({
+                            lotMarkers,
+                            data: {
+                                labels: dp.map(x => x.date),
+                                datasets: [
+                                    {
+                                        label: `${qc.typeShort} Values`,
+                                        data: dp.map(x => x.val),
+                                        borderColor: '#4c8dff',
+                                        backgroundColor: '#4c8dff',
+                                        pointBackgroundColor: pointBgColors,
+                                        pointBorderColor: pointBorderColors,
+                                        pointBorderWidth: pointBorderWidths,
+                                        borderWidth: 2.5,
+                                        pointRadius: pointRadii,
+                                        tension: 0
+                                    },
+                                    { label: '+3 SD', data: Array(totalRuns).fill(p3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                                    { label: '+2 SD', data: Array(totalRuns).fill(p2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                                    { label: '+1 SD', data: Array(totalRuns).fill(p1), borderColor: '#64748b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                                    { label: 'Mean', data: Array(totalRuns).fill(evalMean), borderColor: '#10b981', borderWidth: 2, pointRadius: 0 },
+                                    { label: '-1 SD', data: Array(totalRuns).fill(m1), borderColor: '#64748b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                                    { label: '-2 SD', data: Array(totalRuns).fill(m2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                                    { label: '-3 SD', data: Array(totalRuns).fill(m3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 }
+                                ]
+                            },
+                            scales: {
+                                y: { suggestedMin: m3 - (evalSD * 0.5), suggestedMax: p3 + (evalSD * 0.5), ticks: { font: { size: 11 } } },
+                                x: { ticks: { maxRotation: 45, minRotation: 45, font: { size: 11 } } }
+                            }
+                        });
+
+                        const imgId = workbook.addImage({ base64: base64Png, extension: 'png' });
+                        const imgRowSpan = 20;
+                        for (let r = currentRow; r < currentRow + imgRowSpan; r++) {
+                            wsCharts.getRow(r).height = 20;
+                        }
+                        wsCharts.addImage(imgId, {
+                            tl: { col: 0, row: currentRow - 1 },
+                            br: { col: 12, row: currentRow - 1 + imgRowSpan }
+                        });
+
+                        currentRow += imgRowSpan + 2;
+                    });
+
+                    // Embed Combined Multi-Control Z-Score Chart if toggled ON (and >= 2 QCs)
+                    if (lastComputedList.length >= 2 && toggleCombinedZChart.checked) {
+                        wsCharts.mergeCells(currentRow, 1, currentRow, 12);
+                        const czTitleCell = wsCharts.getCell(currentRow, 1);
+                        czTitleCell.value = `Combined Multi-Control Z-Score Chart: ${pParam} (All Controls on Unified -3 to +3 SD Axis)`;
+                        czTitleCell.font = { bold: true, size: 12, color: { argb: 'FFFFFFFF' } };
+                        czTitleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E293B' } };
+                        czTitleCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+                        wsCharts.getRow(currentRow).height = 22;
+                        currentRow++;
+
+                        wsCharts.mergeCells(currentRow, 1, currentRow, 12);
+                        const czSubCell = wsCharts.getCell(currentRow, 1);
+                        czSubCell.value = `Controls Plotted: ${lastComputedList.map(x => `${x.qc.typeFull} (${x.qc.typeShort})`).join(' | ')}   |   Total Runs: ${maxRows}`;
+                        czSubCell.font = { size: 10, color: { argb: 'FF334155' } };
+                        czSubCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+                        czSubCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+                        czSubCell.border = thinBorder;
+                        wsCharts.getRow(currentRow).height = 19;
+                        currentRow++;
+
+                        const palette = ['#2563eb', '#0d9488', '#9333ea', '#ea580c', '#db2777', '#0284c7', '#4f46e5', '#65a30d', '#b45309', '#be123c'];
+                        const combinedLabels = Array.from({ length: maxRows }, (_, idx) => {
+                            for (const item of lastComputedList) {
+                                if (item.dp[idx]) return item.dp[idx].date;
+                            }
+                            return `Run ${idx + 1}`;
+                        });
+                        const combinedLotSet = new Set();
+                        lastComputedList.forEach(item => {
+                            item.dp.forEach((d, idx) => { if (d.newLot) combinedLotSet.add(idx); });
+                        });
+                        const combinedLotMarkers = Array.from(combinedLotSet).sort((a, b) => a - b).map(idx => ({ index: idx, label: 'New Lot' }));
+
+                        const combinedDatasets = lastComputedList.map((item, cIdx) => {
+                            const col = palette[cIdx % palette.length];
+                            return {
+                                label: `${item.qc.typeShort} (Z-Score)`,
+                                data: Array.from({ length: maxRows }, (_, rIdx) => item.dp[rIdx] ? Number(item.dp[rIdx].z.toFixed(3)) : null),
+                                borderColor: col,
+                                backgroundColor: col,
+                                pointBackgroundColor: Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? '#ffffff' : col),
+                                pointBorderColor: Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? '#ef4444' : col),
+                                pointBorderWidth: Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? 2.5 : 1.5),
+                                borderWidth: 2.2,
+                                pointRadius: Array.from({ length: maxRows }, (_, rIdx) => (item.dp[rIdx] && item.dp[rIdx].excluded) ? 6 : 4.5),
+                                tension: 0
+                            };
+                        });
+                        combinedDatasets.push(
+                            { label: '+3 SD', data: Array(maxRows).fill(3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                            { label: '+2 SD', data: Array(maxRows).fill(2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                            { label: '+1 SD', data: Array(maxRows).fill(1), borderColor: '#64748b', borderWidth: 1.2, borderDash: [6, 5], pointRadius: 0 },
+                            { label: 'Mean (0 SD)', data: Array(maxRows).fill(0), borderColor: '#10b981', borderWidth: 2, pointRadius: 0 },
+                            { label: '-1 SD', data: Array(maxRows).fill(-1), borderColor: '#64748b', borderWidth: 1.2, borderDash: [6, 5], pointRadius: 0 },
+                            { label: '-2 SD', data: Array(maxRows).fill(-2), borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 },
+                            { label: '-3 SD', data: Array(maxRows).fill(-3), borderColor: '#ef4444', borderWidth: 1.5, borderDash: [6, 5], pointRadius: 0 }
+                        );
+
+                        const czBase64 = renderOffscreenChartBase64({
+                            lotMarkers: combinedLotMarkers,
+                            data: { labels: combinedLabels, datasets: combinedDatasets },
+                            scales: {
+                                y: { suggestedMin: -3.5, suggestedMax: 3.5, title: { display: true, text: 'Z-Score (SD)', font: { size: 12 } }, ticks: { font: { size: 11 } } },
+                                x: { ticks: { maxRotation: 45, minRotation: 45, font: { size: 11 } } }
+                            }
+                        });
+
+                        const czImgId = workbook.addImage({ base64: czBase64, extension: 'png' });
+                        const czRowSpan = 20;
+                        for (let r = currentRow; r < currentRow + czRowSpan; r++) {
+                            wsCharts.getRow(r).height = 20;
+                        }
+                        wsCharts.addImage(czImgId, {
+                            tl: { col: 0, row: currentRow - 1 },
+                            br: { col: 12, row: currentRow - 1 + czRowSpan }
+                        });
+                    }
+
+                    const buffer = await workbook.xlsx.writeBuffer();
+                    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = outFileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+                    return;
+                } catch (err) {
+                    console.error('ExcelJS export error:', err);
+                    alert('Excel graph export encountered an error: ' + err.message + '. Falling back to data-only Excel export.');
+                }
+            } else {
+                alert('ExcelJS library could not load (check internet connection). Exporting data-only Excel without embedded graphs.');
+            }
+
+            // Fallback to SheetJS if offline / ExcelJS unavailable
+            const summaryAoA = [
+                ['Internal Quality Control (IQC) Statistical Summary'],
+                ...summaryMeta,
+                statsHeader,
+                ...statsDataRows
+            ];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryAoA), 'Summary_Stats');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([logHeaders, ...logRowsAoA]), 'Analyzed_Run_Log');
+            XLSX.writeFile(wb, outFileName);
+        });
+        // Open Print Options Modal
+        function openPrintModal() {
+            printOptionsModal.classList.remove('hidden-section');
+        }
+        function closePrintModal() {
+            printOptionsModal.classList.add('hidden-section');
+        }
+
+        globalPrintBtn.addEventListener('click', openPrintModal);
+        closePrintModalBtn.addEventListener('click', closePrintModal);
+        cancelPrintBtn.addEventListener('click', closePrintModal);
+        printOptionsModal.addEventListener('click', (e) => {
+            if (e.target === printOptionsModal) closePrintModal();
+        });
+
+        confirmPrintBtn.addEventListener('click', async () => {
+            const selectedRadio = document.querySelector('input[name="printMode"]:checked');
+            const mode = selectedRadio ? selectedRadio.value : 'print-mode-1';
+
+            updateLastVisibleChartClass();
+
+            // Apply chosen print mode class to body
+            document.body.classList.remove('print-mode-1', 'print-mode-2', 'print-mode-3', 'print-mode-4');
+            document.body.classList.add(mode);
+
+            // Switch @page orientation dynamically
+            if (mode === 'print-mode-2') {
+                dynamicPageOrientation.textContent = '@page { size: A4 landscape; margin: 10mm; }';
+            } else {
+                dynamicPageOrientation.textContent = '@page { size: A4 portrait; margin: 12mm; }';
+            }
+
+            closePrintModal();
+
+            // Ensure MathJax finishes typesetting any visible/print elements
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                try {
+                    await MathJax.typesetPromise([resultsMasterContainer]);
+                } catch (err) {
+                    console.log('MathJax print error: ', err.message);
+                }
+            }
+
+            // Resize charts cleanly before opening print dialog
+            chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
+            setTimeout(() => { window.print(); }, 120);
+        });
+
+        window.addEventListener('afterprint', () => {
+            chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
+        });
+
+        // === ? Help Modal Logic ===
+        const helpBtn = document.getElementById('helpBtn');
+        const helpModal = document.getElementById('helpModal');
+        const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
+        const okHelpModalBtn = document.getElementById('okHelpModalBtn');
+
+        async function openHelpModal() {
+            helpModal.classList.remove('hidden-section');
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                try {
+                    await MathJax.typesetPromise([helpModal]);
+                } catch (err) {
+                    console.log('MathJax help error: ', err.message);
+                }
+            }
+        }
+        function closeHelpModal() {
+            helpModal.classList.add('hidden-section');
+        }
+
+        if (helpBtn && helpModal) {
+            helpBtn.addEventListener('click', openHelpModal);
+            closeHelpModalBtn.addEventListener('click', closeHelpModal);
+            okHelpModalBtn.addEventListener('click', closeHelpModal);
+            helpModal.addEventListener('click', (e) => {
+                if (e.target === helpModal) closeHelpModal();
+            });
+        }
+
+        // === Bottom Random QC Topic Scrolling Ticker ("Going Line" Animation) ===
+        const qcTickerTopics = [
+            "📊 Levey-Jennings Chart: Plots daily QC values against Mean, ±1SD, ±2SD, and ±3SD lines to detect random spikes and systematic shifts early.",
+            "📐 Arithmetic Mean (x̄ = Σx / N): The central baseline of your L-J chart; sustained movement above or below it signals calibration drift or reagent bias.",
+            "📏 Standard Deviation (SD = √[Σ(x − x̄)² / (N − 1)]): Measures analytical spread using Bessel's correction; ~95% of valid QC runs fall within ±2SD.",
+            "🎯 Z-Score (Z = (x − x̄) / SD): Standardizes Low and High controls onto one unitless scale — drives every Westgard rule and EQAS peer comparison.",
+            "📈 Coefficient of Variation (CV% = (SD / Mean) × 100): Evaluates assay imprecision across concentration levels; lower CV% means tighter reproducibility.",
+            "🚦 Westgard Multi-Rules: 1₂s is a Warning; 1₃s & R₄s detect Random Error (Reject); 2₂s, 4₁s & 10ₓ detect Systematic Shift/Bias (Reject).",
+            "🏛️ CLSI C24 Guideline: Collect at least 20 QC runs over 20 days to establish your lab's own Mean & SD, and exclude confirmed failed runs from long-term CV%."
+        ];
+
+        const qcTickerTrack = document.getElementById('qcTickerTrack');
+        let lastTickerIdx = -1;
+
+        function setRandomTickerTopic() {
+            if (!qcTickerTrack) return;
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * qcTickerTopics.length);
+            } while (idx === lastTickerIdx && qcTickerTopics.length > 1);
+            lastTickerIdx = idx;
+            qcTickerTrack.textContent = qcTickerTopics[idx];
+        }
+
+        setRandomTickerTopic();
+        if (qcTickerTrack) {
+            qcTickerTrack.addEventListener('animationiteration', setRandomTickerTopic);
+        }
+
+    </script>
+</body>
+</html>
