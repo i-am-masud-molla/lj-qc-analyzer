@@ -453,6 +453,19 @@
             max-width: 100%;
         }
 
+
+        /* Responsive Chart Container Height (Fixes Mobile 0px Collapse with maintainAspectRatio: false) */
+        .chart-canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+        @media (min-width: 768px) {
+            .chart-canvas-wrapper {
+                height: 400px;
+            }
+        }
+
         .print-only { display: none; }
         .landscape-only-header { display: none; }
 
@@ -798,94 +811,223 @@
         </div>
     </div>
 
-    <!-- Comprehensive IQC & CLSI Help Modal -->
+    <!-- Comprehensive IQC & CLSI Help Modal (v21.5: 2 Uneven Smart Buttons Hub + Dedicated Views) -->
     <div id="helpModal" class="hidden-section fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-sm no-print">
-        <div class="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88vh] flex flex-col fade-in">
+        <div id="helpModalDialog" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col fade-in transition-all duration-200">
             <!-- Modal Header -->
-            <div class="flex items-start justify-between border-b border-slate-200 px-5 py-4 shrink-0">
-                <div>
-                    <h3 class="text-lg sm:text-xl font-bold text-[#1e293b]">Clinical IQC Reference Guide &amp; CLSI Rules</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Levey-Jennings Charts, Formulas, Westgard Multi-Rules &amp; CLSI C24 Standards</p>
+            <div class="flex items-start justify-between border-b border-slate-200 px-5 py-4 shrink-0 gap-3">
+                <div class="flex items-start gap-2.5 min-w-0">
+                    <button id="helpBackBtn" type="button" class="hidden-section mt-0.5 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 p-1.5 rounded-lg transition shrink-0" title="Back to Help Menu" aria-label="Back to Help Menu">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <div class="min-w-0">
+                        <h3 id="helpModalTitle" class="text-xl sm:text-2xl font-bold text-[#1e293b] leading-tight">Help &amp; Information</h3>
+                        <p id="helpModalSubtitle" class="text-sm sm:text-base text-slate-500 mt-0.5">Choose a section to explore</p>
+                    </div>
                 </div>
-                <button id="closeHelpModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition" aria-label="Close Help">
+                <button id="closeHelpModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition shrink-0" aria-label="Close Help">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
             <!-- Modal Body (Scrollable) -->
-            <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div class="p-5 overflow-y-auto flex-1">
 
-                <!-- 1. Levey-Jennings Chart -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">1. Levey-Jennings (L-J) Chart &amp; Graph Plotting</h4>
-                    <p>A <strong>Levey-Jennings chart</strong> is a graphical quality control tool used in clinical laboratories to monitor the analytical performance of an assay over time.</p>
-                    <ul class="list-disc pl-5 mt-2 space-y-1 text-xs sm:text-sm">
-                        <li><strong>How to Plot:</strong> The <strong>X-axis</strong> represents sequential analytical runs or dates. The <strong>Y-axis</strong> represents control values with horizontal reference lines drawn at the <strong>Mean ($\bar{x}$)</strong>, <strong>$\pm 1\text{ SD}$</strong>, <strong>$\pm 2\text{ SD}$</strong> (warning limits), and <strong>$\pm 3\text{ SD}$</strong> (rejection limits).</li>
-                        <li><strong>Importance:</strong> Immediately visualizes random errors (sudden spikes) and systematic errors (trends or shifts) before erroneous patient results are released.</li>
-                    </ul>
+                <!-- VIEW 0: Two Uneven Cleverly Designed Buttons -->
+                <div id="helpHubView" class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
+                    <!-- BIG Primary Button (8/12 columns on desktop, prominent hero card on mobile) -->
+                    <button id="openGuideViewBtn" type="button" class="sm:col-span-8 group relative overflow-hidden text-left rounded-xl p-5 sm:p-6 bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#334155] text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[168px] border border-slate-700">
+                        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/5 group-hover:scale-125 transition-transform duration-300 pointer-events-none"></div>
+                        <div class="relative z-10 flex items-center justify-between w-full mb-3">
+                            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/12 border border-white/15 text-sky-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">Reference</span>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="text-lg sm:text-xl font-bold tracking-tight leading-snug">Clinical IQC Reference Guide &amp; CLSI Rules</div>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">L-J Charts, Mean, SD, Z-Score, CV% formulas, Westgard Multi-Rules &amp; CLSI C24 standards.</p>
+                        </div>
+                        <div class="relative z-10 mt-4 flex items-center text-xs font-semibold text-sky-300 group-hover:text-white transition-colors">
+                            <span>Open Full Guide</span>
+                            <svg class="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </button>
+
+                    <!-- SMALLER Secondary Button (4/12 columns on desktop, compact sleek card on mobile) -->
+                    <button id="openAboutViewBtn" type="button" class="sm:col-span-4 group text-left rounded-xl p-4 sm:p-5 bg-slate-50 hover:bg-white border-2 border-slate-200 hover:border-slate-800 text-[#1e293b] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[120px] sm:min-h-[168px]">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-200/80 group-hover:bg-slate-800 group-hover:text-white text-slate-700 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-slate-600">Info</span>
+                        </div>
+                        <div>
+                            <div class="text-base font-bold leading-snug">About &amp; Development Credits</div>
+                            <p class="text-xs text-slate-500 mt-1">Developer, AI partner, GitHub &amp; core tech stack.</p>
+                        </div>
+                        <div class="mt-3 flex items-center text-xs font-semibold text-slate-600 group-hover:text-slate-900">
+                            <span>View Credits</span>
+                            <svg class="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </div>
+                    </button>
                 </div>
 
-                <!-- 2. Mean -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">2. Arithmetic Mean ($\bar{x}$)</h4>
-                    <p>The central target value representing the average of all control measurements in a dataset.</p>
-                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{Mean } (\bar{x}) = \frac{\sum x}{N}$</div>
-                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Add all observed control values ($\sum x$) and divide by the total number of runs ($N$). <strong>Importance:</strong> Establishes the center line of the L-J chart and serves as the baseline for detecting bias or calibration drift.</p>
+                <!-- VIEW 1: Clinical IQC Reference Guide & CLSI Rules -->
+                <div id="helpGuideView" class="hidden-section space-y-4 text-base text-slate-700 leading-relaxed">
+                    <!-- 1. Levey-Jennings Chart -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">1. Levey-Jennings (L-J) Chart &amp; Graph Plotting</h4>
+                        <p>A <strong>Levey-Jennings chart</strong> is a graphical quality control tool used in clinical laboratories to monitor the analytical performance of an assay over time.</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1.5 text-sm sm:text-base">
+                            <li><strong>How to Plot:</strong> The <strong>X-axis</strong> represents sequential analytical runs or dates. The <strong>Y-axis</strong> represents control values with horizontal reference lines drawn at the <strong>Mean ($\bar{x}$)</strong>, <strong>$\pm 1\text{ SD}$</strong>, <strong>$\pm 2\text{ SD}$</strong> (warning limits), and <strong>$\pm 3\text{ SD}$</strong> (rejection limits).</li>
+                            <li><strong>Importance:</strong> Immediately visualizes random errors (sudden spikes) and systematic errors (trends or shifts) before erroneous patient results are released.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. Mean -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">2. Arithmetic Mean ($\bar{x}$)</h4>
+                        <p>The central target value representing the average of all control measurements in a dataset.</p>
+                        <div class="my-2.5 p-3 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{Mean } (\bar{x}) = \frac{\sum x}{N}$</div>
+                        <p class="text-sm sm:text-base"><strong>How to Calculate:</strong> Add all observed control values ($\sum x$) and divide by the total number of runs ($N$). <strong>Importance:</strong> Establishes the center line of the L-J chart and serves as the baseline for detecting bias or calibration drift.</p>
+                    </div>
+
+                    <!-- 3. Standard Deviation -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">3. Standard Deviation (SD / $\sigma$)</h4>
+                        <p>Measures the dispersion or spread of individual QC results around the mean using <strong>Bessel's correction ($N - 1$)</strong> for sample data.</p>
+                        <div class="my-2.5 p-3 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{SD } (\sigma) = \sqrt{\frac{\sum (x - \bar{x})^2}{N - 1}}$</div>
+                        <p class="text-sm sm:text-base"><strong>How to Calculate:</strong> Subtract the mean from each value, square each difference, sum them, divide by $N - 1$, and take the square root. <strong>Importance:</strong> Defines the $\pm 1\text{ SD}$, $\pm 2\text{ SD}$, and $\pm 3\text{ SD}$ control boundaries. In a normal distribution, ~68% of values fall within $\pm 1\text{ SD}$, ~95% within $\pm 2\text{ SD}$, and ~99.7% within $\pm 3\text{ SD}$.</p>
+                    </div>
+
+                    <!-- 4. Z-Score -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">4. Z-Score ($Z$ / Standard Deviation Index)</h4>
+                        <p>Indicates how many standard deviations a single QC observation lies above ($+$) or below ($-$) the mean.</p>
+                        <div class="my-2.5 p-3 bg-white border border-slate-200 rounded text-center">$\displaystyle Z = \frac{x - \bar{x}}{\sigma}$</div>
+                        <p class="text-sm sm:text-base"><strong>How to Calculate:</strong> Subtract the mean from the observed value and divide by 1 SD. <strong>Importance:</strong> Converts different control levels (e.g., Low vs. High) onto a single unitless scale, directly driving Westgard rules and EQAS/proficiency peer comparisons (acceptable $|Z| \le 2.0$).</p>
+                    </div>
+
+                    <!-- 5. CV% -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">5. Coefficient of Variation (CV %)</h4>
+                        <p>Expresses the Standard Deviation as a percentage of the Mean, providing a standardized measure of analytical imprecision.</p>
+                        <div class="my-2.5 p-3 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{CV }\% = \left(\frac{\text{SD}}{\text{Mean}}\right) \times 100$</div>
+                        <p class="text-sm sm:text-base"><strong>How to Calculate:</strong> Divide 1 SD by the Mean and multiply by 100. <strong>Importance:</strong> Allows precision comparison across different assays, instruments, and concentration levels. Lower CV% indicates better repeatability/reproducibility (for ELISA controls, typically $\le 10\text{--}15\%$ depending on kit specifications).</p>
+                    </div>
+
+                    <!-- 6. Westgard Multi-Rules -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">6. Westgard Multi-Rules</h4>
+                        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                            <li><strong>$1_{2s}$ (Warning):</strong> 1 point exceeds $\pm 2\text{ SD}$. Triggers inspection of other rules; not a standalone rejection.</li>
+                            <li><strong>$1_{3s}$ (Reject — Random Error):</strong> 1 point exceeds $\pm 3\text{ SD}$. Reject run immediately.</li>
+                            <li><strong>$2_{2s}$ (Reject — Systematic Error):</strong> 2 consecutive points exceed the same $+2\text{ SD}$ or $-2\text{ SD}$ limit.</li>
+                            <li><strong>$R_{4s}$ (Reject — Random Error):</strong> Consecutive points span opposite $2\text{ SD}$ limits (total spread $> 4\text{ SD}$).</li>
+                            <li><strong>$4_{1s}$ (Reject — Systematic Shift):</strong> 4 consecutive points exceed the same $+1\text{ SD}$ or $-1\text{ SD}$ limit.</li>
+                            <li><strong>$10_x$ (Reject — Systematic Bias):</strong> 10 consecutive points fall on the same side of the mean.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 7. CLSI Guidelines -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                        <h4 class="font-bold text-[#1e293b] text-lg mb-1.5">7. CLSI Guidelines (CLSI C24 — Statistical Quality Control)</h4>
+                        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                            <li><strong>Establishing Initial Mean &amp; SD:</strong> CLSI C24 recommends collecting at least <strong>20 independent control measurements over at least 20 separate days</strong> (or runs) to establish a laboratory's own valid Mean and SD.</li>
+                            <li><strong>Manufacturer vs. Lab Limits:</strong> Manufacturer insert ranges are broad temporary guides; each laboratory must establish its own tighter statistical limits once 20 runs are accumulated.</li>
+                            <li><strong>Outlier Exclusion:</strong> Confirmed out-of-control runs (e.g., $1_{3s}$ errors or pipetting/reagent mistakes) should be investigated, documented with CAPA, and excluded when calculating long-term Mean, SD, and CV%.</li>
+                            <li><strong>Lot Changes &amp; Ongoing Monitoring:</strong> Run parallel testing when switching reagent or control lots, and review L-J charts monthly for shifts, trends, and cumulative CV% stability.</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <!-- 3. Standard Deviation -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">3. Standard Deviation (SD / $\sigma$)</h4>
-                    <p>Measures the dispersion or spread of individual QC results around the mean using <strong>Bessel's correction ($N - 1$)</strong> for sample data.</p>
-                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{SD } (\sigma) = \sqrt{\frac{\sum (x - \bar{x})^2}{N - 1}}$</div>
-                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Subtract the mean from each value, square each difference, sum them, divide by $N - 1$, and take the square root. <strong>Importance:</strong> Defines the $\pm 1\text{ SD}$, $\pm 2\text{ SD}$, and $\pm 3\text{ SD}$ control boundaries. In a normal distribution, ~68% of values fall within $\pm 1\text{ SD}$, ~95% within $\pm 2\text{ SD}$, and ~99.7% within $\pm 3\text{ SD}$.</p>
-                </div>
+                <!-- VIEW 2: About & Development Credits -->
+                <div id="helpAboutView" class="hidden-section space-y-4 text-base text-slate-700 leading-relaxed">
+                    <div class="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-xl p-4 sm:p-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                            <!-- Developer -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center gap-3 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-sm shrink-0">MM</div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Developer</div>
+                                    <div class="text-sm font-bold text-[#1e293b] truncate">Masud Molla</div>
+                                    <div class="text-xs text-slate-500">Clinical IQC Design</div>
+                                    <a href="https://github.com/i-am-masud-molla" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 hover:underline truncate max-w-full" title="Visit Masud Molla on GitHub">
+                                        <img src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub" class="w-3.5 h-3.5 object-contain shrink-0">
+                                        <span class="truncate">i-am-masud-molla</span>
+                                    </a>
+                                </div>
+                            </div>
 
-                <!-- 4. Z-Score -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">4. Z-Score ($Z$ / Standard Deviation Index)</h4>
-                    <p>Indicates how many standard deviations a single QC observation lies above ($+$) or below ($-$) the mean.</p>
-                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle Z = \frac{x - \bar{x}}{\sigma}$</div>
-                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Subtract the mean from the observed value and divide by 1 SD. <strong>Importance:</strong> Converts different control levels (e.g., Low vs. High) onto a single unitless scale, directly driving Westgard rules and EQAS/proficiency peer comparisons (acceptable $|Z| \le 2.0$).</p>
-                </div>
+                            <!-- Google Gemini -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center gap-3 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+                                    <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" alt="Google Gemini Logo" class="w-5 h-5 object-contain">
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">AI Partner</div>
+                                    <div class="text-sm font-bold text-[#1e293b] truncate">Google Gemini</div>
+                                    <div class="text-xs text-slate-500">Code &amp; Architecture</div>
+                                </div>
+                            </div>
 
-                <!-- 5. CV% -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">5. Coefficient of Variation (CV %)</h4>
-                    <p>Expresses the Standard Deviation as a percentage of the Mean, providing a standardized measure of analytical imprecision.</p>
-                    <div class="my-2 p-2.5 bg-white border border-slate-200 rounded text-center">$\displaystyle \text{CV }\% = \left(\frac{\text{SD}}{\text{Mean}}\right) \times 100$</div>
-                    <p class="text-xs sm:text-sm"><strong>How to Calculate:</strong> Divide 1 SD by the Mean and multiply by 100. <strong>Importance:</strong> Allows precision comparison across different assays, instruments, and concentration levels. Lower CV% indicates better repeatability/reproducibility (for ELISA controls, typically $\le 10\text{--}15\%$ depending on kit specifications).</p>
-                </div>
+                            <!-- GitHub -->
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 flex items-center gap-3 shadow-sm">
+                                <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+                                    <img src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub Logo" class="w-5 h-5 object-contain">
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Platform</div>
+                                    <div class="text-sm font-bold text-[#1e293b] truncate">GitHub</div>
+                                    <div class="text-xs text-slate-500">Hosting &amp; Version Control</div>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- 6. Westgard Multi-Rules -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">6. Westgard Multi-Rules</h4>
-                    <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                        <li><strong>$1_{2s}$ (Warning):</strong> 1 point exceeds $\pm 2\text{ SD}$. Triggers inspection of other rules; not a standalone rejection.</li>
-                        <li><strong>$1_{3s}$ (Reject — Random Error):</strong> 1 point exceeds $\pm 3\text{ SD}$. Reject run immediately.</li>
-                        <li><strong>$2_{2s}$ (Reject — Systematic Error):</strong> 2 consecutive points exceed the same $+2\text{ SD}$ or $-2\text{ SD}$ limit.</li>
-                        <li><strong>$R_{4s}$ (Reject — Random Error):</strong> Consecutive points span opposite $2\text{ SD}$ limits (total spread $> 4\text{ SD}$).</li>
-                        <li><strong>$4_{1s}$ (Reject — Systematic Shift):</strong> 4 consecutive points exceed the same $+1\text{ SD}$ or $-1\text{ SD}$ limit.</li>
-                        <li><strong>$10_x$ (Reject — Systematic Bias):</strong> 10 consecutive points fall on the same side of the mean.</li>
-                    </ul>
-                </div>
-
-                <!-- 7. CLSI Guidelines -->
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                    <h4 class="font-bold text-[#1e293b] text-base mb-1.5">7. CLSI Guidelines (CLSI C24 — Statistical Quality Control)</h4>
-                    <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                        <li><strong>Establishing Initial Mean &amp; SD:</strong> CLSI C24 recommends collecting at least <strong>20 independent control measurements over at least 20 separate days</strong> (or runs) to establish a laboratory's own valid Mean and SD.</li>
-                        <li><strong>Manufacturer vs. Lab Limits:</strong> Manufacturer insert ranges are broad temporary guides; each laboratory must establish its own tighter statistical limits once 20 runs are accumulated.</li>
-                        <li><strong>Outlier Exclusion:</strong> Confirmed out-of-control runs (e.g., $1_{3s}$ errors or pipetting/reagent mistakes) should be investigated, documented with CAPA, and excluded when calculating long-term Mean, SD, and CV%.</li>
-                        <li><strong>Lot Changes &amp; Ongoing Monitoring:</strong> Run parallel testing when switching reagent or control lots, and review L-J charts monthly for shifts, trends, and cumulative CV% stability.</li>
-                    </ul>
+                        <div class="border-t border-slate-200 pt-3">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Core Technologies &amp; Standards Used</div>
+                            <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+                                <!-- Chart.js -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <img src="https://www.chartjs.org/img/chartjs-logo.svg" alt="Chart.js Logo" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">
+                                    <span>Chart.js (L-J Plotting)</span>
+                                </span>
+                                <!-- MathJax -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <img src="https://www.mathjax.org/badge/mj-logo.svg" alt="MathJax Logo" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">
+                                    <span>MathJax (Formula Rendering)</span>
+                                </span>
+                                <!-- ExcelJS & SheetJS -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="10" y1="9" x2="10" y2="21"/></svg>
+                                    <span>ExcelJS &amp; SheetJS (.xlsx / .csv)</span>
+                                </span>
+                                <!-- Tailwind CSS -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS Logo" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">
+                                    <span>Tailwind CSS</span>
+                                </span>
+                                <!-- CLSI C24 & Westgard Multi-Rules -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                                    <span>CLSI C24 &amp; Westgard Multi-Rules</span>
+                                </span>
+                                <!-- 100% Client-Side Local Processing -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-medium text-emerald-800 shadow-sm">
+                                    <svg class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    <span>100% Client-Side Local Processing</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
 
             <!-- Modal Footer -->
             <div class="border-t border-slate-200 px-5 py-3 flex justify-end shrink-0">
-                <button id="okHelpModalBtn" type="button" class="glass-button rounded-lg px-6 py-2 text-sm font-semibold">Close Guide</button>
+                <button id="okHelpModalBtn" type="button" class="glass-button rounded-lg px-6 py-2 text-sm sm:text-base font-semibold">Close</button>
             </div>
         </div>
     </div>
@@ -1735,6 +1877,9 @@
             // Play exact 1.0s Statistical & Westgard loading animation before revealing plots
             await playLoadingScreen('calculate', 1000, false);
 
+            // Unhide results container BEFORE creating Chart.js instances so mobile browsers measure actual canvas dimensions
+            resultsMasterContainer.classList.remove('hidden-section');
+
             let pDates = '';
             if (fD_raw && tD_raw) {
                 pDates = ` (${formatISODateDDMMYYYY(fD_raw)} to ${formatISODateDDMMYYYY(tD_raw)})`;
@@ -2197,6 +2342,16 @@
             resultsMasterContainer.classList.remove('hidden-section');
             globalExportExcelBtn.classList.remove('hidden-section');
             globalPrintBtn.classList.remove('hidden-section');
+
+            // Ensure all visible charts resize cleanly on mobile viewports
+            requestAnimationFrame(() => {
+                chartInstances.forEach(c => {
+                    try {
+                        c.resize();
+                        c.update('none');
+                    } catch (_) {}
+                });
+            });
 
             if (window.MathJax && window.MathJax.typesetPromise) {
                 MathJax.typesetPromise([resultsMasterContainer]).catch((err) => console.log('MathJax error: ', err.message));
@@ -2799,21 +2954,60 @@
             chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
         });
 
-        // === ? Help Modal Logic ===
+        // === ? Help Modal Logic (v21.5: 2 Uneven Smart Buttons Hub) ===
         const helpBtn = document.getElementById('helpBtn');
         const helpModal = document.getElementById('helpModal');
+        const helpModalDialog = document.getElementById('helpModalDialog');
+        const helpModalTitle = document.getElementById('helpModalTitle');
+        const helpModalSubtitle = document.getElementById('helpModalSubtitle');
+        const helpBackBtn = document.getElementById('helpBackBtn');
+        const helpHubView = document.getElementById('helpHubView');
+        const helpGuideView = document.getElementById('helpGuideView');
+        const helpAboutView = document.getElementById('helpAboutView');
+        const openGuideViewBtn = document.getElementById('openGuideViewBtn');
+        const openAboutViewBtn = document.getElementById('openAboutViewBtn');
         const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
         const okHelpModalBtn = document.getElementById('okHelpModalBtn');
 
-        async function openHelpModal() {
-            helpModal.classList.remove('hidden-section');
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                try {
-                    await MathJax.typesetPromise([helpModal]);
-                } catch (err) {
-                    console.log('MathJax help error: ', err.message);
+        async function setHelpView(viewName) {
+            helpHubView.classList.add('hidden-section');
+            helpGuideView.classList.add('hidden-section');
+            helpAboutView.classList.add('hidden-section');
+
+            if (viewName === 'guide') {
+                helpGuideView.classList.remove('hidden-section');
+                helpBackBtn.classList.remove('hidden-section');
+                helpModalDialog.classList.remove('max-w-xl');
+                helpModalDialog.classList.add('max-w-3xl');
+                helpModalTitle.textContent = 'Clinical IQC Reference Guide & CLSI Rules';
+                helpModalSubtitle.textContent = 'Levey-Jennings Charts, Formulas, Westgard Multi-Rules & CLSI C24 Standards';
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    try {
+                        await MathJax.typesetPromise([helpGuideView]);
+                    } catch (err) {
+                        console.log('MathJax help error: ', err.message);
+                    }
                 }
+            } else if (viewName === 'about') {
+                helpAboutView.classList.remove('hidden-section');
+                helpBackBtn.classList.remove('hidden-section');
+                helpModalDialog.classList.remove('max-w-xl');
+                helpModalDialog.classList.add('max-w-3xl');
+                helpModalTitle.textContent = 'About & Development Credits';
+                helpModalSubtitle.textContent = 'Developer, AI Partner, Platform & Core Technologies';
+            } else {
+                helpHubView.classList.remove('hidden-section');
+                helpBackBtn.classList.add('hidden-section');
+                helpModalDialog.classList.remove('max-w-3xl');
+                helpModalDialog.classList.add('max-w-xl');
+                helpModalTitle.textContent = 'Help & Information';
+                helpModalSubtitle.textContent = 'Choose a section to explore';
             }
+        }
+
+        function openHelpModal() {
+            setHelpView('hub');
+            helpModal.classList.remove('hidden-section');
         }
         function closeHelpModal() {
             helpModal.classList.add('hidden-section');
@@ -2821,6 +3015,9 @@
 
         if (helpBtn && helpModal) {
             helpBtn.addEventListener('click', openHelpModal);
+            openGuideViewBtn.addEventListener('click', () => setHelpView('guide'));
+            openAboutViewBtn.addEventListener('click', () => setHelpView('about'));
+            helpBackBtn.addEventListener('click', () => setHelpView('hub'));
             closeHelpModalBtn.addEventListener('click', closeHelpModal);
             okHelpModalBtn.addEventListener('click', closeHelpModal);
             helpModal.addEventListener('click', (e) => {
