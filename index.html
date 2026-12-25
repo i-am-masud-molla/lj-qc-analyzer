@@ -195,6 +195,195 @@
             100% { transform: translateX(-100%); }
         }
 
+
+        /* =========================================================
+           5-STAGE CLINICAL IQC LOADING OVERLAY (DESKTOP & MOBILE)
+           ========================================================= */
+        #qcLoadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(248, 250, 252, 0.76);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 1;
+            transition: opacity 0.28s ease;
+        }
+        #qcLoadingOverlay.active {
+            display: flex;
+        }
+        #qcLoadingOverlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .qc-splash-card {
+            width: 100%;
+            max-width: 560px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            box-shadow: none;
+            animation: qcCardEntrance 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .qc-splash-card {
+                max-width: 640px;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Compact "Built with" Footer & Live Animated Gemini / GitHub Logos */
+        .built-with-footer {
+            margin-top: 1.25rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.35);
+            opacity: 0;
+            animation: builtFadeIn 0.45s ease-out 0.2s forwards;
+        }
+        @keyframes builtFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .brand-pill-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(203, 213, 225, 0.9);
+            font-size: 10px;
+            font-weight: 600;
+            color: #1e293b;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .brand-pill-sm img {
+            width: 13px;
+            height: 13px;
+            object-fit: contain;
+            display: block;
+        }
+        .logo-gemini-live {
+            animation: geminiSparkleLive 1.4s ease-in-out infinite;
+        }
+        @keyframes geminiSparkleLive {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0px rgba(59, 130, 246, 0)); }
+            50% { transform: scale(1.22) rotate(18deg); filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.65)); }
+        }
+        .logo-github-live {
+            animation: githubFloatLive 1.4s ease-in-out infinite;
+        }
+        @keyframes githubFloatLive {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            35% { transform: translateY(-2px) rotate(-8deg) scale(1.12); }
+            70% { transform: translateY(0px) rotate(6deg) scale(1.05); }
+        }
+        @keyframes qcCardEntrance {
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .qc-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            animation: qcStatusPulse 1.1s infinite;
+        }
+        @keyframes qcStatusPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Scenario 1: Initial Website Load (1.3s) */
+        .lj-area { opacity: 0; animation: ljAreaFade 0.8s ease-out 0.25s forwards; }
+        @keyframes ljAreaFade { from { opacity: 0; } to { opacity: 1; } }
+        .lj-line-path { stroke-dasharray: 380; stroke-dashoffset: 380; animation: drawLJLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes drawLJLine { from { stroke-dashoffset: 380; } to { stroke-dashoffset: 0; } }
+        .lj-dot { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; animation: popDot 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .lj-dot-1 { animation-delay: 0.08s; }
+        .lj-dot-2 { animation-delay: 0.22s; }
+        .lj-dot-3 { animation-delay: 0.36s; }
+        .lj-dot-4 { animation-delay: 0.50s; }
+        .lj-dot-5 { animation-delay: 0.64s; }
+        .lj-dot-6 { animation-delay: 0.78s; }
+        .lj-dot-7 { animation-delay: 0.92s; }
+        @keyframes popDot { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lj-ping { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pingRing 0.85s ease-out 0.92s forwards; }
+        @keyframes pingRing { 0% { transform: scale(0.8); opacity: 0.75; } 100% { transform: scale(2.6); opacity: 0; } }
+
+        /* Scenario 2: Confirm Configuration (Exact 1.0s) */
+        .cfg-card { opacity: 0; transform: translateY(10px); animation: cfgSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .cfg-c1 { animation-delay: 0.04s; }
+        .cfg-c2 { animation-delay: 0.14s; }
+        .cfg-c3 { animation-delay: 0.24s; }
+        @keyframes cfgSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .cfg-row { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); opacity: 0; animation: cfgRowFill 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .cfg-r1 { animation-delay: 0.34s; }
+        .cfg-r2 { animation-delay: 0.46s; }
+        .cfg-r3 { animation-delay: 0.58s; }
+        @keyframes cfgRowFill { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+        .cfg-badge { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; animation: popDot 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) 0.68s forwards; }
+
+        /* Scenario 3: Calculate Statistics & Plot Charts (Exact 1.0s) */
+        .bell-path { stroke-dasharray: 440; stroke-dashoffset: 440; animation: drawBell 0.78s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+        @keyframes drawBell { from { stroke-dashoffset: 440; } to { stroke-dashoffset: 0; } }
+        .sd-zone { transform-box: fill-box; transform-origin: center bottom; opacity: 0; transform: scaleX(0.12); animation: expandZone 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .sd-zone-1 { animation-delay: 0.14s; }
+        .sd-zone-2 { animation-delay: 0.28s; }
+        .sd-zone-3 { animation-delay: 0.42s; }
+        @keyframes expandZone { from { opacity: 0; transform: scaleX(0.12); } to { opacity: 1; transform: scaleX(1); } }
+        .wg-mini { background: #f8fafc; color: #64748b; border: 1px solid #cbd5e1; animation: wgMiniOn 0.22s ease-out forwards; }
+        .wm-1 { animation-delay: 0.16s; }
+        .wm-2 { animation-delay: 0.28s; }
+        .wm-3 { animation-delay: 0.40s; }
+        .wm-4 { animation-delay: 0.52s; }
+        .wm-5 { animation-delay: 0.64s; }
+        .wm-6 { animation-delay: 0.76s; }
+        @keyframes wgMiniOn { from { background: #f8fafc; color: #64748b; border-color: #cbd5e1; } to { background: #ecfdf5; color: #047857; border-color: #10b981; } }
+
+        /* Scenario 4: Export Excel (.xlsx) (Exact 1.0s) */
+        .xls-cell { opacity: 0; transform: scaleX(0.2); transform-box: fill-box; transform-origin: left center; animation: xlsFill 0.22s ease-out forwards; }
+        .xc-1 { animation-delay: 0.06s; }
+        .xc-2 { animation-delay: 0.16s; }
+        .xc-3 { animation-delay: 0.26s; }
+        .xc-4 { animation-delay: 0.36s; }
+        @keyframes xlsFill { from { opacity: 0; transform: scaleX(0.2); } to { opacity: 1; transform: scaleX(1); } }
+        .xls-chart-pop { opacity: 0; transform: translateY(8px) scale(0.92); transform-box: fill-box; transform-origin: center; animation: xlsChartIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s forwards; }
+        @keyframes xlsChartIn { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .xls-tab { fill: #e2e8f0; animation: xlsTabGlow 0.25s ease-out forwards; }
+        .xt-1 { animation-delay: 0.12s; }
+        .xt-2 { animation-delay: 0.36s; }
+        .xt-3 { animation-delay: 0.60s; }
+        @keyframes xlsTabGlow { from { fill: #e2e8f0; } to { fill: #10b981; } }
+
+        /* Scenario 5: Print / Export PDF (Exact 1.0s) */
+        .pdf-scan-line { animation: pdfScan 0.88s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        @keyframes pdfScan {
+            0% { transform: translateY(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(96px); opacity: 0; }
+        }
+        .pdf-block { opacity: 0; animation: pdfFadeIn 0.24s ease-out forwards; }
+        .pb-1 { animation-delay: 0.08s; }
+        .pb-2 { animation-delay: 0.26s; }
+        .pb-3 { animation-delay: 0.44s; }
+        .pb-4 { animation-delay: 0.64s; }
+        @keyframes pdfFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -272,7 +461,7 @@
             body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; font-size: 11pt; animation: none !important; }
             
             /* Hide interactive UI elements */
-            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #qcTickerBar, button { display: none !important; }
+            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #qcTickerBar, #qcLoadingOverlay, button { display: none !important; }
             
             .glass-panel { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }
             #resultsMasterContainer { display: block !important; }
@@ -371,6 +560,11 @@
     </style>
 </head>
 <body class="p-4 md:p-8 print-mode-1">
+
+    <!-- 5-Stage Graphical Loading Overlay (Desktop & Mobile) -->
+    <div id="qcLoadingOverlay" class="active no-print screen-only" aria-live="polite" role="status">
+        <div id="qcLoadingStage" class="qc-splash-card"></div>
+    </div>
 
     <div class="max-w-6xl mx-auto space-y-6">
         <!-- Header -->
@@ -768,6 +962,284 @@
             }
         };
 
+
+        // === 5-Stage Graphical Loading Screen Controller ===
+        const qcLoadingOverlay = document.getElementById('qcLoadingOverlay');
+        const qcLoadingStage = document.getElementById('qcLoadingStage');
+
+        const qcLoadingTemplates = {
+            /* 1. Initial Website Load (1.3s) */
+            launch: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 128" class="w-full h-auto overflow-visible">
+                        <defs>
+                            <linearGradient id="ljFillGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18"/>
+                                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="28" y="10" width="280" height="104" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <rect x="28" y="40" width="280" height="44" fill="#ecfdf5" opacity="0.7"/>
+                        <line x1="74" y1="10" x2="74" y2="114" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <line x1="120" y1="10" x2="120" y2="114" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <line x1="166" y1="10" x2="166" y2="114" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <line x1="212" y1="10" x2="212" y2="114" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <line x1="258" y1="10" x2="258" y2="114" stroke="#e2e8f0" stroke-width="0.8"/>
+                        <line x1="28" y1="16" x2="308" y2="16" stroke="#ef4444" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.8"/>
+                        <line x1="28" y1="34" x2="308" y2="34" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.85"/>
+                        <line x1="28" y1="62" x2="308" y2="62" stroke="#10b981" stroke-width="1.7"/>
+                        <line x1="28" y1="90" x2="308" y2="90" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.85"/>
+                        <line x1="28" y1="108" x2="308" y2="108" stroke="#ef4444" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.8"/>
+                        <text x="3" y="19" font-size="8" font-weight="700" fill="#ef4444">+3s</text>
+                        <text x="3" y="37" font-size="8" font-weight="700" fill="#d97706">+2s</text>
+                        <text x="7" y="65" font-size="9" font-weight="800" fill="#059669">x̄</text>
+                        <text x="5" y="93" font-size="8" font-weight="700" fill="#d97706">-2s</text>
+                        <text x="5" y="111" font-size="8" font-weight="700" fill="#ef4444">-3s</text>
+                        <polygon class="lj-area" points="40,72 84,46 128,76 172,52 216,36 258,66 296,56 296,114 40,114" fill="url(#ljFillGrad)"/>
+                        <polyline class="lj-line-path" points="40,72 84,46 128,76 172,52 216,36 258,66 296,56" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle class="lj-dot lj-dot-1" cx="40" cy="72" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-dot lj-dot-2" cx="84" cy="46" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-dot lj-dot-3" cx="128" cy="76" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-dot lj-dot-4" cx="172" cy="52" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-dot lj-dot-5" cx="216" cy="36" r="4.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-dot lj-dot-6" cx="258" cy="66" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle class="lj-ping" cx="296" cy="56" r="5" fill="none" stroke="#10b981" stroke-width="1.8"/>
+                        <circle class="lj-dot lj-dot-7" cx="296" cy="56" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+                    </svg>
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Levey-Jennings QC Analyzer</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Initializing Clinical IQC Portal...</div>
+
+                    <!-- Compact Built With Google Gemini & GitHub (Live Animated Official Logos) -->
+                    <div class="built-with-footer">
+                        <div class="text-[9px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">Built with</div>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5">
+                            <span class="brand-pill-sm">
+                                <img class="logo-gemini-live" src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" alt="Google Gemini Logo" loading="eager">
+                                <span>Google Gemini</span>
+                            </span>
+                            <span class="text-slate-400 text-[10px] font-bold">&bull;</span>
+                            <span class="brand-pill-sm">
+                                <img class="logo-github-live" src="https://github.githubassets.com/favicons/favicon.svg" alt="GitHub Logo" loading="eager">
+                                <span>GitHub</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `,
+
+            /* 2. Confirm Configuration (Exact 1.0s) */
+            config: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 128" class="w-full h-auto">
+                        <g class="cfg-card cfg-c1">
+                            <rect x="20" y="10" width="84" height="34" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+                            <circle cx="34" cy="27" r="5" fill="#2563eb"/>
+                            <text x="45" y="25" font-size="8.5" font-weight="800" fill="#1e3a8a">Level 1</text>
+                            <text x="45" y="35" font-size="7" font-weight="600" fill="#3b82f6">High / QC1</text>
+                        </g>
+                        <g class="cfg-card cfg-c2">
+                            <rect x="118" y="10" width="84" height="34" rx="7" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+                            <circle cx="132" cy="27" r="5" fill="#0d9488"/>
+                            <text x="143" y="25" font-size="8.5" font-weight="800" fill="#134e4a">Level 2</text>
+                            <text x="143" y="35" font-size="7" font-weight="600" fill="#0d9488">Low / QC2</text>
+                        </g>
+                        <g class="cfg-card cfg-c3">
+                            <rect x="216" y="10" width="84" height="34" rx="7" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+                            <circle cx="230" cy="27" r="5" fill="#7c3aed"/>
+                            <text x="241" y="25" font-size="8.5" font-weight="800" fill="#4c1d95">Level 3</text>
+                            <text x="241" y="35" font-size="7" font-weight="600" fill="#7c3aed">Control N</text>
+                        </g>
+                        <rect x="20" y="54" width="280" height="64" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                        <rect x="20" y="54" width="280" height="16" rx="7" fill="#1e293b"/>
+                        <text x="32" y="65" font-size="7.5" font-weight="700" fill="#ffffff">RUN #</text>
+                        <text x="86" y="65" font-size="7.5" font-weight="700" fill="#ffffff">DATE</text>
+                        <text x="158" y="65" font-size="7.5" font-weight="700" fill="#ffffff">QC VALUE</text>
+                        <text x="236" y="65" font-size="7.5" font-weight="700" fill="#ffffff">LIMITS</text>
+                        <rect class="cfg-row cfg-r1" x="28" y="76" width="264" height="9" rx="3" fill="#e2e8f0"/>
+                        <rect class="cfg-row cfg-r2" x="28" y="90" width="264" height="9" rx="3" fill="#e2e8f0"/>
+                        <rect class="cfg-row cfg-r3" x="28" y="104" width="210" height="9" rx="3" fill="#cbd5e1"/>
+                        <g class="cfg-badge">
+                            <circle cx="288" cy="106" r="11" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+                            <path d="M 283,106 L 286.5,109.5 L 293,102.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Preparing Data Workspace</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Configuring Control Levels &amp; Run Table...</div>
+                </div>
+            `,
+
+            /* 3. Calculate Statistics & Plot Charts (Exact 1.0s) */
+            calculate: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 96" class="w-full h-auto">
+                        <defs>
+                            <clipPath id="bellClipCalc">
+                                <path d="M 24,80 C 66,80 96,74 116,42 C 132,16 145,8 160,8 C 175,8 188,16 204,42 C 224,74 254,80 296,80 Z"/>
+                            </clipPath>
+                        </defs>
+                        <g clip-path="url(#bellClipCalc)">
+                            <rect class="sd-zone sd-zone-3" x="24" y="6" width="272" height="76" fill="#fecaca" opacity="0.65"/>
+                            <rect class="sd-zone sd-zone-2" x="70" y="6" width="180" height="76" fill="#fde68a" opacity="0.72"/>
+                            <rect class="sd-zone sd-zone-1" x="116" y="6" width="88" height="76" fill="#a7f3d0" opacity="0.88"/>
+                        </g>
+                        <line x1="160" y1="8" x2="160" y2="80" stroke="#047857" stroke-width="1.4" stroke-dasharray="3 2"/>
+                        <line x1="18" y1="80" x2="302" y2="80" stroke="#94a3b8" stroke-width="1.4"/>
+                        <path class="bell-path" d="M 24,80 C 66,80 96,74 116,42 C 132,16 145,8 160,8 C 175,8 188,16 204,42 C 224,74 254,80 296,80" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+                        <text x="160" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">68.3%</text>
+                        <text x="26" y="92" font-size="7.5" font-weight="700" fill="#dc2626">-3σ</text>
+                        <text x="64" y="92" font-size="7.5" font-weight="700" fill="#d97706">-2σ</text>
+                        <text x="108" y="92" font-size="7.5" font-weight="700" fill="#059669">-1σ</text>
+                        <text x="157" y="92" font-size="8.5" font-weight="800" fill="#0f172a">x̄</text>
+                        <text x="198" y="92" font-size="7.5" font-weight="700" fill="#059669">+1σ</text>
+                        <text x="242" y="92" font-size="7.5" font-weight="700" fill="#d97706">+2σ</text>
+                        <text x="280" y="92" font-size="7.5" font-weight="700" fill="#dc2626">+3σ</text>
+                    </svg>
+                    <div class="grid grid-cols-6 gap-1 mt-1.5 mb-2.5">
+                        <div class="wg-mini wm-1 rounded py-1 text-center font-bold text-[10px]">1<sub>2s</sub></div>
+                        <div class="wg-mini wm-2 rounded py-1 text-center font-bold text-[10px]">1<sub>3s</sub></div>
+                        <div class="wg-mini wm-3 rounded py-1 text-center font-bold text-[10px]">2<sub>2s</sub></div>
+                        <div class="wg-mini wm-4 rounded py-1 text-center font-bold text-[10px]">R<sub>4s</sub></div>
+                        <div class="wg-mini wm-5 rounded py-1 text-center font-bold text-[10px]">4<sub>1s</sub></div>
+                        <div class="wg-mini wm-6 rounded py-1 text-center font-bold text-[10px]">10<sub>x</sub></div>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Statistical &amp; Westgard Engine</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Computing Mean, SD, Z-Scores &amp; Plotting Charts...</div>
+                </div>
+            `,
+
+            /* 4. Export Excel (.xlsx) (Exact 1.0s) */
+            excel: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 128" class="w-full h-auto">
+                        <rect x="22" y="8" width="276" height="96" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.6"/>
+                        <rect x="22" y="8" width="276" height="22" rx="7" fill="#065f46"/>
+                        <rect x="22" y="22" width="276" height="8" fill="#065f46"/>
+                        <text x="34" y="23" font-size="9" font-weight="800" fill="#ffffff">.XLSX</text>
+                        <text x="74" y="23" font-size="8" font-weight="600" fill="#a7f3d0">IQC_Analyzed_Report.xlsx</text>
+                        <rect class="xls-cell xc-1" x="32" y="38" width="118" height="10" rx="2.5" fill="#d1fae5"/>
+                        <rect class="xls-cell xc-2" x="32" y="53" width="118" height="10" rx="2.5" fill="#e2e8f0"/>
+                        <rect class="xls-cell xc-3" x="32" y="68" width="118" height="10" rx="2.5" fill="#f1f5f9"/>
+                        <rect class="xls-cell xc-4" x="32" y="83" width="96" height="10" rx="2.5" fill="#e2e8f0"/>
+                        <g class="xls-chart-pop">
+                            <rect x="162" y="37" width="124" height="58" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                            <line x1="170" y1="66" x2="278" y2="66" stroke="#10b981" stroke-width="1.3"/>
+                            <line x1="170" y1="50" x2="278" y2="50" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="3 2"/>
+                            <line x1="170" y1="82" x2="278" y2="82" stroke="#f59e0b" stroke-width="0.9" stroke-dasharray="3 2"/>
+                            <polyline points="174,72 194,56 214,70 234,58 254,68 274,60" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="174" cy="72" r="2.5" fill="#2563eb"/>
+                            <circle cx="194" cy="56" r="2.5" fill="#2563eb"/>
+                            <circle cx="214" cy="70" r="2.5" fill="#2563eb"/>
+                            <circle cx="234" cy="58" r="2.5" fill="#2563eb"/>
+                            <circle cx="254" cy="68" r="2.5" fill="#2563eb"/>
+                            <circle cx="274" cy="60" r="2.5" fill="#10b981"/>
+                        </g>
+                        <rect class="xls-tab xt-1" x="28" y="106" width="76" height="15" rx="4"/>
+                        <text x="66" y="116" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">Summary</text>
+                        <rect class="xls-tab xt-2" x="110" y="106" width="76" height="15" rx="4"/>
+                        <text x="148" y="116" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">Run Log</text>
+                        <rect class="xls-tab xt-3" x="192" y="106" width="76" height="15" rx="4"/>
+                        <text x="230" y="116" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">LJ Charts</text>
+                    </svg>
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Building Excel Workbook</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Exporting Summary, Run Log &amp; High-Res Graphs...</div>
+                </div>
+            `,
+
+            /* 5. Print / Export PDF (Exact 1.0s) */
+            pdf: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 128" class="w-full h-auto">
+                        <defs>
+                            <linearGradient id="pdfScanGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+                                <stop offset="50%" stop-color="#2563eb" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="88" y="8" width="144" height="112" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                        <g class="pdf-block pb-1">
+                            <rect x="98" y="16" width="124" height="11" rx="2.5" fill="#1e293b"/>
+                            <rect x="98" y="31" width="84" height="5" rx="2" fill="#cbd5e1"/>
+                        </g>
+                        <g class="pdf-block pb-2">
+                            <rect x="98" y="41" width="124" height="16" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+                            <text x="118" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">x̄ = Σx/N</text>
+                            <text x="160" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">σ (N-1)</text>
+                            <text x="200" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Z-Score</text>
+                        </g>
+                        <g class="pdf-block pb-3">
+                            <rect x="98" y="62" width="124" height="32" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.9"/>
+                            <line x1="104" y1="78" x2="216" y2="78" stroke="#10b981" stroke-width="1.2"/>
+                            <polyline points="106,82 128,70 150,84 172,72 194,79 214,74" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+                        <g class="pdf-block pb-4">
+                            <rect x="98" y="100" width="36" height="4" rx="1.5" fill="#94a3b8"/>
+                            <rect x="142" y="100" width="36" height="4" rx="1.5" fill="#94a3b8"/>
+                            <rect x="186" y="100" width="36" height="4" rx="1.5" fill="#94a3b8"/>
+                            <rect x="98" y="108" width="124" height="4" rx="1.5" fill="#e2e8f0"/>
+                        </g>
+                        <g class="pdf-scan-line">
+                            <rect x="84" y="6" width="152" height="16" fill="url(#pdfScanGrad)"/>
+                            <line x1="84" y1="14" x2="236" y2="14" stroke="#2563eb" stroke-width="1.8"/>
+                        </g>
+                        <rect x="210" y="12" width="36" height="16" rx="4" fill="#dc2626"/>
+                        <text x="228" y="23" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">PDF</text>
+                    </svg>
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Formatting A4 Clinical Report</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Typesetting Formulas, Charts &amp; Run Log...</div>
+                </div>
+            `
+        };
+
+        function showLoadingOverlay(typeKey) {
+            if (!qcLoadingOverlay || !qcLoadingStage) return;
+            qcLoadingOverlay.classList.remove('fade-out', 'active');
+            qcLoadingStage.innerHTML = '';
+            void qcLoadingOverlay.offsetWidth;
+            qcLoadingStage.innerHTML = qcLoadingTemplates[typeKey] || qcLoadingTemplates.launch;
+            qcLoadingOverlay.classList.add('active');
+        }
+
+        function hideLoadingOverlay(immediate = false) {
+            if (!qcLoadingOverlay) return;
+            if (immediate) {
+                qcLoadingOverlay.classList.remove('active', 'fade-out');
+                return;
+            }
+            qcLoadingOverlay.classList.add('fade-out');
+            setTimeout(() => {
+                qcLoadingOverlay.classList.remove('active', 'fade-out');
+            }, 250);
+        }
+
+        function playLoadingScreen(typeKey, durationMs = 1000, immediateHide = false) {
+            return new Promise((resolve) => {
+                showLoadingOverlay(typeKey);
+                setTimeout(() => {
+                    hideLoadingOverlay(immediateHide);
+                    resolve();
+                }, durationMs);
+            });
+        }
+
+        // Scenario 1: Play Website Launch Loading Screen immediately on page open (1.5s)
+        playLoadingScreen('launch', 1500, false);
+
         const totalQCsSelect = document.getElementById('totalQCs');
         const qcConfigsContainer = document.getElementById('qcConfigsContainer');
         const confirmConfigBtn = document.getElementById('confirmConfigBtn');
@@ -887,12 +1359,15 @@
                 });
             }
 
-            buildStep2Interfaces();
-            step2MasterContainer.classList.remove('hidden-section');
-            globalActionContainer.classList.remove('hidden-section');
-            resultsMasterContainer.classList.add('hidden-section');
-            globalExportExcelBtn.classList.add('hidden-section');
-            globalPrintBtn.classList.add('hidden-section');
+            playLoadingScreen('config', 1000, false).then(() => {
+                buildStep2Interfaces();
+                step2MasterContainer.classList.remove('hidden-section');
+                globalActionContainer.classList.remove('hidden-section');
+                resultsMasterContainer.classList.add('hidden-section');
+                globalExportExcelBtn.classList.add('hidden-section');
+                globalPrintBtn.classList.add('hidden-section');
+                step2MasterContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         });
 
         function buildStep2Interfaces() {
@@ -1151,7 +1626,7 @@
             }
         }
 
-        globalCalculateBtn.addEventListener('click', () => {
+        globalCalculateBtn.addEventListener('click', async () => {
             // Destroy previous Chart.js instances to prevent memory leaks
             chartInstances.forEach(c => { try { c.destroy(); } catch (_) {} });
             chartInstances = [];
@@ -1256,6 +1731,9 @@
             }
 
             if (!successFlag) return;
+
+            // Play exact 1.0s Statistical & Westgard loading animation before revealing plots
+            await playLoadingScreen('calculate', 1000, false);
 
             let pDates = '';
             if (fD_raw && tD_raw) {
@@ -1793,6 +2271,9 @@
                 return;
             }
 
+            // First show the exact 1.0s Excel Workbook animation, then trigger download
+            await playLoadingScreen('excel', 1000, true);
+
             const { pLabName, pParam, pDates, pKit, pRef, pLot, pQcMat, maxRows } = lastReportMeta;
             const limTextMap = {
                 'calculated': 'Calculated from Current Dataset',
@@ -2301,18 +2782,17 @@
 
             closePrintModal();
 
-            // Ensure MathJax finishes typesetting any visible/print elements
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                try {
-                    await MathJax.typesetPromise([resultsMasterContainer]);
-                } catch (err) {
-                    console.log('MathJax print error: ', err.message);
-                }
-            }
+            // First show the exact 1.0s A4 PDF formatting animation while MathJax finishes typesetting, then redirect to Print/PDF dialog
+            const pdfAnimPromise = playLoadingScreen('pdf', 1000, true);
+            const mathJaxPromise = (window.MathJax && window.MathJax.typesetPromise)
+                ? MathJax.typesetPromise([resultsMasterContainer]).catch((err) => console.log('MathJax print error: ', err.message))
+                : Promise.resolve();
+
+            await Promise.all([pdfAnimPromise, mathJaxPromise]);
 
             // Resize charts cleanly before opening print dialog
             chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
-            setTimeout(() => { window.print(); }, 120);
+            setTimeout(() => { window.print(); }, 80);
         });
 
         window.addEventListener('afterprint', () => {
