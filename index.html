@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Professional Levey-Jennings QC Analyzer</title>
+    <!-- PWA & Mobile Install Metadata -->
+    <meta name="theme-color" content="#1e293b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LJ QC Analyzer">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Cline x1='8' y1='32' x2='56' y2='32' stroke='%2310b981' stroke-width='2.5'/%3E%3Cline x1='8' y1='18' x2='56' y2='18' stroke='%23f59e0b' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3Cline x1='8' y1='46' x2='56' y2='46' stroke='%23f59e0b' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3Cpolyline points='10,38 22,22 34,36 46,26 54,30' fill='none' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='30' r='4' fill='%2310b981' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
     <!-- Preconnect for faster background loading -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <!-- Tailwind CSS -->
@@ -134,6 +141,148 @@
             box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
         }
 
+
+
+        /* Top-Left Dark Mode Toggle Button (Mirrors Top-Right ? Help Button) */
+        .theme-btn-header {
+            position: absolute;
+            top: 0.5rem;
+            left: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: #ffffff;
+            color: #1e293b;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 20;
+        }
+        .theme-btn-header:hover {
+            background: #f1f5f9;
+            transform: scale(1.08);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+        }
+        .theme-btn-header:active {
+            transform: scale(0.96);
+        }
+
+        /* === DARK MODE (Screen Only — Print remains crisp white A4) === */
+        body.dark-mode {
+            animation: none !important;
+            background-color: #0b1120 !important;
+            color: #e2e8f0 !important;
+        }
+        body.dark-mode .glass-panel {
+            background: rgba(15, 23, 42, 0.92) !important;
+            border-color: #334155 !important;
+            box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.45) !important;
+        }
+        body.dark-mode .glass-input {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+            color: #f8fafc !important;
+        }
+        body.dark-mode .glass-input:focus {
+            background: #0f172a !important;
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22) !important;
+        }
+        body.dark-mode .glass-button {
+            background: #2563eb !important;
+            border-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .glass-button:hover {
+            background: #3b82f6 !important;
+        }
+        body.dark-mode .btn-secondary {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .btn-secondary:hover {
+            background: #334155 !important;
+            border-color: #64748b !important;
+        }
+        body.dark-mode .theme-btn-header {
+            background: #1e293b !important;
+            color: #fde047 !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .help-btn-header {
+            background: #2563eb !important;
+            border-color: #60a5fa !important;
+        }
+        body.dark-mode .text-\[\#1e293b\],
+        body.dark-mode .text-slate-800,
+        body.dark-mode .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-slate-600,
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100,
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+        }
+        body.dark-mode .border-slate-200,
+        body.dark-mode .border-slate-100 {
+            border-color: #334155 !important;
+        }
+        body.dark-mode .chart-canvas-wrapper {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .qc-ticker-bar {
+            background: rgba(15, 23, 42, 0.9) !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .qc-ticker-track {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .print-option-card {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .print-option-card.selected {
+            background: #1e293b !important;
+            border-color: #38bdf8 !important;
+        }
+        body.dark-mode #qcLoadingOverlay {
+            background: rgba(11, 17, 32, 0.86) !important;
+        }
+        body.dark-mode .brand-pill-sm {
+            background: rgba(30, 41, 59, 0.9) !important;
+            border-color: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode table tbody tr:hover {
+            background-color: #273549 !important;
+        }
+        body.dark-mode #openAboutViewBtn {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode #openAboutViewBtn:hover {
+            border-color: #38bdf8 !important;
+        }
+        body.dark-mode #openChangelogViewBtn {
+            background: #1e293b !important;
+            border-color: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode #openChangelogViewBtn:hover {
+            border-color: #38bdf8 !important;
+        }
 
         /* Top-Right ? Help Button (Header Positioned - Clean on Desktop & Mobile) */
         .help-btn-header {
@@ -384,6 +533,19 @@
         .pb-4 { animation-delay: 0.64s; }
         @keyframes pdfFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+        /* Scenario 6: Save Encrypted (.ljqc) (Exact 1.0s) */
+        .enc-shield { transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(0.82); animation: encShieldIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes encShieldIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: scale(1); } }
+        .enc-shackle { transform-box: fill-box; transform-origin: center bottom; transform: translateY(-6px); animation: encLockSnap 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.32s forwards; }
+        @keyframes encLockSnap { from { transform: translateY(-6px); } to { transform: translateY(0px); } }
+        .enc-bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); opacity: 0; animation: encBarFill 0.24s ease-out forwards; }
+        .eb-1 { animation-delay: 0.14s; }
+        .eb-2 { animation-delay: 0.28s; }
+        .eb-3 { animation-delay: 0.42s; }
+        .eb-4 { animation-delay: 0.56s; }
+        @keyframes encBarFill { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+        .enc-badge { transform-box: fill-box; transform-origin: center; transform: scale(0); opacity: 0; animation: popDot 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) 0.66s forwards; }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -466,15 +628,244 @@
             }
         }
 
+
+        /* =========================================================
+           v23.1 PREMIUM QC CHART VIDEO PLAYBACK STUDIO (LIGHT & DARK)
+           ========================================================= */
+        .qc-video-shell {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            overflow: hidden;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .qc-vid-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #334155;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .qc-vid-tab:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+            border-color: #94a3b8;
+        }
+        .qc-vid-tab.active {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        }
+        .qc-video-canvas-box {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .qc-video-canvas-box {
+                height: 410px;
+            }
+        }
+        .qc-video-canvas-box canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .qc-vid-hud-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.7rem;
+            padding: 0.65rem 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .qc-vid-ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.48rem 0.85rem;
+            border-radius: 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .qc-vid-ctrl-btn:hover:not(:disabled) {
+            background: #f8fafc;
+            border-color: #64748b;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(15, 23, 42, 0.07);
+        }
+        .qc-vid-ctrl-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .qc-vid-play-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-color: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+        }
+        .qc-vid-play-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+        .qc-video-scrubber {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 9999px;
+            background: #cbd5e1;
+            outline: none;
+            cursor: pointer;
+        }
+        .qc-video-scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+            cursor: pointer;
+        }
+        .qc-video-scrubber::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+            cursor: pointer;
+        }
+        .qc-vid-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+            animation: qcStatusPulse 1.2s infinite;
+        }
+        .qc-vid-live-dot.recording {
+            background: #ef4444;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+
+        /* Dark Mode Overrides for Video Playback Studio */
+        body.dark-mode .qc-video-shell {
+            background: linear-gradient(145deg, #0b1120 0%, #111827 55%, #0f172a 100%) !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+            color: #e2e8f0 !important;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5) !important;
+        }
+        body.dark-mode .qc-vid-tab {
+            background: rgba(30, 41, 59, 0.85) !important;
+            color: #cbd5e1 !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .qc-vid-tab.active {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+            color: #ffffff !important;
+            border-color: #818cf8 !important;
+        }
+        body.dark-mode .qc-video-canvas-box {
+            background: #0b1120 !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .qc-vid-hud-card {
+            background: rgba(30, 41, 59, 0.7) !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .qc-vid-ctrl-btn {
+            background: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .qc-vid-play-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+            border-color: #60a5fa !important;
+            color: #ffffff !important;
+        }
+        body.dark-mode .qc-video-scrubber {
+            background: #334155 !important;
+        }
+
+
+        /* v24 Row Jump Highlight Animation (Click-a-Dot on L-J Chart) */
+        @keyframes rowJumpFlash {
+            0% { background-color: rgba(251, 191, 36, 0.45); }
+            50% { background-color: rgba(56, 189, 248, 0.30); }
+            100% { background-color: transparent; }
+        }
+        .row-jump-highlight {
+            animation: rowJumpFlash 1.8s ease-out;
+        }
+        .chart-win-btn {
+            padding: 0.32rem 0.72rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .chart-win-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .chart-win-btn.active {
+            background: #1e293b;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        body.dark-mode .chart-win-btn {
+            background: #1e293b !important;
+            color: #cbd5e1 !important;
+            border-color: #475569 !important;
+        }
+        body.dark-mode .chart-win-btn.active {
+            background: #2563eb !important;
+            color: #ffffff !important;
+            border-color: #60a5fa !important;
+        }
+
         .print-only { display: none; }
         .landscape-only-header { display: none; }
 
         /* Print Styles */
         @media print {
-            body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; font-size: 11pt; animation: none !important; }
+            body, body.dark-mode { background: #fff !important; color: #000 !important; margin: 0; padding: 0; font-size: 11pt; animation: none !important; }
+            body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-100, body.dark-mode .bg-white, body.dark-mode .chart-canvas-wrapper { background-color: #ffffff !important; }
+            body.dark-mode .text-\[\#1e293b\], body.dark-mode .text-slate-800, body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #000000 !important; }
             
             /* Hide interactive UI elements */
-            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #qcTickerBar, #qcLoadingOverlay, button { display: none !important; }
+            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #themeToggleBtn, #qcTickerBar, #qcLoadingOverlay, #qcVideoPlaybackSection, #draftRecoveryBanner, #chartWindowFilterBar, button { display: none !important; }
             
             .glass-panel { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }
             #resultsMasterContainer { display: block !important; }
@@ -582,6 +973,7 @@
     <div class="max-w-6xl mx-auto space-y-6">
         <!-- Header -->
         <header class="relative text-center py-6 px-10 fade-in">
+            <button id="themeToggleBtn" type="button" class="theme-btn-header no-print screen-only" title="Toggle Dark / Light Mode" aria-label="Toggle Dark Mode">🌙</button>
             <button id="helpBtn" type="button" class="help-btn-header no-print screen-only" title="IQC Reference Guide & CLSI Rules" aria-label="Open IQC Help Guide">?</button>
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1e293b]">
                 Levey-Jennings QC Analyzer
@@ -589,9 +981,28 @@
             <p class="mt-2 text-slate-600 font-medium">Clinical Laboratory Internal Quality Control (IQC) Management</p>
         </header>
 
+        <!-- Accidental-Refresh Draft Recovery Banner (Screen Only) -->
+        <div id="draftRecoveryBanner" class="hidden-section glass-panel px-4 py-3 no-print screen-only fade-in border border-amber-300 bg-amber-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-900">
+                <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="draftRecoveryText" class="font-medium">Unsaved QC session draft found.</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="restoreDraftBtn" type="button" class="glass-button rounded-lg px-3.5 py-1.5 text-xs font-semibold">Restore Draft</button>
+                <button id="dismissDraftBtn" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold">Dismiss</button>
+            </div>
+        </div>
+
         <!-- Step 1: Configuration -->
         <section class="glass-panel p-6 no-print fade-in screen-only">
-            <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2">Step 1: Analytical Run Configuration</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
+                <h2 class="text-xl font-semibold text-[#1e293b]">Step 1: Analytical Run Configuration</h2>
+                <label class="btn-secondary rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center gap-1.5 no-print screen-only" title="Import a previously saved encrypted QC session (.ljqc)">
+                    <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>Import Encrypted (.ljqc)</span>
+                    <input type="file" id="importEncryptedInput" accept=".ljqc,text/plain,application/octet-stream" class="hidden">
+                </label>
+            </div>
             
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4 pb-4 border-b border-slate-100">
                 <div class="flex flex-col">
@@ -652,6 +1063,10 @@
             <button id="globalCalculateBtn" class="w-full sm:flex-1 glass-button text-base sm:text-lg font-bold py-3.5 px-5 rounded-lg shadow-sm flex items-center justify-center gap-2">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                 <span>Calculate Statistics & Plot Charts</span>
+            </button>
+            <button id="globalSaveEncryptedBtn" type="button" class="w-full sm:w-auto btn-secondary text-base sm:text-lg font-bold py-3.5 px-5 rounded-lg shadow-sm flex items-center justify-center gap-2" style="white-space: nowrap;" title="Export all entered QC data in encrypted .ljqc format">
+                <svg class="w-5 h-5 shrink-0 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                <span>Save Encrypted (.ljqc)</span>
             </button>
             <button id="globalExportExcelBtn" class="w-full sm:w-auto btn-secondary text-base sm:text-lg font-bold py-3.5 px-5 rounded-lg shadow-sm hidden-section flex items-center justify-center gap-2" style="white-space: nowrap;">
                 <svg class="w-5 h-5 shrink-0 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -717,8 +1132,115 @@
                 <span class="text-xs text-slate-500">Plots all active control levels together to spot simultaneous systematic shifts</span>
             </div>
 
+            <!-- Chart Window Filter for Long Datasets (> 20 runs, Screen Only) -->
+            <div id="chartWindowFilterBar" class="hidden-section glass-panel px-5 py-3 no-print screen-only fade-in flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-[#1e293b]">Chart Display Window:</span>
+                    <span class="text-xs text-slate-500 hidden sm:inline">(Stats &amp; Westgard rules always use all runs)</span>
+                </div>
+                <div class="flex items-center gap-1.5" id="chartWindowBtns">
+                    <button type="button" data-window="all" class="chart-win-btn active">All Runs</button>
+                    <button type="button" data-window="30" class="chart-win-btn">Last 30</button>
+                    <button type="button" data-window="20" class="chart-win-btn">Last 20</button>
+                </div>
+            </div>
+
             <!-- Global Charts Area (UI and Print) -->
             <div id="dynamicQcChartsArea" class="space-y-6"></div>
+
+            <!-- Interactive Animated QC Graph Video Playback Studio (Screen Only, Below All Graphs) -->
+            <div id="qcVideoPlaybackSection" class="hidden-section qc-video-shell p-4 sm:p-6 mt-6 no-print screen-only fade-in">
+                <!-- Studio Header -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-bold uppercase tracking-widest text-blue-700 mb-1.5">
+                            <span id="qcVidLiveDot" class="qc-vid-live-dot"></span>
+                            <span id="qcVidModeLabel">Animated Chart Playback</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-[#1e293b] tracking-tight">Levey-Jennings Gradual Plotting Studio</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Watch each analytical run plot progressively with live Observed Value, Z-Score, Westgard rules &amp; lot markers.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="qcVidFormatSelect" class="glass-input rounded-lg px-2.5 py-1.5 text-xs font-bold" aria-label="Video Export Format">
+                            <option value="mp4" selected>MP4 (.mp4)</option>
+                            <option value="webm">WebM (.webm)</option>
+                        </select>
+                        <button id="qcVidExportVideoBtn" type="button" class="qc-vid-ctrl-btn text-xs" title="Record and download this animated chart playback as a video file">
+                            <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            <span id="qcVidExportLabel">Download Video</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic N-Control Selector Bar -->
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Select QC Level:</span>
+                    <div id="qcVideoSelectorBar" class="flex flex-wrap items-center gap-2"></div>
+                </div>
+
+                <!-- High-DPI Animated Canvas Stage -->
+                <div class="qc-video-canvas-box mt-4">
+                    <canvas id="qcVideoCanvas"></canvas>
+                </div>
+
+                <!-- Live Point Details Telemetry HUD (4 Balanced Cards — No CV%) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                    <div class="qc-vid-hud-card">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Active Run &amp; Date</div>
+                        <div id="vidHudRun" class="text-sm font-bold text-[#1e293b] mt-0.5 font-mono">—</div>
+                        <div id="vidHudDate" class="text-[11px] text-slate-500 truncate">—</div>
+                    </div>
+                    <div class="qc-vid-hud-card">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Observed Value</div>
+                        <div id="vidHudVal" class="text-sm sm:text-base font-bold text-blue-600 mt-0.5 font-mono">—</div>
+                        <div id="vidHudDelta" class="text-[11px] text-slate-500 font-mono truncate">Δ Mean: —</div>
+                    </div>
+                    <div class="qc-vid-hud-card">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Z-Score (SD)</div>
+                        <div id="vidHudZ" class="text-sm sm:text-base font-bold text-emerald-600 mt-0.5 font-mono">—</div>
+                        <div id="vidHudBand" class="text-[11px] text-slate-500 truncate">Within ±1 SD</div>
+                    </div>
+                    <div class="qc-vid-hud-card">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Westgard &amp; Remarks</div>
+                        <div id="vidHudStatus" class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Ready</span></div>
+                        <div id="vidHudRem" class="text-[11px] text-slate-500 mt-0.5 truncate">—</div>
+                    </div>
+                </div>
+
+                <!-- Media Playback Controls & Timeline Scrubber -->
+                <div class="mt-4 pt-3.5 border-t border-slate-200 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <span id="vidTimeCurrent" class="text-xs font-mono font-semibold text-blue-600 whitespace-nowrap w-20">Run 0 / 0</span>
+                        <input id="qcVidScrubber" type="range" min="0" max="1" step="0.01" value="0" class="qc-video-scrubber flex-1" aria-label="Playback Timeline Scrubber">
+                        <span id="vidProgressPct" class="text-xs font-mono text-slate-500 w-10 text-right">0%</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="qcVidPlayPauseBtn" type="button" class="qc-vid-ctrl-btn qc-vid-play-btn px-4">
+                                <span id="qcVidPlayIcon">▶</span>
+                                <span id="qcVidPlayText">Play</span>
+                            </button>
+                            <button id="qcVidReplayBtn" type="button" class="qc-vid-ctrl-btn" title="Restart playback from Run 1">
+                                <span>↺</span>
+                                <span class="hidden sm:inline">Replay</span>
+                            </button>
+                            <button id="qcVidStepPrevBtn" type="button" class="qc-vid-ctrl-btn" title="Previous Run">⏮</button>
+                            <button id="qcVidStepNextBtn" type="button" class="qc-vid-ctrl-btn" title="Next Run">⏭</button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-500">Speed:</span>
+                            <select id="qcVidSpeedSelect" class="glass-input rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                <option value="0.5">0.5× (Slow)</option>
+                                <option value="1" selected>1.0× (Normal)</option>
+                                <option value="1.5">1.5× (Fast)</option>
+                                <option value="2">2.0× (Rapid)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Global Print Data Log (Visible only when printing - Modes 1, 3, 4) -->
             <div id="printDataLogSection" class="print-only mt-8" style="page-break-before: always;">
@@ -991,7 +1513,7 @@
                                 <!-- Chart.js -->
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
                                     <img src="https://www.chartjs.org/img/chartjs-logo.svg" alt="Chart.js Logo" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">
-                                    <span>Chart.js (L-J Plotting)</span>
+                                    <span>Chart.js (L-J Plotting &amp; PNG Export)</span>
                                 </span>
                                 <!-- MathJax -->
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
@@ -1001,12 +1523,17 @@
                                 <!-- ExcelJS & SheetJS -->
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
                                     <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="10" y1="9" x2="10" y2="21"/></svg>
-                                    <span>ExcelJS &amp; SheetJS (.xlsx / .csv)</span>
+                                    <span>ExcelJS, SheetJS &amp; Direct Copy-Paste</span>
                                 </span>
                                 <!-- Tailwind CSS -->
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
                                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS Logo" class="w-4 h-4 object-contain shrink-0" onerror="this.style.display='none'">
-                                    <span>Tailwind CSS</span>
+                                    <span>Tailwind CSS &amp; Dark Mode</span>
+                                </span>
+                                <!-- Web Crypto AES-256-GCM -->
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
+                                    <svg class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                                    <span>Web Crypto AES-256-GCM (.ljqc)</span>
                                 </span>
                                 <!-- CLSI C24 & Westgard Multi-Rules -->
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700 shadow-sm">
@@ -1020,6 +1547,260 @@
                                 </span>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Clever Uneven Button Below About Section: Website Update Log (Asymmetric 8:4 Split) -->
+                    <button id="openChangelogViewBtn" type="button" class="w-full group overflow-hidden rounded-xl border-2 border-slate-200 hover:border-slate-800 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-left">
+                        <div class="grid grid-cols-12 items-stretch">
+                            <!-- Larger Left Pane (8 cols) -->
+                            <div class="col-span-8 p-3.5 sm:p-4 flex items-center gap-3">
+                                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="text-sm sm:text-base font-bold text-[#1e293b] leading-snug">Website Update Log</div>
+                                    <p class="text-xs text-slate-500 mt-0.5 truncate sm:whitespace-normal">View release dates, version milestones &amp; new features.</p>
+                                </div>
+                            </div>
+                            <!-- Smaller Contrasting Right Pane (4 cols) -->
+                            <div class="col-span-4 bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white p-3 sm:p-4 flex flex-col items-end justify-center gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">v24</span>
+                                <span class="inline-flex items-center text-xs font-semibold text-sky-300 group-hover:text-white transition-colors">
+                                    <span>View Log</span>
+                                    <svg class="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- VIEW 3: Website Update Log (Chronological Changelog) -->
+                <div id="helpChangelogView" class="hidden-section space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+
+                        <!-- v24 -->
+                        <div class="relative pl-4 border-l-2 border-emerald-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">v24</span>
+                                    <span class="font-bold text-[#1e293b]">Bench Workflow Boost, Draft Recovery &amp; Combined Video</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">27 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added <strong>Accidental-Refresh Draft Recovery</strong> via <code>localStorage</code> with a one-click Restore Draft banner.</li>
+                                <li>Added <strong>Enter-to-Next-Row</strong> fast keyboard entry, <strong>Auto-Dates</strong> sequential date filler, and <strong>Click-a-Dot</strong> on any L-J chart to jump directly to that run in Step 2.</li>
+                                <li>Added <strong>All Controls (Z-Score)</strong> playback tab in the Video Studio when 2+ QCs are active, plus a <strong>Chart Display Window</strong> filter (All / Last 30 / Last 20) for long datasets and PWA install metadata.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v23.1 -->
+                        <div class="relative pl-4 border-l-2 border-blue-600">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">v23.1</span>
+                                    <span class="font-bold text-[#1e293b]">Light-Theme Video Studio &amp; MP4 Export</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">26 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Synced Video Playback Studio with the website's default Light Mode (auto-adapting to Dark Mode), removed CV% from video telemetry, added <strong>MP4 / WebM</strong> format selection, and enhanced crosshair/callout visual effects.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v23 -->
+                        <div class="relative pl-4 border-l-2 border-indigo-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">v23</span>
+                                    <span class="font-bold text-[#1e293b]">Animated QC Graph Video Playback Studio</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">26 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added a progressive 60fps Levey-Jennings plotting playback studio below all charts with dynamic N-QC level selector pills, live point telemetry HUD, timeline scrubber, speed controls, and video download.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v22.2 -->
+                        <div class="relative pl-4 border-l-2 border-emerald-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">v22.2</span>
+                                    <span class="font-bold text-[#1e293b]">Encrypted Save Loading Screen &amp; Detailed History</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">26 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added a dedicated 1.0s graphical <strong>AES-256-GCM Vault</strong> loading animation when pressing <strong>Save Encrypted (<code>.ljqc</code>)</strong>.</li>
+                                <li>Expanded the Website Update Log with step-by-step release milestones from <strong>v1</strong> through <strong>v15</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v22.1 -->
+                        <div class="relative pl-4 border-l-2 border-emerald-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">v22.1</span>
+                                    <span class="font-bold text-[#1e293b]">About Refresh &amp; Update Log</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">26 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Updated About &amp; Development Credits badges with Web Crypto AES-256-GCM, Direct Copy-Paste, PNG Export, and Dark Mode.</li>
+                                <li>Added this dedicated <strong>Website Update Log</strong> timeline accessible directly below the About section.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v22 -->
+                        <div class="relative pl-4 border-l-2 border-blue-600">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">v22</span>
+                                    <span class="font-bold text-[#1e293b]">Encrypted Sessions, Copy-Paste, PNG &amp; Dark Mode</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">26 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added one-click <strong>Save Encrypted (<code>.ljqc</code>)</strong> and <strong>Import Encrypted (<code>.ljqc</code>)</strong> using local AES-256-GCM encryption (with offline <code>file://</code> fallback) to restore all metadata, tables, and charts automatically.</li>
+                                <li>Enabled direct <strong>Excel / Google Sheets Copy-Paste (Ctrl+V)</strong> into Step 2 data entry tables.</li>
+                                <li>Added one-click <strong>Save PNG</strong> download buttons on every individual L-J chart and the Combined Z-Score chart.</li>
+                                <li>Added a persistent <strong>Dark Mode</strong> toggle in the header while keeping A4 PDF printing strictly clean white.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v21.5 -->
+                        <div class="relative pl-4 border-l-2 border-indigo-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-600 text-white">v21.5</span>
+                                    <span class="font-bold text-[#1e293b]">Smart 2-Button Help Hub</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">23 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Redesigned the <code>?</code> Help modal into a clean asymmetric 2-button hub separating the Clinical IQC Reference Guide from About &amp; Development Credits, with back-arrow navigation.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v20 - v21 -->
+                        <div class="relative pl-4 border-l-2 border-slate-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-white">v20 – v21</span>
+                                    <span class="font-bold text-[#1e293b]">Typography, Credits &amp; Official Tech Logos</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">23 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Enlarged Help &amp; Guide font sizes for comfortable desktop and mobile reading.</li>
+                                <li>Added About &amp; Development Credits with Developer GitHub profile link (<code>i-am-masud-molla</code>) and official logos for Chart.js, MathJax, Tailwind CSS, Google Gemini, and GitHub.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v19 -->
+                        <div class="relative pl-4 border-l-2 border-slate-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-white">v19</span>
+                                    <span class="font-bold text-[#1e293b]">Mobile Canvas Rendering Fix</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">22 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Resolved mobile 0px chart collapse by adding explicit responsive heights (<code>320px</code> mobile / <code>400px</code> desktop), unhiding results prior to Chart.js instantiation, and triggering a post-render resize pass.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v17 - v18 -->
+                        <div class="relative pl-4 border-l-2 border-slate-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-white">v17 – v18</span>
+                                    <span class="font-bold text-[#1e293b]">5 Full-Screen Graphical Loading Animations</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">21 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Integrated 5 universal full-screen semi-transparent loading screens for Website Launch (1.5s with live animated Gemini &amp; GitHub badges), Confirm Configuration (1.0s), Calculate &amp; Plot (1.0s), Export Excel (1.0s), and Print/PDF (1.0s).</li>
+                            </ul>
+                        </div>
+
+                        <!-- v16 -->
+                        <div class="relative pl-4 border-l-2 border-slate-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-white">v16</span>
+                                    <span class="font-bold text-[#1e293b]">ExcelJS Graphs, CLSI C24 Exclusions &amp; Lot Dividers</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">15 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added 3-sheet Excel (<code>.xlsx</code>) export with embedded high-resolution L-J graphs via ExcelJS.</li>
+                                <li>Added dynamic <code>+ Add Row</code> / delete controls, CLSI C24 out-of-control run exclusion (hollow red markers), lot-change vertical dividers, Combined Multi-Control Z-Score chart, <code>?</code> Reference Guide, and scrolling QC ticker bar.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v12 - v15 -->
+                        <div class="relative pl-4 border-l-2 border-slate-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-600 text-white">v12 – v15</span>
+                                    <span class="font-bold text-[#1e293b]">4 A4 PDF Print Modes &amp; Cumulative CV%</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">Late Nov 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Introduced the interactive <strong>PDF / Print Report Options</strong> modal with 4 selectable clinical layouts: Standard Report, Standalone Landscape Charts (1 QC per page), Full Report with Overall CV%, and Comprehensive Report with per-run Cumulative CV%.</li>
+                                <li>Added dynamic Portrait/Landscape <code>@page</code> orientation switching and a balanced horizontal MathJax formula box for print.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v9 - v11 -->
+                        <div class="relative pl-4 border-l-2 border-slate-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-600 text-white">v9 – v11</span>
+                                    <span class="font-bold text-[#1e293b]">A4 Clinical Print Report &amp; MathJax Formulas</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">Mid Nov 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Added print-ready A4 clinical IQC reporting with custom Laboratory Name, Analyte, Period Dates, Kit, QC Material, Lot No., and REF No. headers.</li>
+                                <li>Integrated asynchronous MathJax SVG formula rendering, compact Analytical IQC Run Log table, and Performed / Validated / CAPA signature blocks.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v5 - v8 -->
+                        <div class="relative pl-4 border-l-2 border-slate-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500 text-white">v5 – v8</span>
+                                    <span class="font-bold text-[#1e293b]">Multi-Control Support, Spreadsheet I/O &amp; Glass UI</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">Nov 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Expanded support to 1–10 simultaneous control levels (HC, LC, PC, NC) with custom units and flexible run counts.</li>
+                                <li>Added CSV &amp; Excel (<code>.xlsx</code>) template download and populated-sheet upload via SheetJS, plus manual Laboratory/Manufacturer Target Mean &amp; SD limits and the 45-second pastel glassmorphism UI.</li>
+                            </ul>
+                        </div>
+
+                        <!-- v1 - v4 -->
+                        <div class="relative pl-4 border-l-2 border-slate-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500 text-white">v1 – v4</span>
+                                    <span class="font-bold text-[#1e293b]">Foundation: Core L-J Chart &amp; Westgard Engine</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">Nov 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Built the initial 100% client-side Levey-Jennings QC Analyzer calculating Arithmetic Mean, Sample SD using Bessel's correction (N−1), Z-Score, CV%, and ±1/±2/±3 SD limits.</li>
+                                <li>Implemented interactive Chart.js L-J plotting and the 6 Westgard multi-rule evaluators (1<sub>2s</sub>, 1<sub>3s</sub>, 2<sub>2s</sub>, R<sub>4s</sub>, 4<sub>1s</sub>, 10<sub>x</sub>) with color-coded point alerts.</li>
+                            </ul>
+                        </div>
+
                     </div>
                 </div>
 
@@ -1345,6 +2126,48 @@
                     </div>
                     <div class="text-[11px] text-slate-500 mt-0.5">Typesetting Formulas, Charts &amp; Run Log...</div>
                 </div>
+            `,
+
+            /* 6. Save Encrypted (.ljqc) (Exact 1.0s) */
+            encrypt: `
+                <div class="w-full max-w-[360px] sm:max-w-[460px] mx-auto">
+                    <svg viewBox="0 0 320 128" class="w-full h-auto">
+                        <!-- Encrypted Vault Frame -->
+                        <rect x="26" y="10" width="268" height="104" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.6"/>
+                        <rect x="26" y="10" width="268" height="22" rx="9" fill="#1e1b4b"/>
+                        <rect x="26" y="24" width="268" height="8" fill="#1e1b4b"/>
+                        <text x="38" y="24" font-size="8.5" font-weight="800" fill="#c7d2fe">AES-256-GCM</text>
+                        <text x="282" y="24" text-anchor="end" font-size="8" font-weight="700" fill="#a5b4fc">.LJQC VAULT</text>
+
+                        <!-- Left Cipher Stream Blocks -->
+                        <rect class="enc-bar eb-1" x="38" y="42" width="128" height="10" rx="3" fill="#e0e7ff"/>
+                        <rect class="enc-bar eb-2" x="38" y="57" width="110" height="10" rx="3" fill="#c7d2fe"/>
+                        <rect class="enc-bar eb-3" x="38" y="72" width="122" height="10" rx="3" fill="#e0e7ff"/>
+                        <rect class="enc-bar eb-4" x="38" y="87" width="96" height="10" rx="3" fill="#ddd6fe"/>
+
+                        <!-- Right Animated Shield + Padlock -->
+                        <g class="enc-shield">
+                            <path d="M 226,38 L 260,48 L 260,72 C 260,89 245,101 226,107 C 207,101 192,89 192,72 L 192,48 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+                            <!-- Padlock Shackle -->
+                            <path class="enc-shackle" d="M 218,68 L 218,60 A 8,8 0 0 1 234,60 L 234,68" fill="none" stroke="#312e81" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Padlock Body -->
+                            <rect x="213" y="67" width="26" height="20" rx="4" fill="#4f46e5"/>
+                            <circle cx="226" cy="75" r="2.6" fill="#ffffff"/>
+                            <rect x="224.8" y="76" width="2.4" height="5.5" rx="1" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Sealed Check Badge -->
+                        <g class="enc-badge">
+                            <circle cx="262" cy="96" r="10.5" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+                            <path d="M 257.5,96 L 260.8,99.3 L 266.8,92.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                    <div class="mt-2.5 flex items-center justify-center gap-2">
+                        <span class="qc-status-dot"></span>
+                        <span class="text-xs font-bold tracking-wide text-[#1e293b] uppercase">Encrypting QC Session</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Sealing Data &amp; Limits into .ljqc File...</div>
+                </div>
             `
         };
 
@@ -1506,6 +2329,7 @@
                 step2MasterContainer.classList.remove('hidden-section');
                 globalActionContainer.classList.remove('hidden-section');
                 resultsMasterContainer.classList.add('hidden-section');
+                if (typeof stopQcVideoPlayback === 'function') stopQcVideoPlayback();
                 globalExportExcelBtn.classList.add('hidden-section');
                 globalPrintBtn.classList.add('hidden-section');
                 step2MasterContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1573,11 +2397,17 @@
                             </table>
                         </div>
                         <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs text-slate-500">Tip: Check <strong>Exclude</strong> to omit confirmed failed runs from Mean/SD/CV% (plotted as hollow red markers). Check <strong>New Lot</strong> to draw a vertical lot-change divider.</span>
-                            <button type="button" onclick="addTableRow(${qc.index})" class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
-                                <span class="text-base leading-none font-bold">+</span>
-                                <span>Add Row</span>
-                            </button>
+                            <span class="text-xs text-slate-500">Tip: Paste columns directly from Excel/Sheets (<strong>Ctrl+V</strong>) into any cell. Check <strong>Exclude</strong> to omit failed runs (hollow red markers) or <strong>New Lot</strong> for a lot divider.</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="autoFillSequentialDates(${qc.index})" class="btn-secondary rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Fill sequential daily dates starting from Row 1">
+                                    <span>📅</span>
+                                    <span>Auto-Dates</span>
+                                </button>
+                                <button type="button" onclick="addTableRow(${qc.index})" class="btn-secondary rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                                    <span class="text-base leading-none font-bold">+</span>
+                                    <span>Add Row</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -1611,6 +2441,8 @@
                 step2MasterContainer.insertAdjacentHTML('beforeend', step2HTML);
                 
                 generateTableRows(qc.index, qc.numValues);
+                attachExcelPasteHandler(qc.index);
+                attachFastKeyboardEntry(qc.index);
 
                 document.getElementsByName(`entryMethod-${qc.index}`).forEach(radio => {
                     radio.addEventListener('change', (e) => {
@@ -2019,7 +2851,13 @@
                 const chartsHTML = `
                     <div class="glass-panel p-6 mt-6 fade-in qc-chart-card" style="page-break-inside: avoid;">
                         <!-- Screen Header -->
-                        <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2 screen-only">Levey-Jennings Chart: ${qc.typeFull} (${qc.typeShort})</h2>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2 screen-only no-print">
+                            <h2 class="text-xl font-semibold text-[#1e293b]">Levey-Jennings Chart: ${qc.typeFull} (${qc.typeShort})</h2>
+                            <button type="button" onclick="saveChartAsPng('ljChart-${qc.index}', 'LJ_Chart_${qc.typeShort}.png')" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5" title="Download this Levey-Jennings chart as PNG image">
+                                <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>Save PNG</span>
+                            </button>
+                        </div>
 
                         <!-- Portrait Print Header (Modes 1, 3, 4) -->
                         <h2 class="print-only portrait-chart-title text-lg font-bold mt-2 mb-2">Levey-Jennings Chart: ${pParam} — ${qc.typeFull} (Mean: ${evalMean.toFixed(3)}${uStr}, 1 SD: ${evalSD.toFixed(3)}${uStr})</h2>
@@ -2075,7 +2913,7 @@
                 const pureVals = dp.map(x => x.val);
                 const pureLabels = dp.map(x => x.date);
 
-                Chart.defaults.color = '#475569';
+                Chart.defaults.color = document.body.classList.contains('dark-mode') ? '#cbd5e1' : '#475569';
                 Chart.defaults.font.family = 'Inter';
 
                 const chartObj = new Chart(ctx, {
@@ -2128,6 +2966,11 @@
                                 }
                             }
                         },
+                        onClick: function(evt, elements) {
+                            if (elements && elements.length > 0 && elements[0].datasetIndex === 0) {
+                                jumpToQcTableRow(qc.index, elements[0].index);
+                            }
+                        },
                         scales: { y: { suggestedMin: m3 - (evalSD * 0.5), suggestedMax: p3 + (evalSD * 0.5) }, x: { ticks: { maxRotation: 45, minRotation: 45 } } },
                         animation: false
                     },
@@ -2147,7 +2990,13 @@
 
                 const combinedHTML = `
                     <div id="combinedZChartCard" class="glass-panel p-6 mt-6 fade-in qc-chart-card ${isCombinedChecked ? '' : 'hidden-section'}" style="page-break-inside: avoid;">
-                        <h2 class="text-xl font-semibold mb-4 border-b border-slate-200 text-[#1e293b] pb-2 screen-only">Combined Multi-Control Z-Score Chart (All Levels)</h2>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2 screen-only no-print">
+                            <h2 class="text-xl font-semibold text-[#1e293b]">Combined Multi-Control Z-Score Chart (All Levels)</h2>
+                            <button type="button" onclick="saveChartAsPng('combinedZChart', 'Combined_ZScore_Chart.png')" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5" title="Download Combined Z-Score chart as PNG image">
+                                <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>Save PNG</span>
+                            </button>
+                        </div>
                         <h2 class="print-only portrait-chart-title text-lg font-bold mt-2 mb-2">Combined Multi-Control Z-Score Chart: ${pParam} (Unified -3 to +3 SD Axis)</h2>
                         <div class="landscape-only-header text-black">
                             <div class="flex items-baseline justify-between border-b-2 border-slate-800 pb-1.5 mb-2">
@@ -2352,6 +3201,16 @@
                     } catch (_) {}
                 });
             });
+
+            // Show Chart Display Window filter if dataset has > 20 runs
+            if (typeof updateChartWindowFilterVisibility === 'function') {
+                updateChartWindowFilterVisibility(maxRows);
+            }
+
+            // Initialize Interactive Animated QC Graph Video Playback Studio (N QC tabs + Combined Z-Score)
+            if (typeof initQcVideoPlayer === 'function') {
+                initQcVideoPlayer();
+            }
 
             if (window.MathJax && window.MathJax.typesetPromise) {
                 MathJax.typesetPromise([resultsMasterContainer]).catch((err) => console.log('MathJax error: ', err.message));
@@ -2945,6 +3804,8 @@
 
             await Promise.all([pdfAnimPromise, mathJaxPromise]);
 
+            // Ensure printed PDF always displays all runs (reset any screen zoom window)
+            if (typeof applyChartDisplayWindow === 'function') applyChartDisplayWindow('all');
             // Resize charts cleanly before opening print dialog
             chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
             setTimeout(() => { window.print(); }, 80);
@@ -2954,7 +3815,7 @@
             chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
         });
 
-        // === ? Help Modal Logic (v21.5: 2 Uneven Smart Buttons Hub) ===
+        // === ? Help Modal Logic (v22.1: 2 Uneven Smart Buttons Hub + About + Website Update Log) ===
         const helpBtn = document.getElementById('helpBtn');
         const helpModal = document.getElementById('helpModal');
         const helpModalDialog = document.getElementById('helpModalDialog');
@@ -2964,15 +3825,20 @@
         const helpHubView = document.getElementById('helpHubView');
         const helpGuideView = document.getElementById('helpGuideView');
         const helpAboutView = document.getElementById('helpAboutView');
+        const helpChangelogView = document.getElementById('helpChangelogView');
         const openGuideViewBtn = document.getElementById('openGuideViewBtn');
         const openAboutViewBtn = document.getElementById('openAboutViewBtn');
+        const openChangelogViewBtn = document.getElementById('openChangelogViewBtn');
         const closeHelpModalBtn = document.getElementById('closeHelpModalBtn');
         const okHelpModalBtn = document.getElementById('okHelpModalBtn');
+        let currentHelpView = 'hub';
 
         async function setHelpView(viewName) {
+            currentHelpView = viewName;
             helpHubView.classList.add('hidden-section');
             helpGuideView.classList.add('hidden-section');
             helpAboutView.classList.add('hidden-section');
+            if (helpChangelogView) helpChangelogView.classList.add('hidden-section');
 
             if (viewName === 'guide') {
                 helpGuideView.classList.remove('hidden-section');
@@ -2995,6 +3861,13 @@
                 helpModalDialog.classList.add('max-w-3xl');
                 helpModalTitle.textContent = 'About & Development Credits';
                 helpModalSubtitle.textContent = 'Developer, AI Partner, Platform & Core Technologies';
+            } else if (viewName === 'changelog') {
+                if (helpChangelogView) helpChangelogView.classList.remove('hidden-section');
+                helpBackBtn.classList.remove('hidden-section');
+                helpModalDialog.classList.remove('max-w-xl');
+                helpModalDialog.classList.add('max-w-3xl');
+                helpModalTitle.textContent = 'Website Update Log';
+                helpModalSubtitle.textContent = 'Version history, release dates & new features';
             } else {
                 helpHubView.classList.remove('hidden-section');
                 helpBackBtn.classList.add('hidden-section');
@@ -3017,7 +3890,8 @@
             helpBtn.addEventListener('click', openHelpModal);
             openGuideViewBtn.addEventListener('click', () => setHelpView('guide'));
             openAboutViewBtn.addEventListener('click', () => setHelpView('about'));
-            helpBackBtn.addEventListener('click', () => setHelpView('hub'));
+            if (openChangelogViewBtn) openChangelogViewBtn.addEventListener('click', () => setHelpView('changelog'));
+            helpBackBtn.addEventListener('click', () => setHelpView(currentHelpView === 'changelog' ? 'about' : 'hub'));
             closeHelpModalBtn.addEventListener('click', closeHelpModal);
             okHelpModalBtn.addEventListener('click', closeHelpModal);
             helpModal.addEventListener('click', (e) => {
@@ -3053,6 +3927,1723 @@
         if (qcTickerTrack) {
             qcTickerTrack.addEventListener('animationiteration', setRandomTickerTopic);
         }
+
+
+        // =========================================================================
+        // v22 ADD-ONS: Direct Excel Copy-Paste, Save Chart PNG, Dark Mode,
+        //              & No-Password Encrypted Session Export / Import (.ljqc)
+        // =========================================================================
+
+        // --- A. Direct Excel / Google Sheets Copy-Paste into Step 2 Table ---
+        function attachExcelPasteHandler(qcIndex) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            if (!tbody) return;
+            tbody.addEventListener('paste', (e) => {
+                const clip = (e.clipboardData || window.clipboardData).getData('text');
+                if (!clip || (!clip.includes('\t') && !clip.includes('\n'))) return;
+
+                e.preventDefault();
+                const rawLines = clip.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+                while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === '') rawLines.pop();
+                if (rawLines.length === 0) return;
+
+                const startTr = e.target.closest('tr');
+                const allRows = Array.from(tbody.querySelectorAll('tr'));
+                let startIdx = allRows.indexOf(startTr);
+                if (startIdx < 0) startIdx = 0;
+
+                let startCol = 0;
+                if (e.target.classList.contains(`qc-value-${qcIndex}`)) startCol = 1;
+                else if (e.target.classList.contains(`qc-remarks-${qcIndex}`)) startCol = 2;
+
+                const todayStr = getTodayDDMMYYYY();
+                rawLines.forEach((line, rOff) => {
+                    const cells = line.split('\t');
+                    const targetIdx = startIdx + rOff;
+                    while (tbody.querySelectorAll('tr').length <= targetIdx) {
+                        tbody.appendChild(createTableRowElement(qcIndex, tbody.querySelectorAll('tr').length + 1, todayStr, '', '', false, false));
+                    }
+                    const tr = tbody.querySelectorAll('tr')[targetIdx];
+                    const inputs = [
+                        tr.querySelector(`.qc-date-${qcIndex}`),
+                        tr.querySelector(`.qc-value-${qcIndex}`),
+                        tr.querySelector(`.qc-remarks-${qcIndex}`)
+                    ];
+                    cells.forEach((cellText, cOff) => {
+                        const colIdx = startCol + cOff;
+                        if (inputs[colIdx]) {
+                            let val = cellText.trim();
+                            if (colIdx === 1) val = val.replace(/,/g, '');
+                            inputs[colIdx].value = val;
+                        }
+                    });
+                });
+                renumberTableRows(qcIndex);
+            });
+        }
+
+        // --- B. Save Any L-J Chart as Crisp PNG ---
+        window.saveChartAsPng = function(canvasId, fileName) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) {
+                alert('Chart is not rendered yet.');
+                return;
+            }
+            const out = document.createElement('canvas');
+            out.width = canvas.width;
+            out.height = canvas.height;
+            const oCtx = out.getContext('2d');
+            const isDark = document.body.classList.contains('dark-mode');
+            oCtx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+            oCtx.fillRect(0, 0, out.width, out.height);
+            oCtx.drawImage(canvas, 0, 0);
+
+            const paramRaw = (document.getElementById('paramName')?.value || 'QC').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const a = document.createElement('a');
+            a.href = out.toDataURL('image/png');
+            a.download = `${paramRaw}_${fileName}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        };
+
+        // --- C. Dark Mode Toggle (Persisted Locally, Print Always Stays White A4) ---
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const THEME_STORAGE_KEY = 'lj_qc_theme_mode';
+
+        function applyThemeMode(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            if (themeToggleBtn) {
+                themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+                themeToggleBtn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            }
+            const tickColor = isDark ? '#cbd5e1' : '#475569';
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(203, 213, 225, 0.5)';
+            Chart.defaults.color = tickColor;
+            chartInstances.forEach(c => {
+                try {
+                    if (c.options?.plugins?.legend?.labels) c.options.plugins.legend.labels.color = tickColor;
+                    if (c.options?.scales?.x) {
+                        c.options.scales.x.ticks = { ...(c.options.scales.x.ticks || {}), color: tickColor };
+                        c.options.scales.x.grid = { ...(c.options.scales.x.grid || {}), color: gridColor };
+                    }
+                    if (c.options?.scales?.y) {
+                        c.options.scales.y.ticks = { ...(c.options.scales.y.ticks || {}), color: tickColor };
+                        c.options.scales.y.grid = { ...(c.options.scales.y.grid || {}), color: gridColor };
+                        if (c.options.scales.y.title) c.options.scales.y.title.color = tickColor;
+                    }
+                    c.update('none');
+                } catch (_) {}
+            });
+            if (typeof drawQcVideoFrame === 'function' && document.getElementById('qcVideoPlaybackSection') && !document.getElementById('qcVideoPlaybackSection').classList.contains('hidden-section')) {
+                drawQcVideoFrame();
+            }
+        }
+
+        try {
+            if (localStorage.getItem(THEME_STORAGE_KEY) === 'dark') {
+                applyThemeMode(true);
+            }
+        } catch (_) {}
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const nextDark = !document.body.classList.contains('dark-mode');
+                applyThemeMode(nextDark);
+                try { localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light'); } catch (_) {}
+            });
+        }
+
+        // --- D. No-Password Encrypted Export / Import (.ljqc) ---
+        // Uses AES-256-GCM via Web Crypto API on HTTPS (GitHub Pages) + automatic local fallback on file://
+        const LJQC_APP_SECRET = 'LJ-QC-ANALYZER-CLINICAL-IQC-V22-APP-LOCK-KEY-2026';
+        const LJQC_PREFIX = 'LJQC1:';
+
+        function bytesToBase64(bytes) {
+            let bin = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(bin);
+        }
+
+        function base64ToBytes(b64) {
+            const bin = atob(b64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return arr;
+        }
+
+        function fnv1aHex(bytes) {
+            let h = 0x811c9dc5;
+            for (let i = 0; i < bytes.length; i++) {
+                h ^= bytes[i];
+                h = Math.imul(h, 0x01000193);
+            }
+            return (h >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function localStreamXor(dataBytes, nonceBytes) {
+            const keyBytes = new TextEncoder().encode(LJQC_APP_SECRET);
+            const out = new Uint8Array(dataBytes.length);
+            let state = 0x9e3779b9;
+            for (let i = 0; i < nonceBytes.length; i++) state = Math.imul(state ^ nonceBytes[i], 0x85ebca6b);
+            for (let i = 0; i < dataBytes.length; i++) {
+                const k = keyBytes[i % keyBytes.length] ^ nonceBytes[i % nonceBytes.length];
+                state = Math.imul(state ^ (i + 1) ^ k, 0x27d4eb2d) >>> 0;
+                out[i] = dataBytes[i] ^ ((state >>> 16) & 0xff) ^ k;
+            }
+            return out;
+        }
+
+        async function getAppAesKey() {
+            const secretBytes = new TextEncoder().encode(LJQC_APP_SECRET);
+            const hashBuf = await window.crypto.subtle.digest('SHA-256', secretBytes);
+            return window.crypto.subtle.importKey('raw', hashBuf, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+        }
+
+        async function encryptSessionPayload(obj) {
+            const plainBytes = new TextEncoder().encode(JSON.stringify(obj));
+            if (window.crypto && window.crypto.subtle) {
+                const iv = window.crypto.getRandomValues(new Uint8Array(12));
+                const key = await getAppAesKey();
+                const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+                const envelope = {
+                    app: 'LJ_QC_ANALYZER',
+                    v: 22,
+                    alg: 'AES-256-GCM',
+                    iv: bytesToBase64(iv),
+                    ct: bytesToBase64(new Uint8Array(cipherBuf))
+                };
+                return LJQC_PREFIX + bytesToBase64(new TextEncoder().encode(JSON.stringify(envelope)));
+            } else {
+                // Local file:// fallback cipher with integrity checksum
+                const nonce = new Uint8Array(16);
+                if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(nonce);
+                else for (let i = 0; i < 16; i++) nonce[i] = Math.floor(Math.random() * 256);
+                const ct = localStreamXor(plainBytes, nonce);
+                const envelope = {
+                    app: 'LJ_QC_ANALYZER',
+                    v: 22,
+                    alg: 'APP-LOCK-LOCAL',
+                    iv: bytesToBase64(nonce),
+                    ct: bytesToBase64(ct),
+                    chk: fnv1aHex(plainBytes)
+                };
+                return LJQC_PREFIX + bytesToBase64(new TextEncoder().encode(JSON.stringify(envelope)));
+            }
+        }
+
+        async function decryptSessionPayload(fileText) {
+            const trimmed = (fileText || '').trim();
+            if (!trimmed.startsWith(LJQC_PREFIX)) {
+                throw new Error('Not a valid encrypted .ljqc session file.');
+            }
+            const envStr = new TextDecoder().decode(base64ToBytes(trimmed.slice(LJQC_PREFIX.length)));
+            const env = JSON.parse(envStr);
+            if (env.app !== 'LJ_QC_ANALYZER') throw new Error('Unrecognized session file format.');
+
+            if (env.alg === 'AES-256-GCM') {
+                if (!window.crypto || !window.crypto.subtle) {
+                    throw new Error('This file uses AES-256-GCM encryption. Please open the app over HTTPS (e.g. GitHub Pages) to decrypt it.');
+                }
+                const key = await getAppAesKey();
+                const iv = base64ToBytes(env.iv);
+                const ct = base64ToBytes(env.ct);
+                const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+                return JSON.parse(new TextDecoder().decode(plainBuf));
+            } else if (env.alg === 'APP-LOCK-LOCAL') {
+                const nonce = base64ToBytes(env.iv);
+                const ct = base64ToBytes(env.ct);
+                const plainBytes = localStreamXor(ct, nonce);
+                if (env.chk && fnv1aHex(plainBytes) !== env.chk) {
+                    throw new Error('Encrypted file integrity check failed (file may be corrupted).');
+                }
+                return JSON.parse(new TextDecoder().decode(plainBytes));
+            } else {
+                throw new Error('Unsupported encryption algorithm.');
+            }
+        }
+
+        function collectCurrentSessionState() {
+            const meta = {
+                labName: document.getElementById('labName').value,
+                paramName: document.getElementById('paramName').value,
+                fromDate: document.getElementById('fromDate').value,
+                toDate: document.getElementById('toDate').value,
+                kitName: document.getElementById('kitName').value,
+                qcMaterial: document.getElementById('qcMaterial').value,
+                lotNo: document.getElementById('lotNo').value,
+                refNo: document.getElementById('refNo').value,
+                totalQCs: qcs.length,
+                combinedZChecked: toggleCombinedZChart ? toggleCombinedZChart.checked : false
+            };
+
+            const qcEntries = qcs.map(qc => {
+                const dates = document.querySelectorAll(`.qc-date-${qc.index}`);
+                const values = document.querySelectorAll(`.qc-value-${qc.index}`);
+                const remarks = document.querySelectorAll(`.qc-remarks-${qc.index}`);
+                const excludes = document.querySelectorAll(`.qc-exclude-${qc.index}`);
+                const newLots = document.querySelectorAll(`.qc-newlot-${qc.index}`);
+                const rows = [];
+                for (let i = 0; i < values.length; i++) {
+                    rows.push({
+                        date: dates[i] ? dates[i].value : '',
+                        value: values[i] && values[i].value !== '' ? parseFloat(values[i].value) : '',
+                        remarks: remarks[i] ? remarks[i].value : '',
+                        excluded: excludes[i] ? excludes[i].checked : false,
+                        newLot: newLots[i] ? newLots[i].checked : false
+                    });
+                }
+                return {
+                    typeFull: qc.typeFull,
+                    typeShort: qc.typeShort,
+                    unit: qc.unit,
+                    numValues: rows.length,
+                    limitMethod: document.getElementById(`limitMethod-${qc.index}`)?.value || 'calculated',
+                    targetMean: document.getElementById(`targetMean-${qc.index}`)?.value || '',
+                    target1SD: document.getElementById(`target1SD-${qc.index}`)?.value || '',
+                    target2SD: document.getElementById(`target2SD-${qc.index}`)?.value || '',
+                    rows
+                };
+            });
+
+            return { version: 22, exportedAt: new Date().toISOString(), meta, qcs: qcEntries };
+        }
+
+        const globalSaveEncryptedBtn = document.getElementById('globalSaveEncryptedBtn');
+        const importEncryptedInput = document.getElementById('importEncryptedInput');
+
+        if (globalSaveEncryptedBtn) {
+            globalSaveEncryptedBtn.addEventListener('click', async () => {
+                if (!qcs || qcs.length === 0) {
+                    alert('Please confirm Step 1 configuration first.');
+                    return;
+                }
+                try {
+                    // First show exact 1.0s Save Encrypted loading animation, then download .ljqc file
+                    await playLoadingScreen('encrypt', 1000, true);
+                    const state = collectCurrentSessionState();
+                    const encryptedText = await encryptSessionPayload(state);
+                    const safeParam = (state.meta.paramName || 'IQC_Session').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+                    const todayTag = getTodayDDMMYYYY().replace(/\//g, '-');
+                    const blob = new Blob([encryptedText], { type: 'application/octet-stream' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${safeParam}_Encrypted_${todayTag}.ljqc`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 3000);
+                } catch (err) {
+                    alert('Encrypted export failed: ' + err.message);
+                }
+            });
+        }
+
+        if (importEncryptedInput) {
+            importEncryptedInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async (evt) => {
+                    try {
+                        const state = await decryptSessionPayload(evt.target.result);
+                        if (!state || !state.meta || !Array.isArray(state.qcs) || state.qcs.length === 0) {
+                            throw new Error('Decrypted session contains no QC data.');
+                        }
+
+                        // 1. Restore Step 1 metadata
+                        document.getElementById('labName').value = state.meta.labName || '';
+                        document.getElementById('paramName').value = state.meta.paramName || '';
+                        document.getElementById('fromDate').value = state.meta.fromDate || '';
+                        document.getElementById('toDate').value = state.meta.toDate || '';
+                        document.getElementById('kitName').value = state.meta.kitName || '';
+                        document.getElementById('qcMaterial').value = state.meta.qcMaterial || '';
+                        document.getElementById('lotNo').value = state.meta.lotNo || '';
+                        document.getElementById('refNo').value = state.meta.refNo || '';
+
+                        const count = Math.min(10, Math.max(1, state.qcs.length));
+                        totalQCsSelect.value = count;
+                        renderQcConfigInputs();
+
+                        // 2. Restore QC level configs & rebuild qcs array
+                        qcs = [];
+                        state.qcs.slice(0, count).forEach((entry, i) => {
+                            const numSel = document.getElementById(`qcNumVals-${i}`);
+                            const typeSel = document.getElementById(`qcType-${i}`);
+                            const unitIn = document.getElementById(`qcUnit-${i}`);
+                            const rowLen = Math.max(2, entry.rows ? entry.rows.length : (entry.numValues || 20));
+
+                            if (numSel && rowLen <= 1000) numSel.value = rowLen;
+                            if (typeSel && entry.typeFull) typeSel.value = entry.typeFull;
+                            if (unitIn) unitIn.value = entry.unit || '';
+
+                            let shortCode = entry.typeShort || entry.typeFull;
+                            if (entry.typeFull === 'High Control') shortCode = 'HC';
+                            if (entry.typeFull === 'Low Control') shortCode = 'LC';
+                            if (entry.typeFull === 'Positive Control') shortCode = 'PC';
+                            if (entry.typeFull === 'Negative Control') shortCode = 'NC';
+
+                            qcs.push({
+                                index: i,
+                                typeFull: entry.typeFull || 'High Control',
+                                typeShort: shortCode,
+                                unit: entry.unit || '',
+                                numValues: rowLen
+                            });
+                        });
+
+                        // 3. Build Step 2 tables & populate all rows, flags, and limits
+                        buildStep2Interfaces();
+                        step2MasterContainer.classList.remove('hidden-section');
+                        globalActionContainer.classList.remove('hidden-section');
+
+                        let canAutoPlot = true;
+                        state.qcs.slice(0, count).forEach((entry, i) => {
+                            const rows = entry.rows || [];
+                            generateTableRows(i, Math.max(2, rows.length), rows);
+
+                            // Activate Direct Web Table Entry so table & limits are visible
+                            const directRadio = document.querySelector(`input[name="entryMethod-${i}"][value="direct"]`);
+                            if (directRadio) directRadio.click();
+
+                            const limSel = document.getElementById(`limitMethod-${i}`);
+                            if (limSel && entry.limitMethod) {
+                                limSel.value = entry.limitMethod;
+                                toggleManualLimits(i);
+                            }
+                            if (document.getElementById(`targetMean-${i}`)) document.getElementById(`targetMean-${i}`).value = entry.targetMean || '';
+                            if (document.getElementById(`target1SD-${i}`)) document.getElementById(`target1SD-${i}`).value = entry.target1SD || '';
+                            if (document.getElementById(`target2SD-${i}`)) document.getElementById(`target2SD-${i}`).value = entry.target2SD || '';
+
+                            const validCount = rows.filter(r => r.value !== '' && !isNaN(parseFloat(r.value)) && !r.excluded).length;
+                            if (validCount < 2) canAutoPlot = false;
+                        });
+
+                        if (toggleCombinedZChart) {
+                            toggleCombinedZChart.checked = Boolean(state.meta.combinedZChecked);
+                        }
+
+                        // 4. Automatically calculate & plot charts if enough valid runs exist
+                        if (canAutoPlot) {
+                            globalCalculateBtn.click();
+                        } else {
+                            step2MasterContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    } catch (err) {
+                        alert('Could not import encrypted session: ' + err.message);
+                    } finally {
+                        e.target.value = '';
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
+
+        // =========================================================================
+        // v23.1 ADD-ON: PREMIUM ANIMATED QC GRAPH VIDEO PLAYBACK STUDIO
+        //   (Light Mode Default + Auto Dark Mode, No CV%, MP4 & WebM Export, Enhanced FX)
+        // =========================================================================
+        const qcVideoPlaybackSection = document.getElementById('qcVideoPlaybackSection');
+        const qcVideoSelectorBar = document.getElementById('qcVideoSelectorBar');
+        const qcVideoCanvas = document.getElementById('qcVideoCanvas');
+        const qcVidScrubber = document.getElementById('qcVidScrubber');
+        const qcVidPlayPauseBtn = document.getElementById('qcVidPlayPauseBtn');
+        const qcVidPlayIcon = document.getElementById('qcVidPlayIcon');
+        const qcVidPlayText = document.getElementById('qcVidPlayText');
+        const qcVidReplayBtn = document.getElementById('qcVidReplayBtn');
+        const qcVidStepPrevBtn = document.getElementById('qcVidStepPrevBtn');
+        const qcVidStepNextBtn = document.getElementById('qcVidStepNextBtn');
+        const qcVidSpeedSelect = document.getElementById('qcVidSpeedSelect');
+        const qcVidFormatSelect = document.getElementById('qcVidFormatSelect');
+        const qcVidExportVideoBtn = document.getElementById('qcVidExportVideoBtn');
+        const qcVidExportLabel = document.getElementById('qcVidExportLabel');
+        const qcVidLiveDot = document.getElementById('qcVidLiveDot');
+        const qcVidModeLabel = document.getElementById('qcVidModeLabel');
+
+        const vidTimeCurrent = document.getElementById('vidTimeCurrent');
+        const vidProgressPct = document.getElementById('vidProgressPct');
+        const vidHudRun = document.getElementById('vidHudRun');
+        const vidHudDate = document.getElementById('vidHudDate');
+        const vidHudVal = document.getElementById('vidHudVal');
+        const vidHudDelta = document.getElementById('vidHudDelta');
+        const vidHudZ = document.getElementById('vidHudZ');
+        const vidHudBand = document.getElementById('vidHudBand');
+        const vidHudStatus = document.getElementById('vidHudStatus');
+        const vidHudRem = document.getElementById('vidHudRem');
+
+        const qcVidState = {
+            selectedIdx: 0,
+            progress: 0,
+            isPlaying: false,
+            isRecording: false,
+            rafId: null,
+            lastTs: 0,
+            pulsePhase: 0,
+            recorder: null,
+            recordedChunks: []
+        };
+
+        function stopQcVideoPlayback() {
+            qcVidState.isPlaying = false;
+            if (qcVidState.rafId) {
+                cancelAnimationFrame(qcVidState.rafId);
+                qcVidState.rafId = null;
+            }
+            updateVidPlayButtonUI();
+        }
+
+        function updateVidPlayButtonUI() {
+            if (!qcVidPlayIcon || !qcVidPlayText) return;
+            if (qcVidState.isPlaying) {
+                qcVidPlayIcon.textContent = '⏸';
+                qcVidPlayText.textContent = 'Pause';
+            } else {
+                qcVidPlayIcon.textContent = '▶';
+                qcVidPlayText.textContent = 'Play';
+            }
+        }
+
+        function formatPlainRuleLabel(rulePlain) {
+            const map = { '1_2s': '1₂s', '1_3s': '1₃s', '2_2s': '2₂s', 'R_4s': 'R₄s', '4_1s': '4₁s', '10_x': '10ₓ' };
+            return map[rulePlain] || rulePlain;
+        }
+
+        function getPointMetaForVideo(item, idx) {
+            const { qc, dp, evalMean, evalSD } = item;
+            const d = dp[idx];
+            const vList = (allViolations[qc.index] || []).filter(v => v.index === idx);
+            const uniqV = vList.filter((v, i, arr) => i === arr.findIndex(t => t.rule === v.rule));
+
+            let statusType = 'accept';
+            let statusText = 'Accept';
+            if (d.excluded) {
+                statusType = 'excluded';
+                statusText = 'Excluded (CLSI C24)';
+            } else if (uniqV.length > 0) {
+                const hasReject = uniqV.some(v => v.type === 'Reject');
+                statusType = hasReject ? 'reject' : 'warning';
+                statusText = uniqV.map(v => `${formatPlainRuleLabel(v.rulePlain)} ${v.type}`).join(' • ');
+            }
+
+            const absZ = Math.abs(d.z || 0);
+            let bandText = 'Within ±1 SD';
+            if (absZ > 3) bandText = 'Outside ±3 SD';
+            else if (absZ > 2) bandText = 'Between ±2 & ±3 SD';
+            else if (absZ > 1) bandText = 'Between ±1 & ±2 SD';
+
+            return { d, statusType, statusText, bandText, evalMean, evalSD };
+        }
+
+        function updateVideoHud(item, activeIdx) {
+            if (!item || !item.dp || !item.dp[activeIdx]) return;
+            const { qc, dp } = item;
+            const total = dp.length;
+            const uStr = qc.unit ? ` ${qc.unit}` : '';
+            const meta = getPointMetaForVideo(item, activeIdx);
+            const d = meta.d;
+            const delta = d.val - meta.evalMean;
+            const zFmt = d.z >= 0 ? `+${d.z.toFixed(2)} SD` : `${d.z.toFixed(2)} SD`;
+            const isDark = document.body.classList.contains('dark-mode');
+
+            vidHudRun.textContent = `Run ${activeIdx + 1} / ${total}`;
+            vidHudDate.textContent = d.date;
+            vidHudVal.textContent = `${d.val}${uStr}`;
+            vidHudDelta.textContent = `Δ Mean: ${delta >= 0 ? '+' : ''}${delta.toFixed(3)}`;
+            vidHudZ.textContent = zFmt;
+            vidHudZ.className = 'text-sm sm:text-base font-bold mt-0.5 font-mono ' + (
+                meta.statusType === 'reject' || meta.statusType === 'excluded'
+                    ? (isDark ? 'text-rose-400' : 'text-red-600')
+                    : meta.statusType === 'warning'
+                        ? (isDark ? 'text-amber-300' : 'text-amber-600')
+                        : (isDark ? 'text-emerald-300' : 'text-emerald-600')
+            );
+            vidHudBand.textContent = meta.bandText;
+
+            let pillCls = isDark
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+            if (meta.statusType === 'reject') {
+                pillCls = isDark
+                    ? 'bg-rose-500/25 text-rose-200 border border-rose-400/50'
+                    : 'bg-red-50 text-red-700 border border-red-200';
+            } else if (meta.statusType === 'warning') {
+                pillCls = isDark
+                    ? 'bg-amber-500/25 text-amber-200 border border-amber-400/50'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200';
+            } else if (meta.statusType === 'excluded') {
+                pillCls = isDark
+                    ? 'bg-rose-950/80 text-rose-300 border border-rose-400/60'
+                    : 'bg-red-100 text-red-800 border border-red-300';
+            }
+            vidHudStatus.innerHTML = `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">${meta.statusText}</span>`;
+
+            const remParts = [];
+            if (d.newLot) remParts.push('New Lot');
+            if (d.rem) remParts.push(d.rem);
+            vidHudRem.textContent = remParts.length ? remParts.join(' • ') : 'No remarks';
+
+            const pct = total > 1 ? Math.round((qcVidState.progress / (total - 1)) * 100) : 100;
+            vidTimeCurrent.textContent = `Run ${activeIdx + 1} / ${total}`;
+            vidProgressPct.textContent = `${Math.min(100, Math.max(0, pct))}%`;
+            if (qcVidScrubber) qcVidScrubber.value = qcVidState.progress;
+        }
+
+        function drawQcVideoFrame() {
+            if (!qcVideoCanvas || !lastComputedList || lastComputedList.length === 0) return;
+            if (qcVidState.selectedIdx === -1) {
+                drawCombinedZVideoFrame();
+                return;
+            }
+            if (!lastComputedList[qcVidState.selectedIdx]) return;
+            const item = lastComputedList[qcVidState.selectedIdx];
+            const { qc, dp, evalMean, evalSD } = item;
+            const total = dp.length;
+            if (total < 2) return;
+
+            const isDark = document.body.classList.contains('dark-mode');
+            const rect = qcVideoCanvas.getBoundingClientRect();
+            const cssW = Math.max(300, Math.round(rect.width || 800));
+            const cssH = Math.max(260, Math.round(rect.height || 380));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            if (qcVideoCanvas.width !== Math.round(cssW * dpr) || qcVideoCanvas.height !== Math.round(cssH * dpr)) {
+                qcVideoCanvas.width = Math.round(cssW * dpr);
+                qcVideoCanvas.height = Math.round(cssH * dpr);
+            }
+
+            const ctx = qcVideoCanvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            // Theme-aware palette (Crisp Light by Default, Sleek Dark when Dark Mode is ON)
+            const palette = isDark ? {
+                bgTop: '#0f172a', bgBot: '#090e1a',
+                title: '#f8fafc', sub: '#94a3b8',
+                grid: 'rgba(148, 163, 184, 0.14)', axisText: '#94a3b8',
+                band3: 'rgba(239, 68, 68, 0.085)', band2: 'rgba(245, 158, 11, 0.085)', band1: 'rgba(16, 185, 129, 0.095)',
+                line: '#38bdf8', lineGlow: 'rgba(56, 189, 248, 0.55)',
+                areaTop: 'rgba(56, 189, 248, 0.24)', areaBot: 'rgba(56, 189, 248, 0.0)',
+                dotNormal: '#38bdf8', dotStroke: '#ffffff', dotExclFill: '#0f172a',
+                crosshair: 'rgba(148, 163, 184, 0.35)',
+                pillBg: '#1e293b', pillBorder: '#38bdf8', pillText: '#f8fafc',
+                calloutBg: 'rgba(15, 23, 42, 0.94)', calloutTitle: '#f8fafc', calloutVal: '#7dd3fc', calloutShadow: 'rgba(0,0,0,0.45)',
+                lotBg: 'rgba(49, 46, 129, 0.9)', lotBorder: '#818cf8', lotText: '#e0e7ff'
+            } : {
+                bgTop: '#ffffff', bgBot: '#f8fafc',
+                title: '#0f172a', sub: '#475569',
+                grid: 'rgba(148, 163, 184, 0.22)', axisText: '#64748b',
+                band3: 'rgba(254, 226, 226, 0.45)', band2: 'rgba(254, 243, 199, 0.45)', band1: 'rgba(209, 250, 229, 0.48)',
+                line: '#2563eb', lineGlow: 'rgba(37, 99, 235, 0.28)',
+                areaTop: 'rgba(37, 99, 235, 0.16)', areaBot: 'rgba(37, 99, 235, 0.0)',
+                dotNormal: '#2563eb', dotStroke: '#ffffff', dotExclFill: '#ffffff',
+                crosshair: 'rgba(100, 116, 139, 0.32)',
+                pillBg: '#1e293b', pillBorder: '#0f172a', pillText: '#ffffff',
+                calloutBg: 'rgba(255, 255, 255, 0.96)', calloutTitle: '#0f172a', calloutVal: '#1d4ed8', calloutShadow: 'rgba(15, 23, 42, 0.14)',
+                lotBg: '#eef2ff', lotBorder: '#6366f1', lotText: '#3730a3'
+            };
+
+            // 1. Clean Studio Background
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+            bgGrad.addColorStop(0, palette.bgTop);
+            bgGrad.addColorStop(1, palette.bgBot);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, cssW, cssH);
+
+            const isCompact = cssW < 520;
+            const padL = isCompact ? 46 : 62;
+            const padR = isCompact ? 42 : 58;
+            const padT = 44;
+            const padB = 48;
+            const plotW = cssW - padL - padR;
+            const plotH = cssH - padT - padB;
+
+            // Compute Y-axis bounds covering ±3.6 SD and all data points
+            const vals = dp.map(d => d.val);
+            const yMin = Math.min(evalMean - 3.6 * evalSD, Math.min(...vals) - 0.4 * evalSD);
+            const yMax = Math.max(evalMean + 3.6 * evalSD, Math.max(...vals) + 0.4 * evalSD);
+            const ySpan = (yMax - yMin) || 1;
+
+            const getX = (idxFloat) => padL + (idxFloat / Math.max(1, total - 1)) * plotW;
+            const getY = (val) => padT + ((yMax - val) / ySpan) * plotH;
+            const clampY = (py) => Math.max(padT, Math.min(padT + plotH, py));
+
+            // 2. Top In-Canvas Header (No CV%)
+            const uStr = qc.unit ? ` ${qc.unit}` : '';
+            const paramTitle = lastReportMeta.pParam || 'Analyte';
+            ctx.font = `700 ${isCompact ? 11 : 13}px Inter, system-ui, sans-serif`;
+            ctx.fillStyle = palette.title;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${paramTitle} — ${qc.typeFull} (${qc.typeShort})`, padL, 18);
+
+            ctx.font = `600 ${isCompact ? 9.5 : 11}px Inter, system-ui, sans-serif`;
+            ctx.fillStyle = palette.sub;
+            ctx.textAlign = 'right';
+            ctx.fillText(`Mean: ${evalMean.toFixed(3)}${uStr}  |  1 SD: ${evalSD.toFixed(3)}${uStr}`, cssW - padR, 18);
+
+            // 3. Translucent ±1 / ±2 / ±3 SD Bands
+            const drawBand = (vTop, vBot, fill) => {
+                const yt = clampY(getY(vTop));
+                const yb = clampY(getY(vBot));
+                if (yb > yt) {
+                    ctx.fillStyle = fill;
+                    ctx.fillRect(padL, yt, plotW, yb - yt);
+                }
+            };
+            drawBand(evalMean + 3 * evalSD, evalMean + 2 * evalSD, palette.band3);
+            drawBand(evalMean - 2 * evalSD, evalMean - 3 * evalSD, palette.band3);
+            drawBand(evalMean + 2 * evalSD, evalMean + evalSD, palette.band2);
+            drawBand(evalMean - evalSD, evalMean - 2 * evalSD, palette.band2);
+            drawBand(evalMean + evalSD, evalMean - evalSD, palette.band1);
+
+            // 4. Vertical Gridlines & X-Axis Date Labels
+            ctx.strokeStyle = palette.grid;
+            ctx.lineWidth = 1;
+            const xTickStep = Math.max(1, Math.ceil(total / (isCompact ? 6 : 12)));
+            for (let i = 0; i < total; i += xTickStep) {
+                const gx = getX(i);
+                ctx.beginPath();
+                ctx.moveTo(gx, padT);
+                ctx.lineTo(gx, padT + plotH);
+                ctx.stroke();
+
+                ctx.save();
+                ctx.fillStyle = palette.axisText;
+                ctx.font = `500 ${isCompact ? 9 : 10}px Inter, system-ui, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                const shortD = dp[i].date.length > 10 ? dp[i].date.slice(0, 10) : dp[i].date;
+                ctx.fillText(shortD, gx, padT + plotH + 8);
+                ctx.restore();
+            }
+
+            // 5. Horizontal SD Reference Lines & Labels
+            const refLines = [
+                { sdMult: 3, label: '+3s', color: '#ef4444', dash: [5, 4], width: 1.3 },
+                { sdMult: 2, label: '+2s', color: '#f59e0b', dash: [5, 4], width: 1.3 },
+                { sdMult: 1, label: '+1s', color: '#64748b', dash: [4, 4], width: 1.0 },
+                { sdMult: 0, label: 'x̄',   color: '#10b981', dash: [],     width: 2.0 },
+                { sdMult: -1, label: '-1s', color: '#64748b', dash: [4, 4], width: 1.0 },
+                { sdMult: -2, label: '-2s', color: '#f59e0b', dash: [5, 4], width: 1.3 },
+                { sdMult: -3, label: '-3s', color: '#ef4444', dash: [5, 4], width: 1.3 }
+            ];
+
+            refLines.forEach(rl => {
+                const v = evalMean + rl.sdMult * evalSD;
+                const ry = getY(v);
+                if (ry < padT - 2 || ry > padT + plotH + 2) return;
+
+                ctx.beginPath();
+                ctx.setLineDash(rl.dash);
+                ctx.strokeStyle = rl.color;
+                ctx.lineWidth = rl.width;
+                ctx.moveTo(padL, ry);
+                ctx.lineTo(padL + plotW, ry);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.font = `600 ${isCompact ? 9 : 10}px ui-monospace, SFMono-Regular, monospace`;
+                ctx.fillStyle = palette.axisText;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(v.toFixed(1), padL - 6, ry);
+
+                ctx.font = `700 ${isCompact ? 9.5 : 10.5}px Inter, system-ui, sans-serif`;
+                ctx.fillStyle = rl.color;
+                ctx.textAlign = 'left';
+                ctx.fillText(rl.label, padL + plotW + 6, ry);
+            });
+
+            // 6. Progressive Coordinates
+            const prog = Math.max(0, Math.min(total - 1, qcVidState.progress));
+            const wholeIdx = Math.floor(prog);
+            const frac = prog - wholeIdx;
+            const nextIdx = Math.min(total - 1, wholeIdx + 1);
+
+            const headX = wholeIdx === nextIdx
+                ? getX(wholeIdx)
+                : getX(wholeIdx) + (getX(nextIdx) - getX(wholeIdx)) * frac;
+            const headY = wholeIdx === nextIdx
+                ? getY(dp[wholeIdx].val)
+                : getY(dp[wholeIdx].val) + (getY(dp[nextIdx].val) - getY(dp[wholeIdx].val)) * frac;
+
+            // 7. Vertical Lot Change Dividers for Reached Points
+            for (let i = 0; i <= wholeIdx; i++) {
+                if (dp[i].newLot) {
+                    const lx = getX(i);
+                    ctx.beginPath();
+                    ctx.setLineDash([5, 4]);
+                    ctx.strokeStyle = palette.lotBorder;
+                    ctx.lineWidth = 1.8;
+                    ctx.moveTo(lx, padT);
+                    ctx.lineTo(lx, padT + plotH);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    const tag = 'New Lot';
+                    ctx.font = 'bold 9.5px Inter, system-ui, sans-serif';
+                    const tw = ctx.measureText(tag).width + 10;
+                    const bx = Math.max(padL + 2, Math.min(padL + plotW - tw - 2, lx - tw / 2));
+                    ctx.fillStyle = palette.lotBg;
+                    ctx.strokeStyle = palette.lotBorder;
+                    ctx.lineWidth = 1;
+                    ctx.fillRect(bx, padT + 4, tw, 15);
+                    ctx.strokeRect(bx, padT + 4, tw, 15);
+                    ctx.fillStyle = palette.lotText;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(tag, bx + tw / 2, padT + 11.5);
+                }
+            }
+
+            // 8. Active Point Crosshair Guide Lines + Highlighted X-Axis Date Pill
+            const ax = getX(wholeIdx);
+            const ay = getY(dp[wholeIdx].val);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = palette.crosshair;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(ax, padT);
+            ctx.lineTo(ax, padT + plotH);
+            ctx.moveTo(padL, ay);
+            ctx.lineTo(ax, ay);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Highlighted date pill on X-axis
+            const activeDateStr = dp[wholeIdx].date;
+            ctx.font = 'bold 9.5px Inter, system-ui, sans-serif';
+            const pillW = ctx.measureText(activeDateStr).width + 12;
+            const pillH = 16;
+            const pillX = Math.max(padL, Math.min(padL + plotW - pillW, ax - pillW / 2));
+            const pillY = padT + plotH + 5;
+            ctx.fillStyle = palette.pillBg;
+            ctx.strokeStyle = palette.pillBorder;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+            else ctx.rect(pillX, pillY, pillW, pillH);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = palette.pillText;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(activeDateStr, pillX + pillW / 2, pillY + pillH / 2);
+            ctx.restore();
+
+            // 9. Soft Gradient Area Under Progressive Curve
+            ctx.beginPath();
+            ctx.moveTo(getX(0), padT + plotH);
+            for (let i = 0; i <= wholeIdx; i++) {
+                ctx.lineTo(getX(i), getY(dp[i].val));
+            }
+            if (frac > 0) ctx.lineTo(headX, headY);
+            ctx.lineTo(headX, padT + plotH);
+            ctx.closePath();
+            const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+            areaGrad.addColorStop(0, palette.areaTop);
+            areaGrad.addColorStop(1, palette.areaBot);
+            ctx.fillStyle = areaGrad;
+            ctx.fill();
+
+            // 10. Progressive Glowing Polyline
+            ctx.save();
+            ctx.shadowColor = palette.lineGlow;
+            ctx.shadowBlur = isDark ? 10 : 6;
+            ctx.beginPath();
+            ctx.moveTo(getX(0), getY(dp[0].val));
+            for (let i = 1; i <= wholeIdx; i++) {
+                ctx.lineTo(getX(i), getY(dp[i].val));
+            }
+            if (frac > 0) ctx.lineTo(headX, headY);
+            ctx.strokeStyle = palette.line;
+            ctx.lineWidth = 2.6;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+
+            // 11. Draw Landed Point Markers with Smooth Pop-In & Radar Ripple
+            for (let i = 0; i <= wholeIdx; i++) {
+                const px = getX(i);
+                const py = getY(dp[i].val);
+                const meta = getPointMetaForVideo(item, i);
+                const isLatest = (i === wholeIdx);
+
+                let fill = palette.dotNormal;
+                let stroke = palette.dotStroke;
+                let baseR = isLatest ? 6.4 : 4.6;
+
+                if (meta.statusType === 'excluded') {
+                    fill = palette.dotExclFill;
+                    stroke = '#ef4444';
+                    baseR = isLatest ? 6.6 : 5.2;
+                } else if (meta.statusType === 'reject') {
+                    fill = '#ef4444';
+                } else if (meta.statusType === 'warning') {
+                    fill = '#f59e0b';
+                }
+
+                // Pop-in bounce on newly landed point
+                const popBoost = isLatest ? Math.sin(Math.min(1, frac * 3.5) * Math.PI) * 1.8 : 0;
+                const radius = baseR + popBoost;
+
+                if (isLatest) {
+                    // Dual-ring expanding radar ripple
+                    const p1 = qcVidState.pulsePhase % 1;
+                    const rippleR = 7 + p1 * 16;
+                    const rippleAlpha = Math.max(0, 0.72 * (1 - p1));
+                    ctx.beginPath();
+                    ctx.arc(px, py, rippleR, 0, Math.PI * 2);
+                    ctx.strokeStyle = meta.statusType === 'reject' || meta.statusType === 'excluded'
+                        ? `rgba(239, 68, 68, ${rippleAlpha})`
+                        : meta.statusType === 'warning'
+                            ? `rgba(245, 158, 11, ${rippleAlpha})`
+                            : (isDark ? `rgba(56, 189, 248, ${rippleAlpha})` : `rgba(37, 99, 235, ${rippleAlpha})`);
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                ctx.beginPath();
+                ctx.arc(px, py, radius, 0, Math.PI * 2);
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.lineWidth = meta.statusType === 'excluded' ? 2.4 : 1.7;
+                ctx.strokeStyle = stroke;
+                ctx.stroke();
+            }
+
+            // Leading bright tracer dot while drawing between points
+            if (frac > 0.02 && frac < 0.98) {
+                ctx.save();
+                ctx.shadowColor = palette.line;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(headX, headY, 4.0, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#ffffff' : '#2563eb';
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 12. Floating In-Canvas Callout Card (No CV%)
+            const activeMeta = getPointMetaForVideo(item, wholeIdx);
+            const zSign = activeMeta.d.z >= 0 ? '+' : '';
+            const line1 = `Run #${wholeIdx + 1} • ${activeMeta.d.date}`;
+            const line2 = `${activeMeta.d.val}${uStr}   (Z: ${zSign}${activeMeta.d.z.toFixed(2)})`;
+            const line3 = `${activeMeta.statusText} • ${activeMeta.bandText}`;
+
+            ctx.font = 'bold 10.5px Inter, system-ui, sans-serif';
+            const w1 = ctx.measureText(line1).width;
+            ctx.font = '600 10.5px ui-monospace, SFMono-Regular, monospace';
+            const w2 = ctx.measureText(line2).width;
+            ctx.font = '600 9.5px Inter, system-ui, sans-serif';
+            const w3 = ctx.measureText(line3).width;
+
+            const boxW = Math.max(w1, w2, w3) + 24;
+            const boxH = 54;
+            let bx = ax + 14;
+            if (bx + boxW > padL + plotW - 4) bx = ax - boxW - 14;
+            if (bx < padL + 4) bx = padL + 4;
+            let by = ay - boxH - 12;
+            if (by < padT + 4) by = ay + 14;
+            if (by + boxH > padT + plotH - 4) by = padT + plotH - boxH - 4;
+
+            let accent = '#10b981';
+            if (activeMeta.statusType === 'reject' || activeMeta.statusType === 'excluded') accent = '#ef4444';
+            else if (activeMeta.statusType === 'warning') accent = '#f59e0b';
+
+            ctx.save();
+            ctx.shadowColor = palette.calloutShadow;
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetY = 4;
+            ctx.fillStyle = palette.calloutBg;
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(bx, by, boxW, boxH, 8);
+            else ctx.rect(bx, by, boxW, boxH);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.fillStyle = accent;
+            ctx.fillRect(bx + 1, by + 6, 3, boxH - 12);
+
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.font = '700 10.5px Inter, system-ui, sans-serif';
+            ctx.fillStyle = palette.calloutTitle;
+            ctx.fillText(line1, bx + 11, by + 7);
+
+            ctx.font = '600 10.5px ui-monospace, SFMono-Regular, monospace';
+            ctx.fillStyle = palette.calloutVal;
+            ctx.fillText(line2, bx + 11, by + 22);
+
+            ctx.font = '600 9.5px Inter, system-ui, sans-serif';
+            ctx.fillStyle = accent;
+            ctx.fillText(line3, bx + 11, by + 37);
+            ctx.restore();
+
+            ctx.restore();
+            updateVideoHud(item, wholeIdx);
+        }
+
+        function qcVideoAnimationLoop(ts) {
+            if (!qcVidState.isPlaying) return;
+            if (!qcVidState.lastTs) qcVidState.lastTs = ts;
+            const dt = Math.min(0.08, (ts - qcVidState.lastTs) / 1000);
+            qcVidState.lastTs = ts;
+
+            const totalRunsVid = getActiveVideoTotalRuns();
+            if (totalRunsVid < 2) {
+                stopQcVideoPlayback();
+                return;
+            }
+
+            const speed = parseFloat(qcVidSpeedSelect?.value || '1') || 1;
+            const maxProg = totalRunsVid - 1;
+            qcVidState.progress = Math.min(maxProg, qcVidState.progress + dt * 1.65 * speed);
+            qcVidState.pulsePhase += dt * 1.8;
+
+            drawQcVideoFrame();
+
+            if (qcVidState.progress >= maxProg) {
+                if (qcVidState.isRecording) {
+                    qcVidState.isPlaying = false;
+                    updateVidPlayButtonUI();
+                    setTimeout(() => {
+                        if (qcVidState.recorder && qcVidState.recorder.state === 'recording') {
+                            qcVidState.recorder.stop();
+                        }
+                    }, 1000);
+                    return;
+                }
+                stopQcVideoPlayback();
+                return;
+            }
+
+            qcVidState.rafId = requestAnimationFrame(qcVideoAnimationLoop);
+        }
+
+        function startQcVideoPlayback(fromStart = false) {
+            const totalRunsVid = getActiveVideoTotalRuns();
+            if (totalRunsVid < 2) return;
+            const maxProg = totalRunsVid - 1;
+            if (fromStart || qcVidState.progress >= maxProg) {
+                qcVidState.progress = 0;
+            }
+            qcVidState.isPlaying = true;
+            qcVidState.lastTs = 0;
+            updateVidPlayButtonUI();
+            if (qcVidState.rafId) cancelAnimationFrame(qcVidState.rafId);
+            qcVidState.rafId = requestAnimationFrame(qcVideoAnimationLoop);
+        }
+
+        function getActiveVideoTotalRuns() {
+            if (qcVidState.selectedIdx === -1) {
+                return lastReportMeta.maxRows || Math.max(...lastComputedList.map(x => x.dp.length), 0);
+            }
+            const item = lastComputedList[qcVidState.selectedIdx];
+            return item && item.dp ? item.dp.length : 0;
+        }
+
+        function selectQcVideoTab(listIdx, autoPlay = true) {
+            stopQcVideoPlayback();
+            qcVidState.selectedIdx = listIdx;
+            qcVidState.progress = 0;
+            qcVidState.pulsePhase = 0;
+
+            const total = getActiveVideoTotalRuns();
+            if (total < 2) return;
+
+            if (qcVidScrubber) {
+                qcVidScrubber.min = 0;
+                qcVidScrubber.max = Math.max(1, total - 1);
+                qcVidScrubber.value = 0;
+            }
+
+            Array.from(qcVideoSelectorBar.querySelectorAll('.qc-vid-tab')).forEach((btn) => {
+                btn.classList.toggle('active', Number(btn.dataset.vididx) === listIdx);
+            });
+
+            drawQcVideoFrame();
+            if (autoPlay) startQcVideoPlayback(true);
+        }
+
+        function initQcVideoPlayer() {
+            if (!qcVideoPlaybackSection || !qcVideoSelectorBar) return;
+            if (!lastComputedList || lastComputedList.length === 0) {
+                qcVideoPlaybackSection.classList.add('hidden-section');
+                return;
+            }
+
+            stopQcVideoPlayback();
+            qcVideoPlaybackSection.classList.remove('hidden-section');
+            qcVideoSelectorBar.innerHTML = '';
+
+            lastComputedList.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.vididx = String(idx);
+                btn.className = `qc-vid-tab ${idx === 0 ? 'active' : ''}`;
+                btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span><span>QC ${idx + 1}: ${item.qc.typeFull} (${item.qc.typeShort})</span>`;
+                btn.addEventListener('click', () => selectQcVideoTab(idx, true));
+                qcVideoSelectorBar.appendChild(btn);
+            });
+
+            // Add Combined Multi-Control Z-Score Playback Tab when >= 2 QCs
+            if (lastComputedList.length >= 2) {
+                const allBtn = document.createElement('button');
+                allBtn.type = 'button';
+                allBtn.dataset.vididx = '-1';
+                allBtn.className = 'qc-vid-tab';
+                allBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-indigo-500"></span><span>All Controls (Z-Score)</span>`;
+                allBtn.addEventListener('click', () => selectQcVideoTab(-1, true));
+                qcVideoSelectorBar.appendChild(allBtn);
+            }
+
+            requestAnimationFrame(() => {
+                selectQcVideoTab(0, true);
+            });
+        }
+
+        if (qcVidPlayPauseBtn) {
+            qcVidPlayPauseBtn.addEventListener('click', () => {
+                if (qcVidState.isPlaying) stopQcVideoPlayback();
+                else startQcVideoPlayback(false);
+            });
+        }
+
+        if (qcVidReplayBtn) {
+            qcVidReplayBtn.addEventListener('click', () => startQcVideoPlayback(true));
+        }
+
+        if (qcVidStepPrevBtn) {
+            qcVidStepPrevBtn.addEventListener('click', () => {
+                stopQcVideoPlayback();
+                qcVidState.progress = Math.max(0, Math.floor(qcVidState.progress) - 1);
+                drawQcVideoFrame();
+            });
+        }
+
+        if (qcVidStepNextBtn) {
+            qcVidStepNextBtn.addEventListener('click', () => {
+                const totalRunsVid = getActiveVideoTotalRuns();
+                if (totalRunsVid < 2) return;
+                stopQcVideoPlayback();
+                qcVidState.progress = Math.min(totalRunsVid - 1, Math.floor(qcVidState.progress) + 1);
+                drawQcVideoFrame();
+            });
+        }
+
+        if (qcVidScrubber) {
+            qcVidScrubber.addEventListener('input', (e) => {
+                stopQcVideoPlayback();
+                qcVidState.progress = parseFloat(e.target.value) || 0;
+                drawQcVideoFrame();
+            });
+        }
+
+        if (qcVidExportVideoBtn) {
+            qcVidExportVideoBtn.addEventListener('click', () => {
+                if (qcVidState.isRecording) return;
+                const isCombinedVid = qcVidState.selectedIdx === -1;
+                const item = isCombinedVid ? null : lastComputedList[qcVidState.selectedIdx];
+                if ((!isCombinedVid && !item) || !qcVideoCanvas) return;
+
+                if (typeof MediaRecorder === 'undefined' || !qcVideoCanvas.captureStream) {
+                    alert('Direct video recording is not supported on this browser. You can still play the full animation on screen.');
+                    return;
+                }
+
+                const desiredFmt = (qcVidFormatSelect?.value || 'mp4').toLowerCase();
+                const mp4Candidates = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=h264', 'video/mp4'];
+                const webmCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+
+                let chosenMime = '';
+                let chosenExt = desiredFmt;
+
+                if (desiredFmt === 'mp4') {
+                    chosenMime = mp4Candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                    if (!chosenMime) {
+                        chosenMime = webmCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                        chosenExt = 'webm';
+                        alert('Native MP4 recording is not supported by this browser engine. Exporting as high-quality WebM (.webm) instead.');
+                    }
+                } else {
+                    chosenMime = webmCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                    if (!chosenMime) {
+                        chosenMime = mp4Candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                        if (chosenMime) chosenExt = 'mp4';
+                    }
+                }
+
+                try {
+                    const stream = qcVideoCanvas.captureStream(30);
+                    const recorder = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 4000000 }) : new MediaRecorder(stream);
+
+                    qcVidState.recordedChunks = [];
+                    qcVidState.recorder = recorder;
+                    qcVidState.isRecording = true;
+
+                    qcVidExportVideoBtn.disabled = true;
+                    if (qcVidFormatSelect) qcVidFormatSelect.disabled = true;
+                    qcVidExportLabel.textContent = `Recording .${chosenExt.toUpperCase()}...`;
+                    qcVidLiveDot.classList.add('recording');
+                    qcVidModeLabel.textContent = `REC • Capturing .${chosenExt.toUpperCase()}`;
+
+                    recorder.ondataavailable = (ev) => {
+                        if (ev.data && ev.data.size > 0) qcVidState.recordedChunks.push(ev.data);
+                    };
+
+                    recorder.onstop = () => {
+                        qcVidState.isRecording = false;
+                        qcVidExportVideoBtn.disabled = false;
+                        if (qcVidFormatSelect) qcVidFormatSelect.disabled = false;
+                        qcVidExportLabel.textContent = 'Download Video';
+                        qcVidLiveDot.classList.remove('recording');
+                        qcVidModeLabel.textContent = 'Animated Chart Playback';
+
+                        const blob = new Blob(qcVidState.recordedChunks, { type: chosenMime || (chosenExt === 'mp4' ? 'video/mp4' : 'video/webm') });
+                        const url = URL.createObjectURL(blob);
+                        const paramSafe = (lastReportMeta.pParam || 'QC').replace(/[^a-zA-Z0-9_-]+/g, '_');
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `LJ_Playback_${paramSafe}_${isCombinedVid ? 'Combined_ZScore' : item.qc.typeShort}.${chosenExt}`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(url), 4000);
+                    };
+
+                    recorder.start();
+                    startQcVideoPlayback(true);
+                } catch (err) {
+                    qcVidState.isRecording = false;
+                    qcVidExportVideoBtn.disabled = false;
+                    if (qcVidFormatSelect) qcVidFormatSelect.disabled = false;
+                    qcVidExportLabel.textContent = 'Download Video';
+                    qcVidLiveDot.classList.remove('recording');
+                    qcVidModeLabel.textContent = 'Animated Chart Playback';
+                    alert('Video export error: ' + err.message);
+                }
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (qcVideoPlaybackSection && !qcVideoPlaybackSection.classList.contains('hidden-section')) {
+                drawQcVideoFrame();
+            }
+        });
+
+
+        // =========================================================================
+        // v24 ADD-ONS: Combined Z-Score Video, Draft Recovery, Fast Keyboard Entry,
+        //              Auto-Dates, Click-a-Dot Jump, Chart Display Window & PWA
+        // =========================================================================
+
+        // --- A. Combined Multi-Control Z-Score Animated Video Renderer ---
+        function drawCombinedZVideoFrame() {
+            const total = getActiveVideoTotalRuns();
+            if (total < 2 || !qcVideoCanvas) return;
+
+            const isDark = document.body.classList.contains('dark-mode');
+            const rect = qcVideoCanvas.getBoundingClientRect();
+            const cssW = Math.max(300, Math.round(rect.width || 800));
+            const cssH = Math.max(260, Math.round(rect.height || 380));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            if (qcVideoCanvas.width !== Math.round(cssW * dpr) || qcVideoCanvas.height !== Math.round(cssH * dpr)) {
+                qcVideoCanvas.width = Math.round(cssW * dpr);
+                qcVideoCanvas.height = Math.round(cssH * dpr);
+            }
+
+            const ctx = qcVideoCanvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+            bgGrad.addColorStop(0, isDark ? '#0f172a' : '#ffffff');
+            bgGrad.addColorStop(1, isDark ? '#090e1a' : '#f8fafc');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, cssW, cssH);
+
+            const isCompact = cssW < 520;
+            const padL = isCompact ? 42 : 56;
+            const padR = isCompact ? 40 : 54;
+            const padT = 46;
+            const padB = 48;
+            const plotW = cssW - padL - padR;
+            const plotH = cssH - padT - padB;
+
+            const yMin = -3.6, yMax = 3.6, ySpan = 7.2;
+            const getX = (idxFloat) => padL + (idxFloat / Math.max(1, total - 1)) * plotW;
+            const getY = (zVal) => padT + ((yMax - Math.max(-3.55, Math.min(3.55, zVal))) / ySpan) * plotH;
+
+            // Header
+            const paramTitle = lastReportMeta.pParam || 'Analyte';
+            ctx.font = `700 ${isCompact ? 11 : 13}px Inter, system-ui, sans-serif`;
+            ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${paramTitle} — All Controls Combined (Z-Score)`, padL, 18);
+
+            const lineColors = ['#2563eb', '#0d9488', '#9333ea', '#ea580c', '#db2777', '#0284c7', '#4f46e5', '#65a30d', '#b45309', '#be123c'];
+            ctx.font = `600 ${isCompact ? 9.5 : 10.5}px Inter, system-ui, sans-serif`;
+            ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+            ctx.textAlign = 'right';
+            ctx.fillText(`Controls: ${lastComputedList.map(x => x.qc.typeShort).join(' • ')}`, cssW - padR, 18);
+
+            // SD Bands
+            const drawBand = (zTop, zBot, fill) => {
+                const yt = getY(zTop), yb = getY(zBot);
+                ctx.fillStyle = fill;
+                ctx.fillRect(padL, yt, plotW, yb - yt);
+            };
+            drawBand(3, 2, isDark ? 'rgba(239,68,68,0.085)' : 'rgba(254,226,226,0.45)');
+            drawBand(-2, -3, isDark ? 'rgba(239,68,68,0.085)' : 'rgba(254,226,226,0.45)');
+            drawBand(2, 1, isDark ? 'rgba(245,158,11,0.085)' : 'rgba(254,243,199,0.45)');
+            drawBand(-1, -2, isDark ? 'rgba(245,158,11,0.085)' : 'rgba(254,243,199,0.45)');
+            drawBand(1, -1, isDark ? 'rgba(16,185,129,0.095)' : 'rgba(209,250,229,0.48)');
+
+            // Labels & vertical grid
+            const runDates = Array.from({ length: total }, (_, idx) => {
+                for (const it of lastComputedList) if (it.dp[idx]) return it.dp[idx].date;
+                return `Run ${idx + 1}`;
+            });
+            ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.22)';
+            ctx.lineWidth = 1;
+            const xTickStep = Math.max(1, Math.ceil(total / (isCompact ? 6 : 12)));
+            for (let i = 0; i < total; i += xTickStep) {
+                const gx = getX(i);
+                ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + plotH); ctx.stroke();
+                ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+                ctx.font = `500 ${isCompact ? 9 : 10}px Inter, system-ui, sans-serif`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                ctx.fillText(runDates[i].slice(0, 10), gx, padT + plotH + 8);
+            }
+
+            // Horizontal Z-score reference lines
+            [
+                { z: 3, lbl: '+3s', c: '#ef4444', d: [5, 4], w: 1.3 },
+                { z: 2, lbl: '+2s', c: '#f59e0b', d: [5, 4], w: 1.3 },
+                { z: 1, lbl: '+1s', c: '#64748b', d: [4, 4], w: 1.0 },
+                { z: 0, lbl: '0',   c: '#10b981', d: [],     w: 2.0 },
+                { z: -1, lbl: '-1s', c: '#64748b', d: [4, 4], w: 1.0 },
+                { z: -2, lbl: '-2s', c: '#f59e0b', d: [5, 4], w: 1.3 },
+                { z: -3, lbl: '-3s', c: '#ef4444', d: [5, 4], w: 1.3 }
+            ].forEach(rl => {
+                const ry = getY(rl.z);
+                ctx.beginPath(); ctx.setLineDash(rl.d); ctx.strokeStyle = rl.c; ctx.lineWidth = rl.w;
+                ctx.moveTo(padL, ry); ctx.lineTo(padL + plotW, ry); ctx.stroke(); ctx.setLineDash([]);
+                ctx.font = `600 9.5px ui-monospace, SFMono-Regular, monospace`;
+                ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+                ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+                ctx.fillText(`${rl.z > 0 ? '+' : ''}${rl.z}`, padL - 6, ry);
+                ctx.font = `700 10px Inter, system-ui, sans-serif`;
+                ctx.fillStyle = rl.c; ctx.textAlign = 'left';
+                ctx.fillText(rl.lbl, padL + plotW + 6, ry);
+            });
+
+            const prog = Math.max(0, Math.min(total - 1, qcVidState.progress));
+            const wholeIdx = Math.floor(prog);
+            const frac = prog - wholeIdx;
+            const nextIdx = Math.min(total - 1, wholeIdx + 1);
+
+            // Active vertical crosshair + date pill
+            const ax = getX(wholeIdx);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.32)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(ax, padT); ctx.lineTo(ax, padT + plotH); ctx.stroke();
+            ctx.setLineDash([]);
+            const dStr = runDates[wholeIdx];
+            ctx.font = 'bold 9.5px Inter, system-ui, sans-serif';
+            const pw = ctx.measureText(dStr).width + 12;
+            const pxPill = Math.max(padL, Math.min(padL + plotW - pw, ax - pw / 2));
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = isDark ? '#38bdf8' : '#0f172a'; ctx.lineWidth = 1;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(pxPill, padT + plotH + 5, pw, 16, 4); else ctx.rect(pxPill, padT + plotH + 5, pw, 16);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(dStr, pxPill + pw / 2, padT + plotH + 13);
+            ctx.restore();
+
+            // Plot each control level progressively
+            const hudZParts = [];
+            const hudValParts = [];
+            let worstStatus = 'Accept';
+            let worstType = 'accept';
+
+            lastComputedList.forEach((item, cIdx) => {
+                const col = lineColors[cIdx % lineColors.length];
+                const dp = item.dp;
+                const maxI = Math.min(wholeIdx, dp.length - 1);
+                if (maxI < 0) return;
+
+                ctx.save();
+                ctx.strokeStyle = col;
+                ctx.lineWidth = 2.3;
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(getX(0), getY(dp[0].z));
+                for (let i = 1; i <= maxI; i++) {
+                    ctx.lineTo(getX(i), getY(dp[i].z));
+                }
+                if (frac > 0 && wholeIdx < dp.length - 1 && nextIdx < dp.length) {
+                    const hx = getX(wholeIdx) + (getX(nextIdx) - getX(wholeIdx)) * frac;
+                    const hy = getY(dp[wholeIdx].z) + (getY(dp[nextIdx].z) - getY(dp[wholeIdx].z)) * frac;
+                    ctx.lineTo(hx, hy);
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                // Draw dots
+                for (let i = 0; i <= maxI; i++) {
+                    const px = getX(i), py = getY(dp[i].z);
+                    const isLatest = (i === maxI && i === wholeIdx);
+                    ctx.beginPath();
+                    ctx.arc(px, py, isLatest ? 5.6 : 3.8, 0, Math.PI * 2);
+                    ctx.fillStyle = dp[i].excluded ? (isDark ? '#0f172a' : '#ffffff') : col;
+                    ctx.fill();
+                    ctx.lineWidth = dp[i].excluded ? 2.2 : 1.5;
+                    ctx.strokeStyle = dp[i].excluded ? '#ef4444' : '#ffffff';
+                    ctx.stroke();
+
+                    if (isLatest) {
+                        const p1 = qcVidState.pulsePhase % 1;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 6 + p1 * 12, 0, Math.PI * 2);
+                        ctx.strokeStyle = col;
+                        ctx.globalAlpha = Math.max(0, 0.65 * (1 - p1));
+                        ctx.lineWidth = 1.8;
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                }
+
+                // Collect active run telemetry
+                if (dp[wholeIdx]) {
+                    const pt = dp[wholeIdx];
+                    const meta = getPointMetaForVideo(item, wholeIdx);
+                    hudValParts.push(`${item.qc.typeShort}:${pt.val}`);
+                    hudZParts.push(`${item.qc.typeShort}:${pt.z >= 0 ? '+' : ''}${pt.z.toFixed(2)}`);
+                    if (meta.statusType === 'reject' || meta.statusType === 'excluded') {
+                        worstType = meta.statusType;
+                        worstStatus = `${item.qc.typeShort} ${meta.statusText}`;
+                    } else if (meta.statusType === 'warning' && worstType === 'accept') {
+                        worstType = 'warning';
+                        worstStatus = `${item.qc.typeShort} ${meta.statusText}`;
+                    }
+                }
+            });
+
+            ctx.restore();
+
+            // Update 4-Card HUD for Combined Mode
+            vidHudRun.textContent = `Run ${wholeIdx + 1} / ${total}`;
+            vidHudDate.textContent = runDates[wholeIdx];
+            vidHudVal.textContent = hudValParts.slice(0, 2).join(' | ') || '—';
+            vidHudDelta.textContent = hudValParts.length > 2 ? hudValParts.slice(2).join(' | ') : `${lastComputedList.length} Controls Plotted`;
+            vidHudZ.textContent = hudZParts.slice(0, 2).join(' | ') || '—';
+            vidHudZ.className = 'text-xs sm:text-sm font-bold mt-0.5 font-mono ' + (isDark ? 'text-sky-300' : 'text-blue-600');
+            vidHudBand.textContent = 'Unified -3 to +3 SD Axis';
+
+            let pillCls = isDark ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+            if (worstType === 'reject' || worstType === 'excluded') pillCls = isDark ? 'bg-rose-500/25 text-rose-200 border border-rose-400/50' : 'bg-red-50 text-red-700 border border-red-200';
+            else if (worstType === 'warning') pillCls = isDark ? 'bg-amber-500/25 text-amber-200 border border-amber-400/50' : 'bg-amber-50 text-amber-700 border border-amber-200';
+            vidHudStatus.innerHTML = `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${pillCls}">${worstStatus}</span>`;
+            vidHudRem.textContent = 'Multi-Control View';
+
+            const pct = total > 1 ? Math.round((qcVidState.progress / (total - 1)) * 100) : 100;
+            vidTimeCurrent.textContent = `Run ${wholeIdx + 1} / ${total}`;
+            vidProgressPct.textContent = `${Math.min(100, Math.max(0, pct))}%`;
+            if (qcVidScrubber) qcVidScrubber.value = qcVidState.progress;
+        }
+
+        // --- B. Fast Keyboard Entry (Enter jumps down to next row's same column) ---
+        function attachFastKeyboardEntry(qcIndex) {
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            if (!tbody) return;
+            tbody.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter') return;
+                const input = e.target;
+                if (!input || input.tagName !== 'INPUT' || input.type === 'checkbox') return;
+
+                e.preventDefault();
+                const tr = input.closest('tr');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                const rowIdx = rows.indexOf(tr);
+                if (rowIdx < 0) return;
+
+                let colSel = `.qc-date-${qcIndex}`;
+                if (input.classList.contains(`qc-value-${qcIndex}`)) colSel = `.qc-value-${qcIndex}`;
+                else if (input.classList.contains(`qc-remarks-${qcIndex}`)) colSel = `.qc-remarks-${qcIndex}`;
+
+                if (rowIdx === rows.length - 1) {
+                    // Auto-add a new row when pressing Enter on the last row
+                    addTableRow(qcIndex);
+                }
+                const updatedRows = tbody.querySelectorAll('tr');
+                const nextInput = updatedRows[rowIdx + 1]?.querySelector(colSel);
+                if (nextInput) {
+                    nextInput.focus();
+                    if (nextInput.select) nextInput.select();
+                }
+            });
+        }
+
+        // --- C. Auto-Fill Sequential Daily Dates from Row 1 ---
+        window.autoFillSequentialDates = function(qcIndex) {
+            const dateInputs = document.querySelectorAll(`.qc-date-${qcIndex}`);
+            if (!dateInputs.length) return;
+
+            let baseDate = new Date();
+            const firstVal = dateInputs[0].value.trim();
+            const m = firstVal.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (m) {
+                const parsed = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+                if (!isNaN(parsed.getTime())) baseDate = parsed;
+            }
+
+            dateInputs.forEach((inp, idx) => {
+                const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + idx);
+                const dd = String(d.getDate()).padStart(2, '0');
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                inp.value = `${dd}/${mm}/${d.getFullYear()}`;
+            });
+            scheduleDraftSave();
+        };
+
+        // --- D. Click-a-Dot on L-J Chart to Jump Directly to That Row in Step 2 ---
+        window.jumpToQcTableRow = function(qcIndex, rowIdx) {
+            const directRadio = document.querySelector(`input[name="entryMethod-${qcIndex}"][value="direct"]`);
+            if (directRadio && !directRadio.checked) directRadio.click();
+
+            const tbody = document.getElementById(`dataTableBody-${qcIndex}`);
+            if (!tbody) return;
+            const tr = tbody.querySelectorAll('tr')[rowIdx];
+            if (!tr) return;
+
+            tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            tr.classList.remove('row-jump-highlight');
+            void tr.offsetWidth;
+            tr.classList.add('row-jump-highlight');
+
+            const valInput = tr.querySelector(`.qc-value-${qcIndex}`);
+            if (valInput) {
+                setTimeout(() => { valInput.focus(); }, 350);
+            }
+        };
+
+        // --- E. Chart Display Window Filter (All Runs / Last 30 / Last 20) ---
+        const chartWindowFilterBar = document.getElementById('chartWindowFilterBar');
+        const chartWindowBtns = document.getElementById('chartWindowBtns');
+
+        function updateChartWindowFilterVisibility(maxRows) {
+            if (!chartWindowFilterBar) return;
+            if (maxRows > 20) {
+                chartWindowFilterBar.classList.remove('hidden-section');
+                if (chartWindowBtns) {
+                    const btn30 = chartWindowBtns.querySelector('[data-window="30"]');
+                    if (btn30) btn30.classList.toggle('hidden-section', maxRows <= 30);
+                }
+                applyChartDisplayWindow('all');
+            } else {
+                chartWindowFilterBar.classList.add('hidden-section');
+            }
+        }
+
+        function applyChartDisplayWindow(windowMode) {
+            if (chartWindowBtns) {
+                Array.from(chartWindowBtns.querySelectorAll('.chart-win-btn')).forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.window === String(windowMode));
+                });
+            }
+            const limitNum = windowMode === 'all' ? null : parseInt(windowMode, 10);
+            chartInstances.forEach(c => {
+                try {
+                    const labels = c.data && c.data.labels ? c.data.labels : [];
+                    if (!c.options.scales) c.options.scales = {};
+                    if (!c.options.scales.x) c.options.scales.x = {};
+                    if (limitNum && labels.length > limitNum) {
+                        c.options.scales.x.min = labels.length - limitNum;
+                        c.options.scales.x.max = labels.length - 1;
+                    } else {
+                        delete c.options.scales.x.min;
+                        delete c.options.scales.x.max;
+                    }
+                    c.update('none');
+                } catch (_) {}
+            });
+        }
+
+        if (chartWindowBtns) {
+            chartWindowBtns.addEventListener('click', (e) => {
+                const btn = e.target.closest('.chart-win-btn');
+                if (!btn) return;
+                applyChartDisplayWindow(btn.dataset.window || 'all');
+            });
+        }
+
+        // --- F. Accidental-Refresh Draft Recovery (Silent LocalStorage Auto-Save) ---
+        const DRAFT_STORAGE_KEY = 'lj_qc_unsaved_draft_v24';
+        const draftRecoveryBanner = document.getElementById('draftRecoveryBanner');
+        const draftRecoveryText = document.getElementById('draftRecoveryText');
+        const restoreDraftBtn = document.getElementById('restoreDraftBtn');
+        const dismissDraftBtn = document.getElementById('dismissDraftBtn');
+        let draftSaveTimer = null;
+
+        function scheduleDraftSave() {
+            if (!qcs || qcs.length === 0) return;
+            clearTimeout(draftSaveTimer);
+            draftSaveTimer = setTimeout(() => {
+                try {
+                    const state = collectCurrentSessionState();
+                    const hasAnyValue = state.qcs.some(q => q.rows && q.rows.some(r => r.value !== '' && !isNaN(r.value)));
+                    if (hasAnyValue || state.meta.paramName || state.meta.labName) {
+                        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
+                    }
+                } catch (_) {}
+            }, 600);
+        }
+
+        document.addEventListener('input', (e) => {
+            if (e.target && (e.target.closest('#step2MasterContainer') || e.target.closest('section'))) {
+                scheduleDraftSave();
+            }
+        });
+        document.addEventListener('change', (e) => {
+            if (e.target && e.target.closest('#step2MasterContainer')) {
+                scheduleDraftSave();
+            }
+        });
+
+        function restoreSessionFromStateObject(state) {
+            document.getElementById('labName').value = state.meta.labName || '';
+            document.getElementById('paramName').value = state.meta.paramName || '';
+            document.getElementById('fromDate').value = state.meta.fromDate || '';
+            document.getElementById('toDate').value = state.meta.toDate || '';
+            document.getElementById('kitName').value = state.meta.kitName || '';
+            document.getElementById('qcMaterial').value = state.meta.qcMaterial || '';
+            document.getElementById('lotNo').value = state.meta.lotNo || '';
+            document.getElementById('refNo').value = state.meta.refNo || '';
+
+            const count = Math.min(10, Math.max(1, state.qcs.length));
+            totalQCsSelect.value = count;
+            renderQcConfigInputs();
+
+            qcs = [];
+            state.qcs.slice(0, count).forEach((entry, i) => {
+                const numSel = document.getElementById(`qcNumVals-${i}`);
+                const typeSel = document.getElementById(`qcType-${i}`);
+                const unitIn = document.getElementById(`qcUnit-${i}`);
+                const rowLen = Math.max(2, entry.rows ? entry.rows.length : (entry.numValues || 20));
+                if (numSel && rowLen <= 1000) numSel.value = rowLen;
+                if (typeSel && entry.typeFull) typeSel.value = entry.typeFull;
+                if (unitIn) unitIn.value = entry.unit || '';
+
+                let shortCode = entry.typeShort || entry.typeFull;
+                if (entry.typeFull === 'High Control') shortCode = 'HC';
+                if (entry.typeFull === 'Low Control') shortCode = 'LC';
+                if (entry.typeFull === 'Positive Control') shortCode = 'PC';
+                if (entry.typeFull === 'Negative Control') shortCode = 'NC';
+
+                qcs.push({ index: i, typeFull: entry.typeFull || 'High Control', typeShort: shortCode, unit: entry.unit || '', numValues: rowLen });
+            });
+
+            buildStep2Interfaces();
+            step2MasterContainer.classList.remove('hidden-section');
+            globalActionContainer.classList.remove('hidden-section');
+
+            let canAutoPlot = true;
+            state.qcs.slice(0, count).forEach((entry, i) => {
+                const rows = entry.rows || [];
+                generateTableRows(i, Math.max(2, rows.length), rows);
+                const directRadio = document.querySelector(`input[name="entryMethod-${i}"][value="direct"]`);
+                if (directRadio) directRadio.click();
+
+                const limSel = document.getElementById(`limitMethod-${i}`);
+                if (limSel && entry.limitMethod) {
+                    limSel.value = entry.limitMethod;
+                    toggleManualLimits(i);
+                }
+                if (document.getElementById(`targetMean-${i}`)) document.getElementById(`targetMean-${i}`).value = entry.targetMean || '';
+                if (document.getElementById(`target1SD-${i}`)) document.getElementById(`target1SD-${i}`).value = entry.target1SD || '';
+                if (document.getElementById(`target2SD-${i}`)) document.getElementById(`target2SD-${i}`).value = entry.target2SD || '';
+
+                const validCount = rows.filter(r => r.value !== '' && !isNaN(parseFloat(r.value)) && !r.excluded).length;
+                if (validCount < 2) canAutoPlot = false;
+            });
+
+            if (toggleCombinedZChart) toggleCombinedZChart.checked = Boolean(state.meta.combinedZChecked);
+            if (canAutoPlot) globalCalculateBtn.click();
+            else step2MasterContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Check for saved draft on page load
+        (function checkSavedDraftOnLoad() {
+            try {
+                const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+                if (!raw || !draftRecoveryBanner) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.meta || !Array.isArray(parsed.qcs) || parsed.qcs.length === 0) return;
+
+                const paramLbl = parsed.meta.paramName ? ` (${parsed.meta.paramName})` : '';
+                const timeLbl = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : 'earlier';
+                draftRecoveryText.textContent = `Unsaved QC draft${paramLbl} found from ${timeLbl}.`;
+                draftRecoveryBanner.classList.remove('hidden-section');
+
+                if (restoreDraftBtn) {
+                    restoreDraftBtn.addEventListener('click', () => {
+                        draftRecoveryBanner.classList.add('hidden-section');
+                        restoreSessionFromStateObject(parsed);
+                    });
+                }
+                if (dismissDraftBtn) {
+                    dismissDraftBtn.addEventListener('click', () => {
+                        draftRecoveryBanner.classList.add('hidden-section');
+                        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (_) {}
+                    });
+                }
+            } catch (_) {}
+        })();
+
+        // --- G. PWA Inline Web App Manifest & Graceful Service Worker Registration ---
+        (function initPwaSupport() {
+            try {
+                const manifestObj = {
+                    name: 'Levey-Jennings QC Analyzer',
+                    short_name: 'LJ QC Analyzer',
+                    description: '100% Client-Side Clinical Laboratory Internal Quality Control (IQC) Analyzer',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#ffffff',
+                    theme_color: '#1e293b'
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(link);
+            } catch (_) {}
+
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        })();
 
     </script>
 </body>
