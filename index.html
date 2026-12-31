@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="appViewportMeta" name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes">
     <title>Professional Levey-Jennings QC Analyzer</title>
     <!-- PWA & Mobile Install Metadata -->
     <meta name="theme-color" content="#1e293b">
@@ -923,6 +923,48 @@
         .submenu-view-anim > *:nth-child(5) { animation-delay: 0.19s; }
         .submenu-view-anim > *:nth-child(n+6) { animation-delay: 0.22s; }
 
+
+        /* =========================================================
+           v25.1 PWA-ONLY DESKTOP / MOBILE VIEW SWITCHER & ZOOM
+           ========================================================= */
+        html, body {
+            touch-action: manipulation;
+        }
+        body.pwa-zoom-enabled {
+            touch-action: pan-x pan-y pinch-zoom;
+        }
+        .view-mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.95rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #ffffff;
+            color: #1e293b;
+            border: 1.5px solid #94a3b8;
+            box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .view-mode-pill:hover {
+            background: #f1f5f9;
+            border-color: #1e293b;
+            transform: translateY(-1px);
+        }
+        .view-mode-pill:active {
+            transform: translateY(0);
+        }
+        body.dark-mode .view-mode-pill {
+            background: #1e293b !important;
+            color: #f8fafc !important;
+            border-color: #60a5fa !important;
+        }
+        body.dark-mode .view-mode-pill:hover {
+            background: #334155 !important;
+        }
+
         .print-only { display: none; }
         .landscape-only-header { display: none; }
 
@@ -933,7 +975,7 @@
             body.dark-mode .text-\[\#1e293b\], body.dark-mode .text-slate-800, body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #000000 !important; }
             
             /* Hide interactive UI elements */
-            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #themeToggleBtn, #qcTickerBar, #qcLoadingOverlay, #qcVideoPlaybackSection, #draftRecoveryBanner, #chartWindowFilterBar, #installAppWrap, button { display: none !important; }
+            .no-print, header, #step2MasterContainer, #printOptionsModal, #helpModal, #helpBtn, #themeToggleBtn, #qcTickerBar, #qcLoadingOverlay, #qcVideoPlaybackSection, #draftRecoveryBanner, #chartWindowFilterBar, #installAppWrap, #pwaViewModeWrap, button { display: none !important; }
             
             .glass-panel { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }
             #resultsMasterContainer { display: block !important; }
@@ -1051,6 +1093,13 @@
                 <button id="installAppBtn" type="button" class="install-app-pill" title="Install Levey-Jennings QC Analyzer as an App on Mobile or Desktop">
                     <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span id="installAppBtnText">Install as App</span>
+                </button>
+            </div>
+            <!-- Dedicated Desktop / Mobile View Switcher (Shown ONLY inside Installed App) -->
+            <div id="pwaViewModeWrap" class="hidden-section mt-3 flex justify-center no-print screen-only">
+                <button id="pwaViewModeBtn" type="button" class="view-mode-pill" title="Switch between Desktop Mode and Mobile Mode (Pinch-to-Zoom enabled)">
+                    <span id="pwaViewModeIcon">📱</span>
+                    <span id="pwaViewModeText">Switch to Mobile Mode</span>
                 </button>
             </div>
         </header>
@@ -1643,7 +1692,7 @@
                             </div>
                             <!-- Smaller Contrasting Right Pane (4 cols) -->
                             <div class="col-span-4 bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white p-3 sm:p-4 flex flex-col items-end justify-center gap-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">v25</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">v25.1</span>
                                 <span class="inline-flex items-center text-xs font-semibold text-sky-300 group-hover:text-white transition-colors">
                                     <span>View Log</span>
                                     <svg class="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
@@ -1656,6 +1705,22 @@
                 <!-- VIEW 3: Website Update Log (Chronological Changelog) -->
                 <div id="helpChangelogView" class="hidden-section space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+
+                        <!-- v25.1 -->
+                        <div class="relative pl-4 border-l-2 border-emerald-500">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">v25.1</span>
+                                    <span class="font-bold text-[#1e293b]">Installed App Desktop Default, Mode Switcher &amp; Pinch-Zoom</span>
+                                </div>
+                                <span class="text-xs font-mono font-semibold text-slate-500">31 Dec 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs sm:text-sm text-slate-600">
+                                <li>Forced the installed PWA app to open in <strong>Desktop Mode</strong> by default for full-width bench visibility.</li>
+                                <li>Added a dedicated <strong>Desktop / Mobile Mode</strong> toggle button visible exclusively inside the installed app.</li>
+                                <li>Enabled smooth <strong>pinch-to-zoom</strong> (up to 5×) on any specific area in Mobile and Desktop views.</li>
+                            </ul>
+                        </div>
 
                         <!-- v25 -->
                         <div class="relative pl-4 border-l-2 border-emerald-500">
@@ -5742,8 +5807,53 @@
             let deferredInstallPrompt = null;
 
             const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone && installWrap) {
-                installWrap.classList.add('hidden-section');
+            const viewportMeta = document.getElementById('appViewportMeta') || document.querySelector('meta[name="viewport"]');
+            const pwaViewModeWrap = document.getElementById('pwaViewModeWrap');
+            const pwaViewModeBtn = document.getElementById('pwaViewModeBtn');
+            const pwaViewModeIcon = document.getElementById('pwaViewModeIcon');
+            const pwaViewModeText = document.getElementById('pwaViewModeText');
+
+            // Always allow smooth pinch-to-zoom in any area
+            document.body.classList.add('pwa-zoom-enabled');
+
+            function applyPwaViewportMode(mode) {
+                if (!viewportMeta) return;
+                if (mode === 'desktop') {
+                    // Force full desktop layout (1200px) while keeping pinch-zoom enabled (0.25x to 5x)
+                    viewportMeta.setAttribute('content', 'width=1200, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes');
+                    if (pwaViewModeIcon) pwaViewModeIcon.textContent = '📱';
+                    if (pwaViewModeText) pwaViewModeText.textContent = 'Switch to Mobile Mode';
+                } else {
+                    // Responsive mobile layout with full pinch-to-zoom (1x to 5x) on any area
+                    viewportMeta.setAttribute('content', 'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                    if (pwaViewModeIcon) pwaViewModeIcon.textContent = '🖥️';
+                    if (pwaViewModeText) pwaViewModeText.textContent = 'Switch to Desktop Mode';
+                }
+                // Resize any rendered charts cleanly after viewport switch
+                setTimeout(() => {
+                    if (typeof chartInstances !== 'undefined') {
+                        chartInstances.forEach(c => { try { c.resize(); } catch (_) {} });
+                    }
+                    if (typeof drawQcVideoFrame === 'function' && document.getElementById('qcVideoPlaybackSection') && !document.getElementById('qcVideoPlaybackSection').classList.contains('hidden-section')) {
+                        drawQcVideoFrame();
+                    }
+                }, 120);
+            }
+
+            if (isStandalone) {
+                if (installWrap) installWrap.classList.add('hidden-section');
+                if (pwaViewModeWrap) pwaViewModeWrap.classList.remove('hidden-section');
+
+                // Force Desktop Mode as default every time the installed app opens
+                let currentPwaMode = 'desktop';
+                applyPwaViewportMode(currentPwaMode);
+
+                if (pwaViewModeBtn) {
+                    pwaViewModeBtn.addEventListener('click', () => {
+                        currentPwaMode = currentPwaMode === 'desktop' ? 'mobile' : 'desktop';
+                        applyPwaViewportMode(currentPwaMode);
+                    });
+                }
             }
 
             if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
