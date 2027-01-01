@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lj-qc-analyzer-v25';
+const CACHE_NAME = 'lj-qc-analyzer-v25.1';
 const CORE_ASSETS = [
   './',
   './index.html',
